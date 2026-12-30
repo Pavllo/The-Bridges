@@ -210,14 +210,14 @@ public final class ArenaResetService {
         }
     }
 
-    /** Unloads at once while the server stops. Leftover folders are removed at the next start. */
-    public void shutdown(List<Stage> stages) {
-        for (Stage stage : stages) {
-            if (stage != null && stage.instance()) {
-                stage.world().getPlayers().forEach(evacuate);
-                Path folder = worlds.unload(stage.world());
+    /** Unloads every instance at once while the server stops, also those still being prepared. Leftover folders are removed at the next start. */
+    public void shutdown() {
+        for (World world : List.copyOf(Bukkit.getWorlds())) {
+            if (WorldAdapter.isInstanceName(world.getName())) {
+                world.getPlayers().forEach(evacuate);
+                Path folder = worlds.unload(world);
                 if (folder != null) {
-                    worlds.delete(folder, stage.world().getName());
+                    worlds.delete(folder, world.getName());
                 }
             }
         }

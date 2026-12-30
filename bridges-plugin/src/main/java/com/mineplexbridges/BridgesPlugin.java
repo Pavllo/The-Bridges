@@ -346,7 +346,7 @@ public final class BridgesPlugin extends JavaPlugin {
                 }
             }
             quietly(paster::shutdown);
-            quietly(() -> resets.shutdown(arenas.stages()));
+            quietly(resets::shutdown);
         }
         if (scoreboards != null) {
             quietly(scoreboards::shutdown);
