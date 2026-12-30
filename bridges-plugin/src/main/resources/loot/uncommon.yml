@@ -1,0 +1,11 @@
+# Central chests of the tier "uncommon". Weight is relative to the other entries. Files with other names can be used by custom maps.
+id: uncommon
+rolls: "3-5"
+entries:
+  - {material: GOLDEN_CARROT, amount: "2-4", weight: 14}
+  - {material: ARROW, amount: "8-16", weight: 16}
+  - {material: IRON_INGOT, amount: "3-6", weight: 16}
+  - {material: SHIELD, amount: "1", weight: 8}
+  - {material: EXPERIENCE_BOTTLE, amount: "3-6", weight: 12}
+  - {material: IRON_CHESTPLATE, amount: "1", weight: 5}
+  - {material: IRON_LEGGINGS, amount: "1", weight: 6}

@@ -1,0 +1,7 @@
+id: doubles-1
+enabled: true
+mode: doubles
+# INSTANCE: a fresh world per match. REGION: the arena stands in an existing world and is repaired after each match.
+strategy: INSTANCE
+# The first map is loaded first; with more than one, players vote.
+maps: [mushroom_valley, wild_west, ancient_kingdom]

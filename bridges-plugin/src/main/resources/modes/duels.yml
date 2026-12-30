@@ -1,0 +1,101 @@
+# One against one on small islands.
+id: duels
+enabled: true
+size: DUEL
+teams:
+  count: 2
+  players-per-team: 1
+  # Players needed before the countdown starts.
+  minimum-players: 2
+  friendly-fire: false
+  # Extra teams beyond four need maps of your own. Names are in the language files under team.<colour>.
+  colors: [RED, GREEN]
+timers:
+  countdown-seconds: 10
+  announce-at: [60, 30, 20, 10, 5, 4, 3, 2, 1]
+  preparation-seconds: 180
+  bridge-activation-seconds: 15
+  # Counted from the moment the bridges open.
+  deathmatch-after-seconds: 420
+  # The match ends in a draw, or for the strongest team, at this point.
+  match-limit-seconds: 720
+  ending-seconds: 12
+respawn:
+  # Deaths during preparation (falls, lava, mobs) do not eliminate anyone.
+  during-preparation: true
+  keep-inventory-in-preparation: true
+  # After the bridges open. 0 means the first death is final.
+  lives-after-bridges: 0
+  protection-seconds: 5
+player:
+  hunger: true
+  natural-regeneration: true
+  pvp-after-bridges: true
+building:
+  place: true
+  break: true
+  # Extra blocks players may build above the highest point of the map.
+  height-above-spawn: 40
+survival:
+  crafting: true
+  enchanting: true
+  potions: true
+  explosions: true
+  # 1.0 is vanilla speed.
+  smelting-speed: 2.0
+  mining-speed: 1.0
+  fortune: true
+  auto-smelt: false
+  mob-spawning: false
+  # Ore that was mined comes back after this many seconds. 0 turns it off.
+  ore-regeneration-seconds: 0
+water:
+  damage: 2.0
+  damage-after-bridges: 2.0
+  interval-ticks: 20
+  warning: true
+  knockback: 0.35
+  # Water that players place themselves is harmless.
+  placed-water-hurts: false
+  boats: false
+  ice: false
+void:
+  # Below the threshold of the map a player dies at once.
+  instant-death: true
+bridges:
+  animated: true
+  pattern: BOTH_ENDS
+  width: 5
+  warning-seconds: 3
+  animation-seconds: 10
+  destroyable: false
+  regeneration:
+    enabled: false
+    after-seconds: 20
+  particles: true
+  sounds: true
+center:
+  # 0 means chests are filled once.
+  loot-refill-seconds: 0
+  objective:
+    enabled: false
+    hold-seconds: 45
+    # EFFECTS gives the holding team a short boost, WIN ends the match.
+    reward: EFFECTS
+deathmatch:
+  border: {enabled: true, final-radius: 18, shrink-seconds: 240, damage: 2.0}
+  objective: {enabled: false, hold-seconds: 60}
+  island-decay: {enabled: false, columns-per-second: 60}
+  compass: {enabled: true}
+  pressure: {enabled: false, interval-seconds: 10, damage-step: 0.5}
+environment:
+  # Harmless-looking storm that hits random islands. 0 turns it off.
+  lightning-interval-seconds: 0
+kits:
+  categories: [CLASSIC]
+  # Extra kits by id, whatever their category.
+  include: []
+  exclude: []
+  default: miner
+rewards:
+  multiplier: 0.5

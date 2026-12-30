@@ -1,0 +1,20 @@
+# Changes need a server restart.
+storage:
+  # SQLITE, MYSQL or MARIADB
+  type: SQLITE
+  # Operations that may wait in line before new ones are refused.
+  queue-limit: 5000
+  save-interval-seconds: 120
+  shutdown-timeout-seconds: 10
+  sqlite:
+    file: bridges.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: bridges
+    # Environment variables win over these: BRIDGES_DB_HOST, BRIDGES_DB_PORT, BRIDGES_DB_NAME, BRIDGES_DB_USER, BRIDGES_DB_PASSWORD
+    username: bridges
+    password: CHANGE_ME
+    pool-size: 10
+    # disable, trust, verify-ca or verify-full. Use verify-full when the database is on another machine.
+    ssl-mode: disable

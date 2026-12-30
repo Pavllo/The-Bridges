@@ -1,0 +1,14 @@
+matchmaking:
+  # Prefer arenas whose players have a similar number of wins per match. Off fills arenas faster.
+  skill-based: false
+  # Look again this often for players who are waiting for a free arena.
+  queue-check-seconds: 5
+party:
+  max-size: 10
+  invite-seconds: 60
+teams:
+  # Largest allowed difference in team size.
+  max-difference: 1
+  # Move party members to another team when a party does not fit.
+  split-parties: false
+  allow-selection: true

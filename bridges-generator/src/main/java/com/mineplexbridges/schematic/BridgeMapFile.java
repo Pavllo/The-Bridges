@@ -120,7 +120,7 @@ public final class BridgeMapFile {
             int[] b = new int[6];
             for (int i = 0; i < 6; i++) {
                 b[i] = in.readInt();
-                if (Math.abs(b[i]) > 2048) {
+                if (Math.abs(b[i]) > 30_000_000) {
                     throw new IOException("Map bounds are out of range");
                 }
             }

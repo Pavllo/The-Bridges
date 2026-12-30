@@ -1,0 +1,24 @@
+rewards:
+  win: 150
+  kill: 15
+  assist: 5
+  completion: 25
+  first-win-of-day: 100
+  # Protection against farming: kills beyond this number and matches shorter than this pay nothing.
+  max-paid-kills: 20
+  minimum-seconds: 60
+experience:
+  win: 100
+  kill: 10
+  completion: 25
+  # Level n needs base + step * (n - 1) experience.
+  level-base: 100
+  level-step: 50
+  max-level: 100
+season:
+  enabled: false
+  # Changing the id starts a new season.
+  id: s1
+  experience-per-level: 250
+  coins-per-level: 75
+  max-level: 40

@@ -1,0 +1,9 @@
+# stat: WINS LOSSES KILLS DEATHS ASSISTS MATCHES BRIDGES_CROSSED BLOCKS_PLACED BLOCKS_MINED ORES_MINED DAMAGE_DEALT DAMAGE_RECEIVED PLAYTIME
+# Names are in the language files under quest.<id>.
+quests:
+  daily_play: {period: DAILY, stat: MATCHES, target: 3, reward: 60, icon: CLOCK}
+  daily_ores: {period: DAILY, stat: ORES_MINED, target: 60, reward: 50, icon: IRON_ORE}
+  daily_kills: {period: DAILY, stat: KILLS, target: 5, reward: 75, icon: IRON_SWORD}
+  weekly_wins: {period: WEEKLY, stat: WINS, target: 5, reward: 400, icon: GOLDEN_HELMET}
+  weekly_assists: {period: WEEKLY, stat: ASSISTS, target: 20, reward: 250, icon: SHIELD}
+  weekly_ores: {period: WEEKLY, stat: ORES_MINED, target: 500, reward: 300, icon: DIAMOND_ORE}

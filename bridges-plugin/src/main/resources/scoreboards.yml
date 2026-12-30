@@ -1,0 +1,14 @@
+# Line texts are in the language files under scoreboard.<board>. This file only selects the lines.
+# {teams} expands to one line per team.
+scoreboards:
+  enabled: true
+  lobby: [blank, level, coins, blank, wins, kills, kd, blank, online, address]
+  waiting: [blank, map, players, kit, blank, status, blank, address]
+  preparation: [blank, bridges_in, blank, teams, blank, kit, kills, map]
+  combat: [blank, time, blank, teams, blank, kills, assists, map]
+  spectator: [blank, time, blank, teams, blank, spectating, map]
+bossbars:
+  preparation: true
+  bridges: true
+  deathmatch: true
+  objective: true

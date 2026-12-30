@@ -1,0 +1,7 @@
+id: void-1
+enabled: true
+mode: void
+# INSTANCE: a fresh world per match. REGION: the arena stands in an existing world and is repaired after each match.
+strategy: INSTANCE
+# The first map is loaded first; with more than one, players vote.
+maps: [obsidian_sanctum, aether_spires, clockwork_citadel]

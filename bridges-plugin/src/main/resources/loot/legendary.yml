@@ -1,0 +1,10 @@
+# Central chests of the tier "legendary". Weight is relative to the other entries. Files with other names can be used by custom maps.
+id: legendary
+rolls: "2-2"
+entries:
+  - {material: DIAMOND_CHESTPLATE, amount: "1", weight: 4}
+  - {material: DIAMOND_SWORD, amount: "1", weight: 6, enchantments: {sharpness: 1}}
+  - {material: GOLDEN_APPLE, amount: "2-3", weight: 10}
+  - {material: ENCHANTED_BOOK, amount: "1", weight: 6, enchantments: {protection: 3}}
+  - {material: ENDER_PEARL, amount: "1-2", weight: 6}
+  - {material: DIAMOND, amount: "3-4", weight: 8}

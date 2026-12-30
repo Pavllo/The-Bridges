@@ -1,0 +1,15 @@
+performance:
+  # Blocks changed per tick by one bridge animation, by the paste system and by region resets.
+  bridge-blocks-per-tick: 200
+  paste-blocks-per-tick: 4000
+  # Paste and region resets also stop for this tick after so many milliseconds.
+  paste-milliseconds-per-tick: 12
+  particles-per-effect: 40
+  scoreboard-ticks: 10
+  hazard-ticks: 5
+  lobby-trail-ticks: 5
+  # Threads for map generation and file work. Changing this needs a restart.
+  worker-threads: 2
+  # Chunks loaded around every spawn before players are let in.
+  preload-radius-chunks: 3
+  loaded-maps: 12

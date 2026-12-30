@@ -1,0 +1,41 @@
+# Look of the menus. Texts are in the language files under gui.<menu>.
+theme:
+  border: GRAY_STAINED_GLASS_PANE
+  accent: LIME_STAINED_GLASS_PANE
+  back: ARROW
+  close: BARRIER
+  previous: SPECTRAL_ARROW
+  next: SPECTRAL_ARROW
+  confirm: LIME_CONCRETE
+  cancel: RED_CONCRETE
+  locked: GRAY_DYE
+# Ignore clicks that follow each other faster than this.
+click-delay-millis: 120
+icons:
+  play: COMPASS
+  quick_play: NETHER_STAR
+  arenas: FILLED_MAP
+  kits: CHEST
+  shop: EMERALD
+  cosmetics: AMETHYST_SHARD
+  profile: PLAYER_HEAD
+  statistics: BOOK
+  leaderboards: GOLD_INGOT
+  quests: WRITABLE_BOOK
+  achievements: DIAMOND
+  settings: COMPARATOR
+  language: GLOBE_BANNER_PATTERN
+  party: CAKE
+  vote: MAP
+  teams: WHITE_BANNER
+  leave: OAK_DOOR
+  classic: STONE_PICKAXE
+  duels: IRON_SWORD
+  doubles: GOLDEN_SWORD
+  squads: SHIELD
+  mega: BEACON
+  modern: ENDER_EYE
+  void: END_STONE
+  generate: GRASS_BLOCK
+# Resource pack models by icon name, used only with custom-item-textures.
+models: {}

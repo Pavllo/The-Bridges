@@ -1,0 +1,7 @@
+id: squads-1
+enabled: true
+mode: squads
+# INSTANCE: a fresh world per match. REGION: the arena stands in an existing world and is repaired after each match.
+strategy: INSTANCE
+# The first map is loaded first; with more than one, players vote.
+maps: [lost_civilization, coral_archipelago, jungle_expedition]

@@ -1,0 +1,43 @@
+lobby:
+  # One of: void_citadel_hub, seasons_sanctuary, clockwork_atrium, trial_bastion_lobby, aether_observatory. Generated on the first start, no download needed.
+  map: seasons_sanctuary
+  seed: 1
+  # Set by /bridges lobby setspawn. Leave the world empty to use the generated lobby.
+  spawn:
+    world: ""
+    x: 0
+    y: 0
+    z: 0
+    yaw: 0
+    pitch: 0
+  clear-weather: true
+  # Blocks below this height count as a fall into the void.
+  void-y: 20
+hotbar:
+  selector: {slot: 1, material: COMPASS, action: modes}
+  kits: {slot: 2, material: CHEST, action: kits}
+  statistics: {slot: 3, material: BOOK, action: profile}
+  shop: {slot: 5, material: EMERALD, action: shop}
+  cosmetics: {slot: 7, material: NETHER_STAR, action: cosmetics}
+  settings: {slot: 8, material: COMPARATOR, action: settings}
+  hub: {slot: 9, material: OAK_DOOR, action: hub}
+npcs:
+  enabled: true
+  # Any living entity. Citizens is used instead when it is installed and enabled in config.yml.
+  entity: MANNEQUIN
+  # Each name is an interaction point of the generated lobby. "action" opens a menu or joins a mode.
+  points:
+    quick_play: {action: "play", helmet: DIAMOND_HELMET, hand: DIAMOND_SWORD}
+    classic: {action: "play classic", helmet: IRON_HELMET, hand: STONE_PICKAXE}
+    duels: {action: "play duels", helmet: GOLDEN_HELMET, hand: IRON_SWORD}
+    doubles: {action: "play doubles", helmet: CHAINMAIL_HELMET, hand: GOLDEN_SWORD}
+    squads: {action: "play squads", helmet: IRON_HELMET, hand: SHIELD}
+    mega: {action: "play mega", helmet: NETHERITE_HELMET, hand: NETHERITE_AXE}
+    modern: {action: "play modern", helmet: TURTLE_HELMET, hand: ENDER_EYE}
+    kit_shop: {action: "kits", helmet: LEATHER_HELMET, hand: CHEST}
+    cosmetics: {action: "cosmetics", helmet: LEATHER_HELMET, hand: AMETHYST_SHARD}
+    leaderboards: {action: "leaderboards", helmet: GOLDEN_HELMET, hand: GOLD_INGOT}
+    quests: {action: "quests", helmet: LEATHER_HELMET, hand: WRITABLE_BOOK}
+    tutorial: {action: "tutorial", helmet: LEATHER_HELMET, hand: BOOK}
+# Added to the points above when you run /bridges lobby setnpc <name>.
+custom-points: {}

@@ -1,0 +1,17 @@
+# Purely visual. categories: KILL_EFFECT, VICTORY_EFFECT, BRIDGE_PARTICLE, LOBBY_TRAIL, TITLE, CHAT_TAG, TEAM_SELECT
+# Names are in the language files under cosmetic.<id>. "permission" makes an item free for its holders.
+cosmetics:
+  kill_lightning: {category: KILL_EFFECT, price: 800, icon: LIGHTNING_ROD, particle: electric_spark, sound: entity.lightning_bolt.impact}
+  kill_hearts: {category: KILL_EFFECT, price: 400, icon: POPPY, particle: heart, sound: entity.player.levelup}
+  kill_flames: {category: KILL_EFFECT, price: 600, icon: BLAZE_POWDER, particle: flame, sound: entity.blaze.shoot}
+  victory_fireworks: {category: VICTORY_EFFECT, price: 700, icon: FIREWORK_ROCKET, particle: firework, sound: entity.firework_rocket.twinkle}
+  victory_totem: {category: VICTORY_EFFECT, price: 1200, icon: TOTEM_OF_UNDYING, particle: totem_of_undying, sound: item.totem.use}
+  bridge_cherry: {category: BRIDGE_PARTICLE, price: 500, icon: CHERRY_SAPLING, particle: cherry_leaves}
+  bridge_soul: {category: BRIDGE_PARTICLE, price: 500, icon: SOUL_TORCH, particle: soul_fire_flame}
+  trail_notes: {category: LOBBY_TRAIL, price: 300, icon: NOTE_BLOCK, particle: note}
+  trail_end: {category: LOBBY_TRAIL, price: 450, icon: END_ROD, particle: end_rod}
+  title_architect: {category: TITLE, price: 600, icon: NAME_TAG}
+  title_veteran: {category: TITLE, price: 900, icon: NAME_TAG}
+  tag_star: {category: CHAT_TAG, price: 350, icon: GLOWSTONE_DUST}
+  tag_crown: {category: CHAT_TAG, price: 1000, icon: GOLDEN_HELMET}
+  team_burst: {category: TEAM_SELECT, price: 250, icon: FIREWORK_STAR, particle: wax_on, sound: block.amethyst_block.chime}

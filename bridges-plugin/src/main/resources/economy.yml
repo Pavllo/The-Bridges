@@ -1,0 +1,7 @@
+economy:
+  enabled: true
+  # Only for players who join for the first time.
+  starting-balance: 0
+  # The currency name is translated: see "currency" in lang_hr.yml and lang_en.yml.
+  # Makes Bridge Coins the Vault currency, so other plugins can use them. Off by default to not clash with an existing economy.
+  provide-vault: false

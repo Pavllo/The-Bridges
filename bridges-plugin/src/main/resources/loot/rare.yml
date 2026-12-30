@@ -1,0 +1,11 @@
+# Central chests of the tier "rare". Weight is relative to the other entries. Files with other names can be used by custom maps.
+id: rare
+rolls: "2-4"
+entries:
+  - {material: DIAMOND, amount: "1-2", weight: 12}
+  - {material: GOLDEN_APPLE, amount: "1", weight: 12}
+  - {material: BOW, amount: "1", weight: 10, enchantments: {power: 1}}
+  - {material: IRON_SWORD, amount: "1", weight: 9, enchantments: {sharpness: 1}}
+  - {material: EXPERIENCE_BOTTLE, amount: "5-10", weight: 12}
+  - {material: ENCHANTED_BOOK, amount: "1", weight: 9, enchantments: {protection: 1}}
+  - {material: COBWEB, amount: "2-4", weight: 6}

@@ -1,0 +1,7 @@
+id: mega-1
+enabled: true
+mode: mega
+# INSTANCE: a fresh world per match. REGION: the arena stands in an existing world and is repaired after each match.
+strategy: INSTANCE
+# The first map is loaded first; with more than one, players vote.
+maps: [mountain_stronghold, forest_kingdom]

@@ -1,0 +1,61 @@
+# MineplexBridges. Each setting lives in exactly one file:
+#   config.yml       general behaviour, combat, visuals, proxy
+#   modes/*.yml      every gameplay rule of a mode (this is what decides timers, damage, bridges, kits)
+#   arenas/*.yml     which mode and maps an arena uses
+#   maps/*.yml       seeds and generation overrides of the built-in maps
+# After editing, run /bridges reload. Running matches keep the rules they started with.
+general:
+  default-language: hr
+  # Mode used by /bridges play without an argument and by Quick Play when no other arena fits.
+  default-mode: classic
+  debug: false
+
+server:
+  # Shown on the scoreboard.
+  address: play.example.net
+  # Send every joining player to the main lobby. Turn this off on a server that also runs other games.
+  lobby-on-join: true
+
+combat:
+  # How long a hit counts for kill credit, assists and combat logging.
+  attribution-seconds: 15
+
+reconnect:
+  enabled: true
+  # The slot and inventory are kept this long.
+  reserve-seconds: 120
+  # Leaving within the attribution window after being hit counts as a death.
+  combat-log-is-death: true
+
+chat:
+  # In a match, chat goes to the team. A leading ! sends to everyone in the arena.
+  team-chat-default: true
+  global-prefix: "!"
+
+commands:
+  # Commands allowed during a match. Players with bridges.bypass.commands may use all.
+  allowed-in-match: [bridges, br, most, mostovi, msg, tell, r, helpop, report]
+
+visuals:
+  particles: true
+  sounds: true
+  fireworks: true
+  # Optional resource pack. The game is complete without it, and players who decline can still play.
+  custom-resource-pack: false
+  resource-pack-url: ""
+  resource-pack-sha1: ""
+  # Uses the "model" entries of kits.yml and guis.yml. Only useful together with a pack that provides those models.
+  custom-item-textures: false
+
+proxy:
+  # Works with BungeeCord and with Velocity (bungee-plugin-message-channel = true).
+  enabled: false
+  hub-server: lobby
+
+integrations:
+  placeholderapi: true
+  miniplaceholders: true
+  vault: true
+  luckperms: true
+  citizens: true
+  worldedit: true

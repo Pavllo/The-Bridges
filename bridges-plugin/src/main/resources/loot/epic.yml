@@ -1,0 +1,11 @@
+# Central chests of the tier "epic". Weight is relative to the other entries. Files with other names can be used by custom maps.
+id: epic
+rolls: "2-3"
+entries:
+  - {material: DIAMOND, amount: "2-3", weight: 12}
+  - {material: GOLDEN_APPLE, amount: "1-2", weight: 12}
+  - {material: ENCHANTED_BOOK, amount: "1", weight: 8, enchantments: {sharpness: 2}}
+  - {material: ENCHANTED_BOOK, amount: "1", weight: 8, enchantments: {protection: 2}}
+  - {material: ENDER_PEARL, amount: "1", weight: 6}
+  - {material: DIAMOND_HELMET, amount: "1", weight: 4}
+  - {material: DIAMOND_BOOTS, amount: "1", weight: 4}

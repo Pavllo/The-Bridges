@@ -1,0 +1,18 @@
+# End Rift. Hazard: void. The terrain itself is built in; these values change how it is generated.
+# After changing seed, resources or bridge width run: /bridges map generate end_rift
+id: end_rift
+enabled: true
+# 0 uses the built-in seed.
+seed: 0
+# 0 uses the width of the mode.
+bridge-width: 0
+# Ore blocks and logs per team island. Leave out a line to use the default for the arena size.
+resources: {}
+#  coal: 100
+#  iron: 125
+#  gold: 20
+#  redstone: 30
+#  diamond: 16
+#  lapis: 20
+#  logs: 130
+icon: END_STONE

@@ -1,0 +1,11 @@
+# Central chests of the tier "common". Weight is relative to the other entries. Files with other names can be used by custom maps.
+id: common
+rolls: "3-5"
+entries:
+  - {material: BREAD, amount: "2-5", weight: 20}
+  - {material: COOKED_BEEF, amount: "2-4", weight: 16}
+  - {material: ARROW, amount: "4-10", weight: 20}
+  - {material: IRON_INGOT, amount: "1-3", weight: 14}
+  - {material: COAL, amount: "3-6", weight: 10}
+  - {material: LEATHER, amount: "2-4", weight: 8}
+  - {material: STRING, amount: "2-4", weight: 8}

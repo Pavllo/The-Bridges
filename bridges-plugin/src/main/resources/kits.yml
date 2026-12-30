@@ -1,0 +1,34 @@
+# price: 0 with an empty permission means free for everyone. With a permission, the kit is free for holders and
+#   costs "price" for others; a price of -1 makes it available through the permission only.
+# rent-hours: 0 sells the kit for good, otherwise for that many hours.
+# starting-items: MATERIAL, MATERIAL:amount, or {material, amount, enchantments: {efficiency: 1}, unbreakable}.
+# Names and subtitles are in the language files under kit.<id>.
+kits:
+  miner:
+    {enabled: true, category: CLASSIC, icon: IRON_PICKAXE, price: 0, permission: "", rent-hours: 0, starting-items: [STONE_PICKAXE], abilities: [haste, ore_radar]}
+  apple:
+    {enabled: true, category: CLASSIC, icon: APPLE, price: 0, permission: "", rent-hours: 0, starting-items: [], abilities: [apple_supply, apple_throw]}
+  berserker:
+    {enabled: true, category: CLASSIC, icon: STONE_AXE, price: 0, permission: "", rent-hours: 0, starting-items: [STONE_AXE], abilities: [axe_leap, axe_fury]}
+  archer:
+    {enabled: true, category: CLASSIC, icon: BOW, price: 1000, permission: "", rent-hours: 0, starting-items: [BOW, "ARROW:4"], abilities: [arrow_supply]}
+  brawler:
+    {enabled: true, category: CLASSIC, icon: IRON_CHESTPLATE, price: 1000, permission: "", rent-hours: 0, starting-items: [], abilities: [brawler_stance, brawler_grit]}
+  bomber:
+    {enabled: true, category: CLASSIC, icon: TNT, price: 1500, permission: "", rent-hours: 0, starting-items: [], abilities: [charge_supply, tnt_throw]}
+  knight:
+    {enabled: true, category: MODERN, icon: SHIELD, price: 0, permission: "", rent-hours: 0, starting-items: [WOODEN_SWORD, SHIELD], abilities: [bulwark, shield_bash]}
+  builder:
+    {enabled: true, category: MODERN, icon: BRICKS, price: 0, permission: "", rent-hours: 0, starting-items: ["COBBLESTONE:32", WOODEN_PICKAXE], abilities: [block_supply, rapid_bridge]}
+  modern_archer:
+    {enabled: true, category: MODERN, icon: CROSSBOW, price: 800, permission: "", rent-hours: 0, starting-items: [BOW, "ARROW:6"], abilities: [arrow_supply, arrow_rain, marked_shot]}
+  engineer:
+    {enabled: true, category: MODERN, icon: REDSTONE, price: 1000, permission: "", rent-hours: 0, starting-items: [], abilities: [mine, turret]}
+  void_hopper:
+    {enabled: true, category: MODERN, icon: ENDER_PEARL, price: 1200, permission: "", rent-hours: 0, starting-items: [], abilities: [ender_leap, void_step]}
+  frost_mage:
+    {enabled: true, category: MODERN, icon: SNOWBALL, price: 1000, permission: "", rent-hours: 0, starting-items: [], abilities: [frost_wave]}
+  blacksmith:
+    {enabled: true, category: MODERN, icon: ANVIL, price: 800, permission: "", rent-hours: 0, starting-items: ["IRON_INGOT:2"], abilities: [repair_mastery, forge]}
+  scout:
+    {enabled: true, category: MODERN, icon: SPYGLASS, price: 800, permission: "", rent-hours: 0, starting-items: [], abilities: [swift, recon]}

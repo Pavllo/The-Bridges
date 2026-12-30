@@ -1,0 +1,64 @@
+# type: what the ability does. trigger: RIGHT_CLICK, SNEAK_RIGHT_CLICK, LEFT_CLICK, PROJECTILE_HIT, KILL, BLOCK_BREAK,
+#   DAMAGE_RECEIVED, PASSIVE (every "interval" seconds) or START (once per life).
+# states: preparation, bridges (while they build), combat (bridges open and deathmatch).
+# charges: uses before the cooldown starts. cost: material and amount taken from the inventory.
+# item: the item that carries an active ability; "*_AXE" means any axe. The kit hands it out unless gives-item is false. Everything below "params" belongs to the type.
+# Names are in the language files under ability.<id>.
+abilities:
+  # ---- classic kits
+  haste:
+    {type: potion, trigger: PASSIVE, interval: 4, states: [preparation, bridges, combat], params: {effect: haste, level: 1, seconds: 8}}
+  ore_radar:
+    {type: ore_radar, trigger: RIGHT_CLICK, cooldown: 30, states: [preparation, bridges, combat], item: RECOVERY_COMPASS, sound: block.amethyst_block.chime, params: {radius: 10, seconds: 6, max: 24}}
+  axe_leap:
+    {type: leap, trigger: RIGHT_CLICK, cooldown: 8, states: [combat], item: "*_AXE", sound: entity.phantom.flap, particle: cloud, params: {strength: 1.15, lift: 0.45}}
+  axe_fury:
+    {type: damage_modifier, trigger: PASSIVE, states: [bridges, combat], params: {dealt-bonus: 1.0, weapon: "_AXE"}}
+  arrow_supply:
+    {type: item_supply, trigger: PASSIVE, interval: 20, states: [preparation, bridges, combat], params: {material: ARROW, max: 8}}
+  apple_supply:
+    {type: item_supply, trigger: PASSIVE, interval: 20, states: [preparation, bridges, combat], params: {material: APPLE, max: 16}}
+  apple_throw:
+    {type: throw_item, trigger: LEFT_CLICK, cooldown: 1, states: [combat], item: APPLE, cost: {material: APPLE, amount: 1}, sound: entity.snowball.throw, params: {damage: 2.0, speed: 1.5}}
+  charge_supply:
+    {type: item_supply, trigger: PASSIVE, interval: 45, states: [bridges, combat], params: {material: TNT, max: 2}}
+  tnt_throw:
+    {type: throw_tnt, trigger: LEFT_CLICK, cooldown: 3, states: [combat], item: TNT, cost: {material: TNT, amount: 1}, sound: entity.tnt.primed, params: {speed: 0.9, fuse-ticks: 50, power: 2.5}}
+  brawler_stance:
+    {type: damage_modifier, trigger: PASSIVE, states: [bridges, combat], params: {dealt-bonus: -0.5, knockback-dealt: 1.15, knockback-taken: 0.85}}
+  brawler_grit:
+    {type: potion, trigger: KILL, cooldown: 5, states: [combat], params: {effect: regeneration, level: 1, seconds: 5}}
+  # ---- modern kits
+  bulwark:
+    {type: attribute, trigger: PASSIVE, interval: 5, states: [preparation, bridges, combat], params: {attributes: {knockback_resistance: 0.2, armor: 2.0}}}
+  shield_bash:
+    {type: shield_bash, trigger: SNEAK_RIGHT_CLICK, cooldown: 25, states: [combat], item: SHIELD, gives-item: false, sound: item.shield.block, particle: sweep_attack, params: {dash: 0.9, radius: 3.0, knockback: 1.1, damage: 2.0}}
+  rapid_bridge:
+    {type: rapid_bridge, trigger: RIGHT_CLICK, cooldown: 30, states: [combat], item: BRICK, sound: block.stone.place, params: {length: 5}}
+  block_supply:
+    {type: item_supply, trigger: PASSIVE, interval: 15, states: [preparation, bridges, combat], params: {material: COBBLESTONE, amount: 4, max: 64}}
+  arrow_rain:
+    {type: arrow_rain, trigger: LEFT_CLICK, cooldown: 25, states: [combat], item: BOW, cost: {material: ARROW, amount: 3}, sound: item.crossbow.shoot, params: {arrows: 7, spread: 10, speed: 1.9, damage: 1.5}}
+  marked_shot:
+    {type: potion, trigger: PROJECTILE_HIT, cooldown: 6, states: [combat], params: {effect: slowness, level: 1, seconds: 3, target: true}}
+  mine:
+    {type: mine, trigger: RIGHT_CLICK, cooldown: 40, charges: 2, states: [combat], item: HEAVY_WEIGHTED_PRESSURE_PLATE, sound: block.tripwire.click_on, params: {radius: 2.2, damage: 5.0, knockback: 0.9, lifetime: 60, arm-seconds: 2}}
+  turret:
+    {type: turret, trigger: SNEAK_RIGHT_CLICK, cooldown: 40, states: [combat], item: HEAVY_WEIGHTED_PRESSURE_PLATE, sound: block.dispenser.fail, params: {radius: 9, damage: 1.5, lifetime: 12, shots-per-second: 1}}
+  ender_leap:
+    {type: ender_leap, trigger: RIGHT_CLICK, cooldown: 35, states: [combat], item: ECHO_SHARD, sound: entity.enderman.teleport, particle: portal, params: {distance: 12, slow-falling: 2}}
+  frost_wave:
+    {type: area_effect, trigger: RIGHT_CLICK, cooldown: 30, states: [combat], item: PRISMARINE_CRYSTALS, sound: block.glass.break, particle: snowflake, params: {radius: 6, seconds: 4, effects: {slowness: 2, mining_fatigue: 1}}}
+  repair_mastery:
+    {type: repair, trigger: PASSIVE, interval: 20, states: [preparation, bridges, combat], params: {durability: 2, items: 1}}
+  forge:
+    {type: repair, trigger: RIGHT_CLICK, cooldown: 60, states: [preparation, bridges, combat], item: BLAZE_POWDER, sound: block.anvil.use, particle: lava, params: {durability: 80, items: 3}}
+  swift:
+    {type: attribute, trigger: PASSIVE, interval: 5, states: [preparation, bridges, combat], params: {attributes: {movement_speed: 0.08}, multiply: true}}
+  recon:
+    {type: recon, trigger: RIGHT_CLICK, cooldown: 45, states: [combat], item: SPYGLASS, sound: block.beacon.activate, params: {radius: 40, seconds: 8, max: 5}}
+  void_step:
+    {type: potion, trigger: DAMAGE_RECEIVED, cooldown: 20, states: [combat], params: {effect: slow_falling, level: 1, seconds: 2}}
+  # Not used by a built-in kit; add it to any kit for automatic smelting.
+  auto_smelt:
+    {type: auto_smelt, trigger: BLOCK_BREAK, states: [preparation, bridges, combat]}
