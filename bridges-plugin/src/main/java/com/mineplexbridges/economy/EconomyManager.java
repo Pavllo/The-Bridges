@@ -57,6 +57,11 @@ public final class EconomyManager {
         return result;
     }
 
+    /** While a purchase is under way the cached balance is about to change. */
+    public boolean isBuying(UUID id) {
+        return buying.contains(id);
+    }
+
     public void update(UUID id, long balance) {
         PlayerProfile profile = profiles.get(id);
         if (profile != null) {

@@ -90,7 +90,11 @@ public final class MapService {
     }
 
     public String displayName(String map) {
-        return library.find(map).map(MapSpec::name).orElse(map.replace('_', ' '));
+        return library.find(map).map(MapSpec::name).orElseGet(() -> {
+            // Pasted copies are named after the original with a number behind.
+            String original = map.replaceFirst("_\\d+$", "");
+            return library.find(original).map(MapSpec::name).orElse(map.replace('_', ' '));
+        });
     }
 
     public Key key(String map, Ruleset rules) {
@@ -151,6 +155,11 @@ public final class MapService {
             }
         }
         return future;
+    }
+
+    /** For maps that were transformed after loading. */
+    public LoadedMap wrap(ArenaMap map) {
+        return new LoadedMap(map, palette);
     }
 
     public void forget(String map) {

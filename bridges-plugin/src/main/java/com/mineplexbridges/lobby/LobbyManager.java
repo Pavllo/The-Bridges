@@ -217,6 +217,10 @@ public final class LobbyManager {
         return spawn != null && spawn.getWorld() == world;
     }
 
+    public boolean isWeatherClear() {
+        return config.get().lobby().getBoolean("lobby.clear-weather", true);
+    }
+
     public void send(Player player) {
         SavedState.reset(player, GameMode.ADVENTURE, attributes);
         inside.add(player.getUniqueId());

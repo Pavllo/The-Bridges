@@ -24,7 +24,9 @@ public final class MapValidator {
         Walker closed = new Walker(blocks);
         Walker open = new Walker(map.withBridges());
         checkSpawns(meta, blocks, closed);
-        checkBalance(meta);
+        if (!isCustom(meta)) {
+            checkBalance(meta);
+        }
 
         for (int team = 0; team < meta.teamCount; team++) {
             BitSet reached = closed.flood(meta.teamSpawns.get(team).get(0));
@@ -80,6 +82,11 @@ public final class MapValidator {
         meta.validated = meta.errors.isEmpty();
     }
 
+    /** Built by hand and recorded with the arena commands, so there is no ore budget to compare with. */
+    private static boolean isCustom(MapMetadata meta) {
+        return "CUSTOM".equals(meta.category);
+    }
+
     /** Lobbies need a safe spawn from which every interaction point can be reached on foot. */
     public void validateLobby(ArenaMap map) {
         MapMetadata meta = map.metadata();
@@ -107,13 +114,13 @@ public final class MapValidator {
         if (meta.teamSpawns.size() != meta.teamCount || meta.teamIslands.size() != meta.teamCount) {
             meta.errors.add("Metadata is missing team spawns or islands");
         }
-        if (meta.centralIsland == null || meta.bounds == null || meta.bridges.isEmpty() || meta.loot.isEmpty()) {
+        if (meta.centralIsland == null || meta.bounds == null || meta.bridges.isEmpty() || meta.loot.isEmpty() && !isCustom(meta)) {
             meta.errors.add("Metadata is missing the central island, bounds, bridges or loot");
         }
         for (int i = 0; i < meta.teamIslands.size(); i++) {
             MapMetadata.Region a = meta.teamIslands.get(i);
-            double toCenter = Math.hypot(a.centerX() - 0.5, a.centerZ() - 0.5);
-            if (meta.centralIsland != null && toCenter < a.radius() + meta.centralIsland.radius()) {
+            MapMetadata.Region center = meta.centralIsland;
+            if (center != null && Math.hypot(a.centerX() - center.centerX(), a.centerZ() - center.centerZ()) < a.radius() + center.radius()) {
                 meta.errors.add("Region " + a.id() + " overlaps the central island");
             }
             for (int j = i + 1; j < meta.teamIslands.size(); j++) {
