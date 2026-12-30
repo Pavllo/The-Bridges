@@ -405,7 +405,7 @@ final class ClassicMaps {
                 .plants(0.2, "short_grass", "white_tulip", "allium", "cornflower", "short_grass")
                 .caves("calcite", "smooth_quartz")
                 .animals("SHEEP", "SHEEP", "SHEEP", "COW", "CHICKEN")
-                .slots(MapKit.slots("LANDMARK", 180, 0.6, "SPAWN", 0, 0.12, "VILLAGE", 95, 0.6, "FARM", -95, 0.6, "MINE", 140, 0.5, "MINE2", -140, 0.5))
+                .slots(MapKit.slots("LANDMARK", 180, 0.6, "SPAWN", 0, 0.12, "VILLAGE", 95, 0.6, "FARM", -95, 0.6, "MINE", 130, 0.66, "MINE2", -130, 0.66))
                 .island(ctx -> {
                     ctx.arch().temple(ctx.on("LANDMARK"), ctx.scale(9, 3), ctx.scale(6, 3), ctx.scale(8, 4));
                     if (ctx.large()) {
