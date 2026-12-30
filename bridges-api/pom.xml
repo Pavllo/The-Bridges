@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.mineplexbridges</groupId><artifactId>mineplex-bridges</artifactId><version>1.0.0</version></parent>
+  <artifactId>bridges-api</artifactId>
+  <dependencies>
+    <dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId></dependency>
+  </dependencies>
+
+</project>
