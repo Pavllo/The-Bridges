@@ -55,6 +55,7 @@ public final class ArenaActions {
                     messages.send(sender, "admin.arena.reset", "arena", arena.id());
                 }
                 case "start" -> messages.send(sender, games.forceStart(arena) ? "admin.arena.started" : "admin.arena.not-startable", "arena", arena.id());
+                case "dropbridges" -> messages.send(sender, games.dropBridges(arena) ? "admin.arena.bridges-dropped" : "admin.arena.bridges-impossible", "arena", arena.id());
                 case "stop" -> {
                     if (arena.state() == GameState.WAITING || arena.state() == GameState.RESETTING) {
                         messages.send(sender, "admin.arena.not-running", "arena", arena.id());

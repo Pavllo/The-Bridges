@@ -1,5 +1,6 @@
 package com.mineplexbridges.command;
 
+import com.mineplexbridges.bots.BotManager;
 import com.mineplexbridges.admin.ArenaEditor;
 import com.mineplexbridges.admin.AuditLog;
 import com.mineplexbridges.admin.MapAdmin;
@@ -56,7 +57,7 @@ public final class BridgesCommand implements TabExecutor {
     public record Services(ConfigManager config, MessageService messages, ArenaManager arenas, GameManager games, MatchmakingManager matchmaking, PartyManager parties,
                            PlayerProfileManager profiles, PlayerRepository repository, EconomyManager economy, PlayerMenus menus, AdminMenus adminMenus, ArenaActions actions,
                            ArenaEditor editor, MapService maps, MapAdmin mapAdmin, LobbyManager lobby, SchedulerAdapter scheduler, IntegrationManager integrations, AuditLog audit,
-                           DebugCommand debug, Consumer<CommandSender> reload, Consumer<Player> hub) { }
+                           DebugCommand debug, BotManager bots, Consumer<CommandSender> reload, Consumer<Player> hub) { }
 
     private interface Suggestions extends BiFunction<CommandSender, String[], List<String>> { }
 
@@ -173,10 +174,97 @@ public final class BridgesCommand implements TabExecutor {
         add("status", "bridges.admin", 0, "", (sender, args) -> s.debug().status(sender), NONE);
         add("coins", "bridges.admin.economy", 3, "(give|take|set) (player) (amount)", this::coins,
                 (sender, args) -> args.length == 1 ? List.of("give", "take", "set") : args.length == 2 ? online() : args.length == 3 ? List.of("100", "500", "1000") : List.of());
+        add("start", "bridges.admin.match", 0, "[arena|mode]", this::start, first(() -> {
+            List<String> names = new ArrayList<>(s.arenas().all().stream().map(ArenaInstance::id).toList());
+            names.addAll(s.config().get().modes().values().stream().filter(m -> m.enabled).map(m -> m.id).toList());
+            return names;
+        }));
+        add("dropbridges", "bridges.admin.match", 0, "[arena]", (sender, args) -> {
+            ArenaInstance arena = current(sender, args, 0);
+            if (arena != null) {
+                s.actions().run(sender, "dropbridges", arena);
+            }
+        }, arenaNames());
+        add("bot", "bridges.admin.bots", 1, BOT_USAGE, this::bot, (sender, args) -> switch (args.length) {
+            case 1 -> List.of("add", "fill", "remove");
+            case 2 -> args[0].equalsIgnoreCase("add") ? List.of("1", "3", "5", "10") : List.of("easy", "normal");
+            case 3 -> List.of("easy", "normal");
+            default -> List.of();
+        });
         add("debug", "bridges.admin.debug", 0, "[" + String.join("|", DebugCommand.NAMES) + "]", (sender, args) -> s.debug().run(sender, args), s.debug()::suggest);
         add("lobby", "bridges.admin.map", 1, "(setspawn|setnpc|generate|paste) [name]", this::lobby, (sender, args) -> args.length == 1
                 ? List.of("setspawn", "setnpc", "generate", "paste") : args.length == 2 && (args[0].equals("generate") || args[0].equals("paste")) ? LobbyGenerator.ids()
                 : args.length == 2 && args[0].equals("setnpc") ? LobbyGenerator.POINTS : List.of());
+    }
+
+    /** The named arena, or the one the sender is in. */
+    private ArenaInstance current(CommandSender sender, String[] args, int index) {
+        ArenaInstance arena = args.length > index ? s.arenas().get(args[index].toLowerCase(Locale.ROOT)) : sender instanceof Player player ? s.arenas().of(player) : null;
+        if (arena == null) {
+            messages.send(sender, args.length > index ? "error.unknown-arena" : "admin.debug.no-arena", "arena", args.length > index ? args[index] : "");
+        }
+        return arena;
+    }
+
+    /** Starts without waiting for the queue or for enough players. Outside of an arena it joins a free one first. */
+    private void start(CommandSender sender, String[] args) {
+        Player player = sender instanceof Player p ? p : null;
+        ArenaInstance arena = args.length == 0 && player != null ? s.arenas().of(player) : null;
+        if (arena == null) {
+            String name = args.length > 0 ? args[0].toLowerCase(Locale.ROOT) : s.config().get().general().getString("general.default-mode", "classic");
+            arena = s.arenas().get(name);
+            if (arena == null) {
+                arena = s.arenas().all().stream().filter(a -> a.rules().id.equals(name) && a.isJoinable())
+                        .max(java.util.Comparator.comparingInt(a -> a.participants().size())).orElse(null);
+            }
+        }
+        if (arena == null) {
+            messages.send(sender, "admin.arena.none-free");
+            return;
+        }
+        if (player != null && s.arenas().of(player) == null && arena.isJoinable()) {
+            s.matchmaking().cancel(player.getUniqueId());
+            s.games().join(player, arena);
+        }
+        s.actions().run(sender, "start", arena);
+    }
+
+    private static final String BOT_USAGE = "(add|fill|remove) [amount] [easy|normal] [arena]";
+
+    private void bot(CommandSender sender, String[] args) {
+        String action = args[0].toLowerCase(Locale.ROOT);
+        if (!List.of("add", "fill", "remove").contains(action)) {
+            usage(sender, "bot", BOT_USAGE);
+            return;
+        }
+        int amount = action.equals("add") ? 1 : Integer.MAX_VALUE;
+        BotManager.Level level = BotManager.Level.EASY;
+        String name = null;
+        for (int i = 1; i < args.length; i++) {
+            String value = args[i].toLowerCase(Locale.ROOT);
+            if (value.matches("[1-9][0-9]{0,2}")) {
+                amount = Integer.parseInt(value);
+            } else if (value.equals("easy") || value.equals("normal")) {
+                level = BotManager.Level.valueOf(value.toUpperCase(Locale.ROOT));
+            } else {
+                name = value;
+            }
+        }
+        ArenaInstance arena = current(sender, name == null ? new String[0] : new String[] {name}, 0);
+        if (arena == null) {
+            return;
+        }
+        int count = action.equals("remove") ? s.bots().remove(arena, amount) : s.bots().add(arena, amount, level);
+        if (count == 0) {
+            messages.send(sender, action.equals("remove") ? "admin.bots.none" : "admin.bots.impossible", "arena", arena.id());
+            return;
+        }
+        s.audit().write(sender, "bot " + action + " " + count + " " + arena.id());
+        String key = action.equals("remove") ? "admin.bots.removed" : "admin.bots.added";
+        s.bots().announce(arena, key, count);
+        if (!(sender instanceof Player player) || s.arenas().of(player) != arena) {
+            messages.send(sender, key, "count", count, "players", arena.participants().size(), "max", arena.rules().maximumPlayers());
+        }
     }
 
     private void arenaCommands() {

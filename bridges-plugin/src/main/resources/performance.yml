@@ -1,7 +1,7 @@
 performance:
   # Blocks changed per tick by one bridge animation, by the paste system and by region resets.
   bridge-blocks-per-tick: 200
-  paste-blocks-per-tick: 4000
+  paste-blocks-per-tick: 20000
   # Paste and region resets also stop for this tick after so many milliseconds.
   paste-milliseconds-per-tick: 12
   particles-per-effect: 40

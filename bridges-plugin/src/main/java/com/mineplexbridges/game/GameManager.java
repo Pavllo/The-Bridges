@@ -13,6 +13,7 @@ import com.mineplexbridges.arena.GameTeam;
 import com.mineplexbridges.arena.Participant;
 import com.mineplexbridges.arena.Participant.Status;
 import com.mineplexbridges.arena.Stage;
+import com.mineplexbridges.bots.BotManager;
 import com.mineplexbridges.bridges.BridgeManager;
 import com.mineplexbridges.combat.CombatTracker;
 import com.mineplexbridges.config.ConfigManager;
@@ -74,10 +75,16 @@ public final class GameManager {
     private final Services s;
     private final MessageService messages;
     private int second;
+    private BotManager bots;
 
     public GameManager(Services services) {
         this.s = services;
         this.messages = services.messages();
+    }
+
+    /** The bots need the match flow and the match flow needs the bots. */
+    public void connect(BotManager bots) {
+        this.bots = bots;
     }
 
     // ---------------------------------------------------------------- joining and leaving
@@ -392,7 +399,7 @@ public final class GameManager {
             return;
         }
         Ruleset rules = arena.rules();
-        arena.test |= arena.participants().size() < rules.minimumPlayers;
+        arena.test |= arena.participants().size() < rules.minimumPlayers || arena.participants().stream().anyMatch(p -> p.bot);
         arena.startedAt = System.currentTimeMillis();
         arena.combatWindow(Math.max(1, s.config().get().general().getInt("combat.attribution-seconds", 15)) * 1000L);
         s.teams().assign(arena);
@@ -405,6 +412,10 @@ public final class GameManager {
             participant.status = Status.ALIVE;
             participant.startedAt = arena.startedAt;
             participant.lives = rules.lives;
+            if (participant.bot) {
+                bots.spawn(arena, participant);
+                continue;
+            }
             Player player = participant.player();
             if (player == null) {
                 continue;
@@ -417,7 +428,7 @@ public final class GameManager {
             messages.title(player, "title.start", 3, "team", arena.team(participant).display());
         }
         for (UUID id : List.copyOf(arena.participantMap().keySet())) {
-            if (Bukkit.getPlayer(id) == null) {
+            if (!arena.participant(id).bot && Bukkit.getPlayer(id) == null) {
                 arena.participantMap().remove(id);
             }
         }
@@ -457,12 +468,16 @@ public final class GameManager {
 
     /** Ends the preparation phase. Also used by the debug commands. */
     public boolean activateBridges(ArenaInstance arena) {
+        return activateBridges(arena, arena.rules().activation);
+    }
+
+    private boolean activateBridges(ArenaInstance arena, int seconds) {
         if (!arena.machine.transition(GameState.BRIDGES_ACTIVATING)) {
             return false;
         }
-        arena.countdown.start(arena.rules().activation);
+        arena.countdown.start(seconds);
         for (Player player : arena.audience()) {
-            messages.send(player, "game.bridge-warning", "seconds", arena.rules().activation);
+            messages.send(player, "game.bridge-warning", "seconds", seconds);
             messages.title(player, "title.bridges", 3);
             s.effects().sound(player, "event.raid.horn", 0.8f, 1);
         }
@@ -583,6 +598,29 @@ public final class GameManager {
         }
         eliminate(arena, participant, result, player.getLocation());
         // The next tick, so the respawn is already under way when the match ends.
+        s.scheduler().later(1, () -> checkEnd(arena));
+        return false;
+    }
+
+    /**
+     * The same rules for a bot.
+     *
+     * @return true when it comes back to life
+     */
+    public boolean botDied(ArenaInstance arena, Participant participant, Location at) {
+        if (!participant.isAlive()) {
+            return false;
+        }
+        CombatTracker.Result result = arena.combat().resolve(participant.id);
+        if (!arena.regionsOpen && arena.rules().respawnInPreparation) {
+            return true;
+        }
+        if (participant.lives > 0) {
+            participant.lives--;
+            credit(arena, participant, result, at);
+            return true;
+        }
+        eliminate(arena, participant, result, at);
         s.scheduler().later(1, () -> checkEnd(arena));
         return false;
     }
@@ -738,6 +776,7 @@ public final class GameManager {
         s.bridges().clear(arena);
         s.mining().clear(arena);
         s.deathmatch().clear(arena);
+        bots.clear(arena);
         for (Participant participant : arena.participants()) {
             s.arenas().bind(participant.id, null);
             s.abilities().clear(participant.id);
@@ -772,6 +811,21 @@ public final class GameManager {
             arena.test = true;
         }
         arena.countdown.shorten(5);
+        return true;
+    }
+
+    /** Drops the bridges right away instead of after the remaining preparation time. The match becomes a test. */
+    public boolean dropBridges(ArenaInstance arena) {
+        Ruleset rules = arena.rules();
+        int seconds = rules.bridgesAnimated ? Math.max(1, rules.bridgeAnimation) : 1;
+        if (arena.state() == GameState.PRE_GAME) {
+            activateBridges(arena, seconds);
+        } else if (arena.state() == GameState.BRIDGES_ACTIVATING) {
+            arena.countdown.shorten(seconds);
+        } else {
+            return false;
+        }
+        arena.test = true;
         return true;
     }
 

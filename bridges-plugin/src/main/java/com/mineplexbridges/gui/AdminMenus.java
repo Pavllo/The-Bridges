@@ -1,5 +1,6 @@
 package com.mineplexbridges.gui;
 
+import com.mineplexbridges.bots.BotManager;
 import com.mineplexbridges.admin.AuditLog;
 import com.mineplexbridges.admin.MapAdmin;
 import com.mineplexbridges.arena.ArenaInstance;
@@ -23,15 +24,17 @@ public final class AdminMenus {
     private final ArenaActions actions;
     private final MapService maps;
     private final MapAdmin mapAdmin;
+    private final BotManager bots;
     private final AuditLog audit;
 
-    public AdminMenus(GUIManager gui, MessageService messages, ArenaManager arenas, ArenaActions actions, MapService maps, MapAdmin mapAdmin, AuditLog audit) {
+    public AdminMenus(GUIManager gui, MessageService messages, ArenaManager arenas, ArenaActions actions, MapService maps, MapAdmin mapAdmin, BotManager bots, AuditLog audit) {
         this.gui = gui;
         this.messages = messages;
         this.arenas = arenas;
         this.actions = actions;
         this.maps = maps;
         this.mapAdmin = mapAdmin;
+        this.bots = bots;
         this.audit = audit;
     }
 
@@ -83,6 +86,20 @@ public final class AdminMenus {
                 }
             }));
         }
+        menu.set(20, gui.icon(player, "ZOMBIE_HEAD", "gui.admin.bots"), c -> guarded(player, "bridges.admin.bots", () -> {
+            int count = bots.add(arena, Integer.MAX_VALUE, BotManager.Level.EASY);
+            if (count == 0) {
+                messages.send(player, "admin.bots.impossible", "arena", arena.id());
+            } else {
+                audit.write(player, "bot fill " + count + " " + arena.id());
+                bots.announce(arena, "admin.bots.added", count);
+            }
+            arena(player, arena);
+        }));
+        menu.set(24, gui.icon(player, "IRON_CHAIN", "gui.admin.dropbridges"), c -> guarded(player, "bridges.admin.match", () -> {
+            actions.run(player, "dropbridges", arena);
+            arena(player, arena);
+        }));
         menu.set(22, gui.icon(player, "arenas", "gui.admin.arena-info", "mode", Text.of("mode." + arena.rules().id + ".name"), "state", state(arena),
                 "players", arena.participants().size(), "map", arena.stage() == null ? "-" : arena.meta().displayName, "maps", arena.definition.maps.size()));
         gui.back(player, menu, () -> arenas(player, 0));

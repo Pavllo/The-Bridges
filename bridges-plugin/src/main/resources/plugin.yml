@@ -1,0 +1,56 @@
+name: MineplexBridges
+version: 1.0.0
+main: com.mineplexbridges.BridgesPlugin
+api-version: '1.21.11'
+description: Bridges minigame. Prepare on your island, then fight when the bridges open.
+load: POSTWORLD
+softdepend: [WorldEdit, FastAsyncWorldEdit, Citizens, PlaceholderAPI, MiniPlaceholders, Vault, LuckPerms]
+commands:
+  bridges:
+    description: Play Bridges and manage arenas
+    usage: /bridges
+    aliases: [br, most, mostovi]
+permissions:
+  bridges.play:
+    description: Join arenas and use the menus
+    default: true
+  bridges.stats:
+    description: Statistics, leaderboards, quests and achievements
+    default: true
+  bridges.kits:
+    description: Kit menu and shop
+    default: true
+  bridges.cosmetics:
+    description: Cosmetics menu
+    default: true
+  bridges.admin:
+    description: Administrator menu and status
+    default: op
+  bridges.admin.arena:
+    default: op
+  bridges.admin.map:
+    default: op
+  bridges.admin.economy:
+    default: op
+  bridges.admin.reload:
+    default: op
+  bridges.admin.debug:
+    default: op
+  bridges.admin.match:
+    description: Start a match without waiting and drop the bridges early
+    default: op
+  bridges.admin.bots:
+    description: Add and remove bots
+    default: op
+  bridges.bypass.build:
+    description: Build in the lobby while in creative mode
+    default: op
+  bridges.bypass.commands:
+    description: Use every command during a match
+    default: op
+  bridges.kit.*:
+    description: Every kit without buying it
+    default: false
+  bridges.cosmetic.*:
+    description: Every cosmetic without buying it
+    default: false
