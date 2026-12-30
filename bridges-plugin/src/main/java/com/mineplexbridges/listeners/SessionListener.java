@@ -5,12 +5,15 @@ import com.mineplexbridges.arena.ArenaManager;
 import com.mineplexbridges.arena.GameTeam;
 import com.mineplexbridges.arena.Participant;
 import com.mineplexbridges.config.ConfigManager;
+import com.mineplexbridges.config.CosmeticDefinition;
+import com.mineplexbridges.cosmetics.CosmeticManager;
 import com.mineplexbridges.economy.RewardManager;
 import com.mineplexbridges.game.GameManager;
 import com.mineplexbridges.game.GameState;
 import com.mineplexbridges.lobby.LobbyManager;
 import com.mineplexbridges.lobby.NpcManager;
 import com.mineplexbridges.localization.MessageService;
+import com.mineplexbridges.localization.Text;
 import com.mineplexbridges.matchmaking.MatchmakingManager;
 import com.mineplexbridges.matchmaking.PartyManager;
 import com.mineplexbridges.player.PlayerProfile;
@@ -55,11 +58,13 @@ public final class SessionListener implements Listener {
     private final MatchmakingManager matchmaking;
     private final ScoreboardManager scoreboards;
     private final RewardManager rewards;
+    private final CosmeticManager cosmetics;
     private final Logger logger;
     private Function<Player, Component> chatPrefix = player -> Component.empty();
 
     public SessionListener(ConfigManager config, MessageService messages, ArenaManager arenas, GameManager games, LobbyManager lobby, NpcManager npcs, PlayerProfileManager profiles,
-                           PartyManager parties, MatchmakingManager matchmaking, ScoreboardManager scoreboards, RewardManager rewards, Logger logger) {
+                           PartyManager parties, MatchmakingManager matchmaking, ScoreboardManager scoreboards, RewardManager rewards,
+                           CosmeticManager cosmetics, Logger logger) {
         this.config = config;
         this.messages = messages;
         this.arenas = arenas;
@@ -71,6 +76,7 @@ public final class SessionListener implements Listener {
         this.matchmaking = matchmaking;
         this.scoreboards = scoreboards;
         this.rewards = rewards;
+        this.cosmetics = cosmetics;
         this.logger = logger;
     }
 
@@ -180,9 +186,17 @@ public final class SessionListener implements Listener {
         render(event, key, chatPrefix.apply(player), team, Component.text(text));
     }
 
+    /** The bought tag or title of a player, already with the space behind it. */
+    private Object badge(Player player, CosmeticDefinition.Category category) {
+        CosmeticDefinition cosmetic = cosmetics.selected(player, category);
+        return cosmetic == null ? Component.empty() : Text.of("cosmetic-chat." + cosmetic.id());
+    }
+
     private void render(AsyncChatEvent event, String key, Component prefix, GameTeam team, Component text) {
+        Object tag = badge(event.getPlayer(), CosmeticDefinition.Category.CHAT_TAG);
+        Object title = badge(event.getPlayer(), CosmeticDefinition.Category.TITLE);
         event.renderer((source, name, original, viewer) -> messages.get(viewer instanceof Player reader ? reader : Bukkit.getConsoleSender(), key, "rank", prefix,
-                "player", source.getName(), "team", team == null ? Component.empty() : team.display(), "message", text));
+                "tag", tag, "title", title, "player", source.getName(), "team", team == null ? Component.empty() : team.display(), "message", text));
     }
 
     // ---------------------------------------------------------------- commands

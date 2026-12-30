@@ -63,6 +63,11 @@ public final class NpcManager {
         spawn();
     }
 
+    /** After a reload, when figures or texts may have changed. */
+    public void respawn() {
+        spawn();
+    }
+
     private void spawn() {
         clear();
         if (!config.get().lobby().getBoolean("npcs.enabled", true)) {

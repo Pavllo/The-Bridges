@@ -1,0 +1,708 @@
+# Hrvatski tekstovi. Boje: &a, &#RRGGBB ili MiniMessage (<gold>). Nakon izmjene: /bridges reload.
+# {ime} se zamjenjuje vrijednošću. {seconds|sekunda|sekunde|sekundi} bira oblik riječi prema broju.
+# Tekst može biti i popis redaka. Obrisani tekstovi uzimaju se iz originala.
+prefix: '&6&lMostovi &8» &7'
+currency: 'novčića'
+word:
+  'yes': 'da'
+  'no': 'ne'
+
+error:
+  not-now: '{prefix}&cTo sada nije moguće.'
+  not-playing: '{prefix}&cNisi ni u jednoj areni.'
+  no-rejoin: '{prefix}&cNema meča u koji se možeš vratiti.'
+  nothing-to-confirm: '{prefix}&cNema ničega za potvrditi.'
+  unknown-command: '{prefix}&cNepoznata naredba. Popis: &f/bridges help'
+  no-permission: '{prefix}&cNemaš dopuštenje za to.'
+  players-only: '{prefix}&cTu naredbu može koristiti samo igrač.'
+  profile: '&cTvoj profil nije učitan. Pokušaj ponovno za koju minutu.'
+  usage: '{prefix}&cUpotreba: &f{usage}'
+  unknown-arena: '{prefix}&cArena &f{arena}&c ne postoji.'
+  unknown-player: '{prefix}&cIgrač &f{player}&c nije pronađen.'
+  unknown-mode: '{prefix}&cMod &f{mode}&c ne postoji.'
+  unknown-map: '{prefix}&cMapa &f{map}&c ne postoji.'
+  storage: '{prefix}&cBaza podataka trenutačno ne odgovara.'
+  save-failed: '{prefix}&cRezultat meča nije spremljen. Javi administratoru.'
+  already-playing: '{prefix}&cVeć si u meču.'
+  arena-full: '{prefix}&cArena je puna.'
+  arena-closed: '{prefix}&cArena trenutačno ne prima igrače.'
+  team-full: '{prefix}&cTaj tim ne može primiti još igrača.'
+  no-result: '{prefix}&cJoš nemaš rezultat zadnjeg meča.'
+  kit-unavailable: '{prefix}&cKit &f{kit}&c ovdje nije dostupan.'
+  purchase-failed: '{prefix}&cKupnja nije uspjela. Novčići nisu skinuti.'
+  command-blocked: '{prefix}&cTa naredba nije dopuštena tijekom meča.'
+
+help:
+  title: '&6&lMostovi &8- &7naredbe'
+  line: '&e/bridges {command} &8- &7{text}'
+  play: 'brzi ulazak u meč'
+  join: 'ulazak u određenu arenu'
+  spectate: 'gledanje meča'
+  leave: 'izlazak iz arene ili reda'
+  rejoin: 'povratak u prekinuti meč'
+  menu: 'glavni izbornik'
+  kit: 'odabir kita'
+  shop: 'trgovina'
+  cosmetics: 'ukrasi'
+  stats: 'statistika igrača'
+  top: 'ljestvice'
+  balance: 'stanje novčića'
+  quests: 'dnevni i tjedni zadaci'
+  achievements: 'postignuća'
+  lang: 'promjena jezika'
+  settings: 'osobne postavke'
+  hub: 'povratak u predvorje'
+  party: 'društvo s prijateljima'
+  admin: 'administratorski izbornik'
+  reload: 'ponovno učitavanje postavki'
+  status: 'stanje plugina'
+  coins: 'upravljanje novčićima'
+  debug: 'alati za testiranje'
+  lobby: 'uređivanje predvorja'
+  arena: 'uređivanje arena'
+  map: 'izrada i izvoz mapa'
+
+tutorial:
+  - '&6&lKako se igraju Mostovi'
+  - '&e1. &7Svaki tim počinje na svom otoku. Kopaj rudu i izradi opremu.'
+  - '&e2. &7Kad vrijeme istekne, mostovi se sami grade prema sredini.'
+  - '&e3. &7Tada počinje borba. Tko pogine, ispada iz meča.'
+  - '&e4. &7Čuvaj se vode i ponora. Pobjeđuje zadnji preostali tim.'
+
+lobby:
+  welcome: '{prefix}Dobro došao natrag u predvorje, &f{player}&7! Kompas otvara modove.'
+  resource-pack: '&7Paket resursa dodaje posebne ikone. Možeš igrati i bez njega.'
+
+queue:
+  joined: '{prefix}&aČekaš slobodno mjesto: &f{mode}&a. Odustani s &f/bridges leave'
+  left: '{prefix}&7Više ne čekaš u redu.'
+  waiting: '&eTražim arenu... &7{seconds} s'
+
+chat:
+  lobby: '{rank}{tag}{title}&7{player}&8: &f{message}'
+  arena: '{rank}{tag}{title}&7{player}&8: &f{message}'
+  spectator: '&8[Gledatelj] &7{player}&8: &7{message}'
+  team: '&8[{team}&8] {tag}&f{player}&8: &f{message}'
+  global: '&6[Svi] {team} {rank}{tag}{title}&f{player}&8: &f{message}'
+  party: '&d[Društvo] &f{player}&8: &f{message}'
+
+party:
+  help:
+    - '&d&lDruštvo'
+    - '&d/bridges party invite (igrač) &8- &7pozovi igrača'
+    - '&d/bridges party accept (igrač) &8- &7prihvati poziv'
+    - '&d/bridges party leave &8- &7napusti društvo'
+    - '&d/bridges party chat (poruka) &8- &7piši društvu'
+  list: '{prefix}&dDruštvo ({count}): &f{members}'
+  none: '{prefix}&cNisi u društvu.'
+  not-leader: '{prefix}&cTo može samo vođa društva, i to za svoje članove.'
+  leader-decides: '{prefix}&cVođa društva bira meč.'
+  self: '{prefix}&cNe možeš pozvati sebe.'
+  already-in-party: '{prefix}&c&f{player}&c je već u društvu.'
+  full: '{prefix}&cDruštvo je puno.'
+  already-invited: '{prefix}&c&f{player}&c već ima tvoj poziv.'
+  invited: '{prefix}&dPoziv je poslan igraču &f{player}&d.'
+  invitation:
+    - '{prefix}&f{player}&d te poziva u društvo.'
+    - '&7Prihvati s &f/bridges party accept {player} &7({seconds} {seconds|sekunda|sekunde|sekundi})'
+  no-invite: '{prefix}&cNemaš poziv igrača &f{player}&c.'
+  joined: '{prefix}&f{player}&d ulazi u društvo.'
+  left: '{prefix}&f{player}&d napušta društvo.'
+  disbanded: '{prefix}&dDruštvo je raspušteno.'
+  leader: '{prefix}&f{player}&d sada vodi društvo.'
+
+state:
+  waiting: '&aČeka igrače'
+  starting: '&eKreće uskoro'
+  pre_game: '&6Priprema'
+  bridges_activating: '&6Mostovi se grade'
+  bridges_active: '&cBorba'
+  deathmatch: '&4Završna borba'
+  ending: '&7Kraj'
+  resetting: '&7Obnavlja se'
+  disabled: '&8Isključena'
+  loading: '&7Učitava se'
+
+team:
+  red: '&cCrveni'
+  blue: '&9Plavi'
+  green: '&aZeleni'
+  yellow: '&eŽuti'
+  aqua: '&bTirkizni'
+  pink: '&dRozi'
+  white: '&fBijeli'
+  gray: '&7Sivi'
+
+mode:
+  classic: {name: 'Klasični', text: 'Izvorna igra: deset minuta pripreme, jedan život.'}
+  duels: {name: 'Dvoboj', text: 'Jedan na jedan s kratkom pripremom.'}
+  doubles: {name: 'Parovi', text: 'Četiri tima po dvoje.'}
+  squads: {name: 'Odredi', text: 'Četiri tima po četvero.'}
+  mega: {name: 'Mega', text: 'Velika bitka na velikim mapama.'}
+  modern: {name: 'Moderni', text: 'Kitovi s aktivnim sposobnostima i nove mape.'}
+  void: {name: 'Ponor', text: 'Umjesto vode ispod otoka je praznina.'}
+
+game:
+  join: '{prefix}&f{player}&7 ulazi u arenu &8(&f{players}&8/&f{max}&8)'
+  leave: '{prefix}&f{player}&7 izlazi iz arene &8(&f{players}&8/&f{max}&8)'
+  countdown: '{prefix}&eMeč počinje za &f{seconds} {seconds|sekundu|sekunde|sekundi}&e.'
+  countdown-cancelled: '{prefix}&cOdbrojavanje je prekinuto, nema dovoljno igrača.'
+  loading-map: '{prefix}&7Mapa se još priprema, samo trenutak.'
+  map-chosen: '{prefix}&7Izabrana mapa: &f{map}'
+  voted: '{prefix}&aGlas za mapu &f{map}&a je zabilježen.'
+  team-chosen: '{prefix}&aIzabran tim: {team}&a.'
+  start:
+    - '{prefix}&7Tvoj tim: {team}&7. Mapa: &f{map}'
+    - '{prefix}&eMostovi se grade za &f{time}&e. Skupi opremu!'
+  bridges-in: '{prefix}&eMostovi se grade za &f{time}&e.'
+  bridges-actionbar: '&6Mostovi se spajaju za &f{seconds} {seconds|sekundu|sekunde|sekundi}'
+  bridge-warning: '{prefix}&6Mostovi se grade! Prolaz se otvara za &f{seconds} {seconds|sekundu|sekunde|sekundi}&6.'
+  bridge-open: '{prefix}&c&lMostovi su spojeni. &cOd sada je smrt konačna!'
+  loot-refill: '{prefix}&6Škrinje na sredini ponovno su pune.'
+  deathmatch: '{prefix}&4&lZavršna borba! &cGranica se steže prema sredini.'
+  objective: '{prefix}&6Tim {team}&6 drži sredinu.'
+  pressure: '&cIscrpljenost! Završi meč.'
+  track-enemy: '&cNajbliži protivnik: &f{player} &7({distance} m)'
+  track-teammate: '&aNajbliži suigrač: &f{player} &7({distance} m)'
+  preparation-death: '{prefix}&7U pripremi se vraćaš na svoj otok. Kad se mostovi spoje, neće biti povratka.'
+  life-lost: '{prefix}&cPreostalo života: &f{lives}'
+  death: '&8☠ &f{player} &8({team}&8) &7je poginuo.'
+  first-blood: '{prefix}&c&lPrva krv! &f{player}'
+  kill:
+    melee: '&8☠ &f{killer}&7 pobjeđuje igrača &f{player}&7.'
+    projectile: '&8☠ &f{killer}&7 pogađa igrača &f{player}&7.'
+    ability: '&8☠ &f{killer}&7 sposobnošću svladava igrača &f{player}&7.'
+    explosion: '&8☠ &f{killer}&7 raznosi igrača &f{player}&7.'
+    knockback: '&8☠ &f{killer}&7 gura igrača &f{player}&7 u smrt.'
+  assist: '&aAsistencija: &f{player}'
+  team-eliminated: '{prefix}&cIspada cijeli tim: {team}'
+  combat-log: '{prefix}&f{player}&7 izlazi usred borbe i ispada iz meča.'
+  disconnected: '{prefix}&f{player}&7 gubi vezu. Mjesto ostaje rezervirano &f{seconds} {seconds|sekundu|sekunde|sekundi}&7.'
+  reconnected: '{prefix}&f{player}&7 se vraća u meč.'
+  draw: '&7Neriješeno'
+  summary:
+    - '&6&lKraj meča &8- &7pobjednik: {winner}'
+    - '&7Ubojstva: &f{kills}  &7Asistencije: &f{assists}'
+    - '&7Nagrada: &a+{coins} {coins|novčić|novčića|novčića}  &b+{xp} iskustva'
+  summary-test:
+    - '&6&lKraj probnog meča &8- &7pobjednik: {winner}'
+    - '&7Ubojstva: &f{kills}  &7Asistencije: &f{assists}'
+    - '&8Probni mečevi ne donose nagrade ni statistiku.'
+  cannot-build: '&cOvdje ne možeš graditi.'
+  too-high: '&cPrevisoko za gradnju.'
+  bridge-path: '&cOvdje će stajati most.'
+  bridge-protected: '&cMost se ne može srušiti.'
+  not-allowed: '&cTo u ovom modu nije dopušteno.'
+  border: '&cDošao si do ruba arene.'
+  region-closed: '&cNe možeš dalje dok se mostovi ne spoje.'
+  water: '&cVoda je opasna! Izađi van.'
+  outside-border: '&cIzvan si granice! Vrati se prema sredini.'
+
+title:
+  countdown: {title: '&e{seconds}', subtitle: '&7Pripremi se'}
+  start: {title: '{team}', subtitle: '&7Skupljaj, izrađuj, preživi'}
+  bridges: {title: '&6Mostovi!', subtitle: '&7Prolaz se uskoro otvara'}
+  fight: {title: '&cU borbu!', subtitle: '&7Smrt je sada konačna'}
+  deathmatch: {title: '&4Završna borba', subtitle: '&7Granica se steže'}
+  eliminated: {title: '&cIspao si', subtitle: '&7Možeš gledati ostatak meča'}
+  victory: {title: '&6&lPobjeda!', subtitle: '&7Pobjednik: {team}'}
+  defeat: {title: '&cPoraz', subtitle: '&7Pobjednik: {team}'}
+  draw: {title: '&7Neriješeno', subtitle: '&8Nema pobjednika'}
+
+spectator:
+  start: '{prefix}&7Sada gledaš meč. Kompas te vodi do igrača.'
+  watching: '&7Gledaš: &f{player}'
+
+economy:
+  balance: '{prefix}&7Imaš &a{amount} {amount|novčić|novčića|novčića}&7.'
+  received: '{prefix}&aDobio si &f{amount} {amount|novčić|novčića|novčića}&a.'
+  purchase: '{prefix}&aKupljeno: &f{item}&a za &f{price} {price|novčić|novčića|novčića}&a.'
+  insufficient: '{prefix}&cNedostaje ti &f{amount} {amount|novčić|novčića|novčića}&c.'
+  already-owned: '{prefix}&7Već imaš: &f{item}'
+  first-win: '{prefix}&6Prva pobjeda danas donosi dodatnu nagradu!'
+  level-up: '{prefix}&b&lNova razina: &f{level}'
+
+kit:
+  selected: '{prefix}&aIzabran kit: &f{kit}'
+  miner: {name: 'Rudar', text: 'Brže kopa i osluškuje rudu.'}
+  apple: {name: 'Jabučar', text: 'Uvijek ima jabuka, i za jelo i za bacanje.'}
+  berserker: {name: 'Berserker', text: 'Skače sjekirom i jače udara.'}
+  archer: {name: 'Strijelac', text: 'Luk od početka i stalna zaliha strijela.'}
+  brawler: {name: 'Borac', text: 'Teško ga je pomaknuti s mosta.'}
+  bomber: {name: 'Bombaš', text: 'Dobiva TNT i baca ga na protivnike.'}
+  knight: {name: 'Vitez', text: 'Čvrsta obrana i udarac štitom.'}
+  builder: {name: 'Graditelj', text: 'Stalno dobiva blokove i brzo premošćuje.'}
+  modern_archer: {name: 'Lovac', text: 'Kiša strijela i pogoci koji usporavaju.'}
+  engineer: {name: 'Inženjer', text: 'Postavlja mine i kupole.'}
+  void_hopper: {name: 'Skakač ponora', text: 'Teleportira se i lakše preživi pad.'}
+  frost_mage: {name: 'Ledeni mag', text: 'Usporava sve oko sebe.'}
+  blacksmith: {name: 'Kovač', text: 'Popravlja opremu usred meča.'}
+  scout: {name: 'Izviđač', text: 'Brži je i otkriva protivnike.'}
+kit-category:
+  classic: 'Klasični kit'
+  modern: 'Moderni kit'
+ability-item:
+  name: '&b{ability}'
+  lore:
+    - '&f{ability}'
+    - '&7{trigger} &8- &7čekanje {seconds} s'
+trigger:
+  right_click: 'Desni klik'
+  sneak_right_click: 'Šuljanje + desni klik'
+  left_click: 'Lijevi klik'
+  projectile_hit: 'Pogodak iz daljine'
+  kill: 'Ubojstvo'
+  block_break: 'Kopanje'
+  damage_received: 'Primljena šteta'
+  passive: 'Uvijek aktivno'
+  start: 'Na početku'
+
+ability:
+  nothing-found: '&7U blizini nema rude.'
+  no-blocks: '&cNemaš blokova za to.'
+  no-target: '&cNema mete u dometu.'
+  nothing-to-repair: '&7Nema ničega za popraviti.'
+  recon-entry: '&c{arrow} &f{distance} m  '
+  wrong-phase: '&f{ability}&c sada ne radi.'
+  cooldown: '&f{ability}&c: još {seconds} s'
+  no-resources: '&cNemaš dovoljno materijala: &f{ability}'
+  ready: '&aSpremno: &f{ability}'
+  haste: {name: 'Brze ruke', text: 'Stalno brže kopanje.'}
+  ore_radar: {name: 'Radar rude', text: 'Nakratko označi rudu u blizini.'}
+  axe_leap: {name: 'Skok sjekirom', text: 'Skoči prema naprijed.'}
+  axe_fury: {name: 'Bijes', text: 'Sjekire nanose više štete.'}
+  arrow_supply: {name: 'Zaliha strijela', text: 'Redovito dobivaš strijele.'}
+  apple_supply: {name: 'Zaliha jabuka', text: 'Redovito dobivaš jabuke.'}
+  apple_throw: {name: 'Bacanje jabuke', text: 'Baci jabuku i ozlijedi protivnika.'}
+  charge_supply: {name: 'Zaliha TNT-a', text: 'Redovito dobivaš TNT.'}
+  tnt_throw: {name: 'Bacanje TNT-a', text: 'Baci upaljeni TNT.'}
+  brawler_stance: {name: 'Čvrst stav', text: 'Manje te odbacuju, a ti njih više.'}
+  brawler_grit: {name: 'Upornost', text: 'Ubojstvo te nakratko obnavlja.'}
+  bulwark: {name: 'Bedem', text: 'Dodatni oklop i otpor na odbacivanje.'}
+  shield_bash: {name: 'Udarac štitom', text: 'Zaleti se i odbaci protivnike.'}
+  rapid_bridge: {name: 'Brzi most', text: 'Postavi niz blokova ispred sebe.'}
+  block_supply: {name: 'Zaliha blokova', text: 'Redovito dobivaš kamen.'}
+  arrow_rain: {name: 'Kiša strijela', text: 'Ispali više strijela odjednom.'}
+  marked_shot: {name: 'Obilježena meta', text: 'Pogodak usporava protivnika.'}
+  mine: {name: 'Mina', text: 'Postavi minu koja odbacuje protivnike.'}
+  turret: {name: 'Kupola', text: 'Nakratko sama puca na protivnike.'}
+  ender_leap: {name: 'Skok kroz Ender', text: 'Teleportiraj se prema naprijed.'}
+  frost_wave: {name: 'Ledeni val', text: 'Uspori protivnike oko sebe.'}
+  repair_mastery: {name: 'Majstor popravka', text: 'Oprema se polako sama popravlja.'}
+  forge: {name: 'Kovačnica', text: 'Odmah popravi opremu.'}
+  swift: {name: 'Lake noge', text: 'Stalno si malo brži.'}
+  recon: {name: 'Izviđanje', text: 'Pokaži smjer najbližih protivnika.'}
+  void_step: {name: 'Korak nad ponorom', text: 'Kad te pogode, nakratko padaš sporije.'}
+  auto_smelt: {name: 'Topla ruka', text: 'Ruda se odmah topi.'}
+
+cosmetics:
+  selected: '{prefix}&aUključeno: &f{cosmetic}'
+  removed: '{prefix}&7Isključeno: &f{cosmetic}'
+cosmetic-category:
+  kill_effect: 'Efekt ubojstva'
+  victory_effect: 'Efekt pobjede'
+  bridge_particle: 'Trag na mostu'
+  lobby_trail: 'Trag u predvorju'
+  title: 'Titula'
+  chat_tag: 'Oznaka u razgovoru'
+  team_select: 'Efekt odabira tima'
+cosmetic:
+  kill_lightning: 'Munja'
+  kill_hearts: 'Srca'
+  kill_flames: 'Plamen'
+  victory_fireworks: 'Vatromet'
+  victory_totem: 'Totem'
+  bridge_cherry: 'Trešnjin cvijet'
+  bridge_soul: 'Plamen duša'
+  trail_notes: 'Note'
+  trail_end: 'Iskre Enda'
+  title_architect: 'Arhitekt'
+  title_veteran: 'Veteran'
+  tag_star: 'Zvijezda'
+  tag_crown: 'Kruna'
+  team_burst: 'Prasak boja'
+# Kako titule i oznake izgledaju ispred imena. Razmak na kraju je važan.
+cosmetic-chat:
+  title_architect: '&b[Arhitekt] '
+  title_veteran: '&6[Veteran] '
+  tag_star: '&e★ '
+  tag_crown: '&6♛ '
+
+quest:
+  ready: '{prefix}&aZadatak je ispunjen: &f{quest}&a. Nagrada te čeka u &f/bridges quests'
+  claimed: '{prefix}&aPreuzeto: &f{quest} &8(&a+{amount}&8)'
+  daily_play: 'Odigraj 3 meča'
+  daily_ores: 'Iskopaj 60 ruda'
+  daily_kills: 'Ostvari 5 ubojstava'
+  weekly_wins: 'Pobijedi 5 puta'
+  weekly_assists: 'Ostvari 20 asistencija'
+  weekly_ores: 'Iskopaj 500 ruda'
+achievement:
+  unlocked: '{prefix}&6&lPostignuće! &f{achievement} &8(&a+{amount}&8)'
+  first_match: 'Prvi koraci'
+  first_win: 'Prva pobjeda'
+  wins_10: 'Deset pobjeda'
+  wins_100: 'Legenda mostova'
+  first_kill: 'Prvo ubojstvo'
+  kills_100: 'Sto ubojstava'
+  assists_50: 'Pravi suigrač'
+  ores_1000: 'Tisuću ruda'
+  bridges_50: 'Čuvar mostova'
+  playtime_10h: 'Deset sati igre'
+season:
+  level: '{prefix}&d&lSezonska razina {level}! &a+{amount} {amount|novčić|novčića|novčića}'
+
+category:
+  wins: 'Pobjede'
+  kills: 'Ubojstva'
+  level: 'Razina'
+  coins: 'Novčići'
+  assists: 'Asistencije'
+  ores_mined: 'Iskopana ruda'
+  bridges_crossed: 'Prijeđeni mostovi'
+  playtime: 'Sati igre'
+leaderboard:
+  title: '&6&lLjestvica &8- &7{category}'
+  line: '&e{rank}. &f{player} &8- &7{value}'
+  empty: '&7Još nema rezultata.'
+stats:
+  text:
+    - '&6&l{player} &8- &7razina &f{level}&7, novčići: &f{coins}'
+    - '&7Pobjede: &f{wins}  &7Porazi: &f{losses}'
+    - '&7Ubojstva: &f{kills}  &7Smrti: &f{deaths}  &7Omjer: &f{kd}'
+settings:
+  language: '{prefix}&aJezik je promijenjen na hrvatski.'
+
+scoreboard:
+  title: '&6&lMOSTOVI'
+  level: '&7Razina: &b{value}'
+  coins: '&7Novčići: &a{value}'
+  wins: '&7Pobjede: &f{value}'
+  kills: '&7Ubojstva: &f{value}'
+  assists: '&7Asistencije: &f{value}'
+  kd: '&7Omjer: &f{value}'
+  online: '&7Na serveru: &f{value}'
+  address: '&e{value}'
+  map: '&7Mapa: &f{value}'
+  players: '&7Igrači: &f{value}&8/&f{max}'
+  kit: '&7Kit: &f{value}'
+  status-starting: '&eKreće za &f{seconds} s'
+  status-waiting: '&7Nedostaje: &f{missing} {missing|igrač|igrača|igrača}'
+  bridges_in: '&6Mostovi za: &f{value}'
+  time: '&7Vrijeme: &f{value}'
+  team: '{team}&8: &f{alive}&8/&7{total}'
+  team-out: '&8✘ {team}'
+  spectating: '&7Preživjeli: &f{value}'
+bossbar:
+  preparation: '&eMostovi se grade za &f{time}'
+  bridges: '&6Mostovi se grade: &f{percent} %'
+  objective: '&6Sredinu drži {team}'
+  deathmatch: '&cZavršna borba za &f{time}'
+
+hologram:
+  mode: ['&6&l{title}', '&7Igrača: &f{players} &8| &7Arena: &f{arenas}', '&eKlikni za igru']
+  service: ['&b&l{title}', '&7{text}']
+  board-title: '&6&l{category}'
+  board-line: '&e{rank}. &f{player} &8- &a{value}'
+  board-empty: '&7Još nema rezultata'
+npc:
+  quick_play: 'Brza igra'
+  classic: 'Klasični'
+  duels: 'Dvoboj'
+  doubles: 'Parovi'
+  squads: 'Odredi'
+  mega: 'Mega'
+  modern: 'Moderni'
+  kit_shop: 'Kitovi'
+  cosmetics: 'Ukrasi'
+  leaderboards: 'Ljestvice'
+  quests: 'Zadaci'
+  tutorial: 'Kako se igra'
+npc-text:
+  kit_shop: 'Izaberi ili kupi kit'
+  cosmetics: 'Efekti, titule i oznake'
+  leaderboards: 'Najbolji igrači'
+  quests: 'Dnevne i tjedne nagrade'
+  tutorial: 'Pravila u četiri koraka'
+
+hotbar:
+  selector: {name: '&aOdabir igre', lore: ['&7Svi modovi na jednom mjestu']}
+  kits: {name: '&eKitovi', lore: ['&7Izaberi kit']}
+  statistics: {name: '&bProfil', lore: ['&7Tvoja statistika']}
+  shop: {name: '&aTrgovina', lore: ['&7Potroši novčiće']}
+  cosmetics: {name: '&dUkrasi', lore: ['&7Efekti i titule']}
+  settings: {name: '&7Postavke', lore: ['&7Jezik, zvukovi i čestice']}
+  hub: {name: '&cIzlaz', lore: ['&7Povratak u predvorje']}
+  teams: {name: '&fOdabir tima', lore: ['&7Izaberi svoj tim']}
+  vote: {name: '&eGlasanje za mapu', lore: ['&7Glasaj za sljedeću mapu']}
+  leave: {name: '&cIzađi', lore: ['&7Povratak u predvorje']}
+  teleporter: {name: '&aIgrači', lore: ['&7Teleportiraj se do igrača']}
+  match: {name: '&eMeč', lore: ['&7Stanje timova']}
+  play_again: {name: '&6Igraj ponovno', lore: ['&7Pronađi novi meč']}
+
+gui:
+  none: '&8ništa'
+  close: {name: '&cZatvori', lore: []}
+  back: {name: '&7Natrag', lore: []}
+  empty: {name: '&7Ovdje nema ničega', lore: []}
+  previous: {name: '&7Prethodna stranica', lore: ['&8{page}/{pages}']}
+  next: {name: '&7Sljedeća stranica', lore: ['&8{page}/{pages}']}
+  main:
+    title: '&8Mostovi'
+    quick-play: {name: '&6&lBrza igra', lore: ['&7Prvi slobodan meč', '', '&eKlikni za igru']}
+    modes: {name: '&aModovi', lore: ['&7Izaberi način igre']}
+    arenas: {name: '&aArene', lore: ['&7Uđi ili gledaj']}
+    kits: {name: '&eKitovi', lore: ['&7Izaberi kit']}
+    shop: {name: '&aTrgovina', lore: ['&7Novčići: &a{coins}']}
+    cosmetics: {name: '&dUkrasi', lore: ['&7Efekti, titule i oznake']}
+    profile: {name: '&bProfil', lore: ['&7Razina: &f{level}']}
+    leaderboards: {name: '&6Ljestvice', lore: ['&7Najbolji igrači']}
+    quests: {name: '&eZadaci', lore: ['&7Dnevni i tjedni zadaci']}
+    achievements: {name: '&bPostignuća', lore: ['&7Jednokratne nagrade']}
+    settings: {name: '&7Postavke', lore: ['&7Jezik i prikaz']}
+  modes:
+    title: '&8Modovi'
+    entry: {name: '&a{mode}', lore: ['&7{text}', '', '&7Timovi: &f{teams} &7po &f{size}', '&7Priprema: &f{time}', '&7Igrača: &f{players}', '']}
+    join: '&eKlikni za igru'
+    closed: '&cNema otvorene arene'
+  arenas:
+    title: '&8Arene'
+    entry: {name: '&a{arena}', lore: ['&7Mod: &f{mode}', '&7Mapa: &f{map}', '&7Igrači: &f{players}&8/&f{max}', '&7Stanje: {state}', '']}
+    join: '&eKlikni za ulazak'
+    watch: '&eKlikni za gledanje'
+    closed: '&cTrenutačno zatvorena'
+  teams:
+    title: '&8Odabir tima'
+    entry: {name: '{team}', lore: ['&7Izabralo: &f{players}&8/&f{max}', '']}
+    choose: '&eKlikni za odabir'
+    chosen: '&aIzabrano, klikni za poništavanje'
+    random: {name: '&dNasumičan tim', lore: ['&7Neka odluči igra']}
+  vote:
+    title: '&8Glasanje za mapu'
+    entry: {name: '&a{map}', lore: ['&7Glasova: &f{votes}', '']}
+    choose: '&eKlikni za glas'
+    chosen: '&aTvoj glas'
+  teleporter:
+    title: '&8Igrači u meču'
+    entry: {name: '&f{player}', lore: ['&7Tim: {team}', '&7Zdravlje: &c{health}', '&7Ubojstva: &f{kills}', '', '&eKlikni za teleport']}
+  match:
+    title: '&8Stanje meča'
+    team: {name: '{team}', lore: ['&7Živi: &f{alive}&8/&f{total}', '&7Ubojstva: &f{kills}']}
+    info: {name: '&e{map}', lore: ['&7Faza: {state}', '&7Preostalo: &f{time}']}
+  results:
+    title: '&8Zadnji meč'
+    match: {name: '&6Pobjednik: {winner}', lore: ['&7Mapa: &f{map}', '&7Mod: &f{mode}', '&7Trajanje: &f{time}']}
+    stats: {name: '&eTvoj učinak', lore: ['&7Ubojstva: &f{kills}', '&7Asistencije: &f{assists}', '&7Smrti: &f{deaths}', '&7Šteta: &f{damage}', '&7Ruda: &f{ores}']}
+    reward: {name: '&aNagrada', lore: ['&7Novčići: &a+{coins}', '&7Iskustvo: &b+{xp}']}
+    ranking: {name: '&6Najbolji u meču', lore: []}
+    ranking-line: '&e{rank}. &f{player} &8- &7{kills}'
+  shop:
+    title: '&8Trgovina'
+    kits: {name: '&eKitovi', lore: ['&7Kupi nove kitove']}
+    balance: {name: '&aNovčići: &f{coins}', lore: ['&7Zaradi ih u mečevima i zadacima']}
+    cosmetics: {name: '&dUkrasi', lore: ['&7Samo izgled, bez prednosti']}
+  kits:
+    title: '&8Kitovi'
+    entry: {name: '&e{kit}', lore: ['&8{category}', '&7{text}', '']}
+    ability: '&b{ability} &8({seconds} s)'
+    price: '&7Cijena: &a{price}'
+    rent: '&7Najam na {hours} h: &a{price}'
+    chosen: ['', '&aIzabran']
+    owned: ['', '&eKlikni za detalje']
+    locked: ['', '&cNije kupljen, klikni za detalje']
+    permission: ['', '&cSamo uz poseban rang']
+  kit:
+    title: '&8Kit: {kit}'
+    active: {name: '&b{ability}', lore: ['&7{text}', '', '&7{trigger} &8- &7čekanje {seconds} s']}
+    passive: {name: '&b{ability}', lore: ['&7{text}', '', '&7{trigger}']}
+    select: {name: '&aIzaberi', lore: ['&7Koristi ovaj kit']}
+    buy: {name: '&aKupi za {price}', lore: ['&7Prije kupnje slijedi potvrda']}
+    no-permission: {name: '&cNedostupno', lore: ['&7Potreban je poseban rang']}
+  confirm:
+    title: '&8Potvrda kupnje'
+    item: {name: '&f{item}', lore: ['&7Cijena: &a{price}', '&7Imaš: &a{coins}']}
+    'yes': {name: '&aKupi', lore: ['&7Cijena: &a{price}']}
+    'no': {name: '&cOdustani', lore: []}
+  cosmetics:
+    title: '&8Ukrasi'
+    category: {name: '&d{category}', lore: ['&7Izabrano: &f{selected}', '&7Ukupno: &f{count}', '', '&eKlikni za pregled']}
+  cosmetic:
+    title: '&8{category}'
+    entry: {name: '&d{cosmetic}', lore: ['&8{category}', '']}
+    chosen: '&aUključeno, klikni za isključivanje'
+    owned: '&eKlikni za uključivanje'
+    locked: ['&7Cijena: &a{price}', '&eKlikni za kupnju']
+  profile:
+    title: '&8Profil'
+    player: {name: '&b{player}', lore: ['&7Razina: &f{level} &8({progress} %)', '&7Novčići: &a{coins}']}
+    statistics: {name: '&eStatistika', lore: ['&7Pobjede: &f{wins}', '&7Ubojstva: &f{kills}', '&7Omjer: &f{kd}', '', '&eKlikni za sve']}
+    season: {name: '&dSezona', lore: ['&7Razina: &f{level}', '&7Iskustvo: &f{xp}']}
+  statistics:
+    title: '&8Statistika'
+    combat: {name: '&cBorba', lore: ['&7Ubojstva: &f{kills}', '&7Smrti: &f{deaths}', '&7Asistencije: &f{assists}', '&7Omjer: &f{kd}']}
+    matches: {name: '&6Mečevi', lore: ['&7Odigrano: &f{matches}', '&7Pobjede: &f{wins}', '&7Porazi: &f{losses}', '&7Uspješnost: &f{rate} %']}
+    mining: {name: '&bRudarenje i gradnja', lore: ['&7Iskopano: &f{mined}', '&7Ruda: &f{ores}', '&7Postavljeno: &f{placed}']}
+    damage: {name: '&eŠteta', lore: ['&7Nanesena: &f{dealt}', '&7Primljena: &f{received}']}
+    other: {name: '&7Ostalo', lore: ['&7Prijeđeni mostovi: &f{bridges}', '&7Vrijeme igre: &f{hours} h {minutes} min']}
+  leaderboards:
+    title: '&8Ljestvice'
+    entry: {name: '&6{category}', lore: ['&8Najboljih deset', '']}
+  quests-daily: {title: '&8Dnevni zadaci'}
+  quests-weekly: {title: '&8Tjedni zadaci'}
+  quests:
+    daily: 'Dnevni zadatak'
+    weekly: 'Tjedni zadatak'
+    entry: {name: '&e{quest}', lore: ['&8{period}', '&7Napredak: &f{progress}&8/&f{target}', '&7Nagrada: &a{reward}', '']}
+    open: '&7Još nije ispunjen'
+    claim: '&aKlikni za nagradu'
+    claimed: '&8Nagrada je preuzeta'
+    to-weekly: {name: '&eTjedni zadaci', lore: []}
+    to-daily: {name: '&eDnevni zadaci', lore: []}
+  achievements:
+    title: '&8Postignuća'
+    entry: {name: '&b{achievement}', lore: ['&7Napredak: &f{progress}&8/&f{target}', '&7Nagrada: &a{reward}', '']}
+    done: '&aOstvareno'
+    open: '&7Još nije ostvareno'
+  language:
+    title: '&8Jezik'
+    hr: {name: '&fHrvatski', lore: []}
+    en: {name: '&fEnglish', lore: []}
+    choose: '&eKlikni za odabir'
+    chosen: '&aIzabrano'
+  settings:
+    title: '&8Postavke'
+    scoreboard: {name: '&fPloča sa strane', lore: []}
+    particles: {name: '&fČestice', lore: []}
+    sounds: {name: '&fZvukovi', lore: []}
+    chat: {name: '&fRazgovor u predvorju', lore: []}
+    'on': '&aUključeno'
+    'off': '&cIsključeno'
+    language: {name: '&fJezik', lore: ['&7Hrvatski ili engleski']}
+  admin:
+    title: '&8Administracija'
+    arenas: {name: '&aArene', lore: ['&7Ukupno: &f{count}']}
+    maps: {name: '&aMape', lore: ['&7Ukupno: &f{count}']}
+    arena: {name: '&f{arena}', lore: ['&7Mod: &f{mode}', '&7Stanje: {state}', '&7Igrača: &f{players}']}
+    arena-info: {name: '&eO areni', lore: ['&7Mod: &f{mode}', '&7Stanje: {state}', '&7Igrača: &f{players}', '&7Mapa: &f{map}', '&7Broj mapa: &f{maps}']}
+    enable: {name: '&aUključi', lore: []}
+    disable: {name: '&cIsključi', lore: []}
+    start: {name: '&ePokreni', lore: ['&7Ne čeka dovoljan broj igrača']}
+    stop: {name: '&cZaustavi', lore: ['&7Meč završava neriješeno']}
+    reset: {name: '&bObnovi', lore: ['&7Vraća arenu u početno stanje']}
+    teleport: {name: '&dTeleport', lore: []}
+    map: {name: '&f{map}', lore: ['&eKlikni za alate']}
+    generate: {name: '&aIzradi ponovno', lore: []}
+    validate: {name: '&eProvjeri', lore: []}
+    preview: {name: '&bPregled', lore: ['&7Slika i karta mape']}
+    export: {name: '&6Izvezi', lore: ['&7U mapu exports']}
+  admin-arenas: {title: '&8Arene'}
+  admin-arena: {title: '&8Arena {arena}'}
+  admin-maps: {title: '&8Mape'}
+  admin-map: {title: '&8{map}'}
+
+admin:
+  line: '&8- &7{text}'
+  failed: '{prefix}&cNije uspjelo: &f{reason}'
+  confirm: '{prefix}&ePotvrdi s &f/bridges confirm &7(vrijedi {seconds} {seconds|sekundu|sekunde|sekundi})'
+  reloaded: '{prefix}&aPostavke su učitane. Mečevi u tijeku zadržavaju stara pravila.'
+  reloaded-problems: '{prefix}&ePostavke su učitane, ali {count} {count|stavka nije ispravna|stavke nisu ispravne|stavki nije ispravno}:'
+  reload-failed: '{prefix}&cPostavke nisu učitane, vrijede stare: &f{reason}'
+  status:
+    - '&6&lMineplexBridges &f{version} &8- &7{server}'
+    - '&7Arene: &f{arenas} &8(&7u igri &f{playing}&8)  &7U redu: &f{queue}  &7Na serveru: &f{online}'
+    - '&7Baza: &f{storage}  &7Dodaci: &f{plugins}'
+  coins: '{prefix}&aNovo stanje za &f{player}&a: &f{amount}'
+  coins-refused: '{prefix}&c&f{player}&c nema dovoljno novčića.'
+  lobby:
+    spawn: '{prefix}&aPolazna točka predvorja je postavljena.'
+    point: '{prefix}&aTočka &f{point}&a je postavljena.'
+    used: '{prefix}&aPredvorje je sada &f{lobby}&a.'
+  arena:
+    busy: '{prefix}&cArena &f{arena}&c je zauzeta.'
+    reset: '{prefix}&aArena &f{arena}&a se obnavlja.'
+    started: '{prefix}&aArena &f{arena}&a kreće.'
+    not-startable: '{prefix}&cArena &f{arena}&c se ne može pokrenuti. Treba biti otvorena i imati igrače.'
+    not-running: '{prefix}&cU areni &f{arena}&c nema meča.'
+    stopped: '{prefix}&aMeč u areni &f{arena}&a je zaustavljen.'
+    enabled: '{prefix}&aArena &f{arena}&a je uključena.'
+    disabled: '{prefix}&7Arena &f{arena}&7 je isključena.'
+    deleted: '{prefix}&7Arena &f{arena}&7 je obrisana.'
+    created: '{prefix}&aArena &f{arena}&a je napravljena i priprema se.'
+    exists: '{prefix}&cArena &f{arena}&c već postoji.'
+    editing: '{prefix}&eUređuješ arenu &f{arena}&e.'
+    none-selected: '{prefix}&cPrvo izaberi arenu: &f/bridges arena edit (arena)'
+    disable-first: '{prefix}&cPrvo isključi arenu &f{arena}&c.'
+    no-map: '{prefix}&cArena &f{arena}&c nema nijednu upotrebljivu mapu.'
+    recording: '{prefix}&7Snimam arenu &f{arena}&7, to može potrajati.'
+    valid: '{prefix}&aArena &f{arena}&a je ispravna.'
+    invalid: '{prefix}&cArena &f{arena}&c nije ispravna:'
+    list-title: '&6&lArene &8(&f{count}&8)'
+    list-line: '&f{arena} &8- &7{mode}&8, {state} &8(&f{players}&8/&f{max}&8)'
+    setup:
+      - '{prefix}&aArena &f{arena}&a je otvorena za uređivanje. Timovi: &f{teams}'
+      - '&7Rubovi: &fpos1&7, &fpos2 &7ili &fsetbounds &7(WorldEdit)'
+      - '&7Točke: &fsetlobby&7, &fsetspectator&7, &fsetspawn (tim)&7, &fsetbridge (tim) (start|end)'
+      - '&7Na kraju: &f/bridges arena enable {arena}'
+  setup:
+    not-region: '{prefix}&cArena &f{arena}&c koristi gotovu mapu i ne uređuje se ručno.'
+    wrong-world: '{prefix}&cUđi u svijet &f{world}&c.'
+    missing: '{prefix}&cJoš nedostaje: &f{missing}'
+    too-large: '{prefix}&cArena je prevelika. Najveća stranica je {size} blokova.'
+    no-selection: '{prefix}&cNema odabira. Označi područje WorldEditom ili koristi pos1 i pos2.'
+    saved: '{prefix}&aSpremljeno. &7Još nedostaje: &f{missing}'
+    complete: '{prefix}&aSve je postavljeno. Uključi je s &f/bridges arena enable {arena}'
+  map:
+    list-title: '&6&lMape &8(&f{count}&8)'
+    list-line: '&f{map} &8- &7{name} &8(&7arene: &f{arenas}&8)'
+    loading: '{prefix}&7Učitavam &f{map}&7...'
+    generating: '{prefix}&7Izrađujem &f{map}&7...'
+    generated: '{prefix}&aMapa &f{map}&a je gotova ({millis} ms).'
+    generated-invalid: '{prefix}&cMapa &f{map}&c je gotova ({millis} ms), ali ima grešaka: {problems}'
+    all-started: '{prefix}&7Izrađujem sve mape u pozadini.'
+    all-done: '{prefix}&aSve mape su gotove ({count}).'
+    progress: '{prefix}&7Gotovo: &f{map} &8({done}/{total})'
+    busy: '{prefix}&cMape se već izrađuju.'
+    valid: '{prefix}&aMapa &f{map}&a je ispravna.'
+    invalid: '{prefix}&cMapa &f{map}&c nije ispravna:'
+    info:
+      - '&6&l{map} &8- &7{size}, timova: &f{teams}'
+      - '&7Sjeme: &f{seed}  &7Opasnost: &f{hazard}  &7Ispravna: &f{valid}'
+      - '&7Blokova: &f{blocks}  &7Mostova: &f{bridges}  &7Škrinja: &f{chests}'
+      - '&7Ruda po otoku: &f{ores}'
+    exported: '{prefix}&aMapa &f{map}&a je izvezena u &f{folder}'
+    previewed: '{prefix}&aPregled mape &f{map}&a je u &f{folder}'
+    plan:
+      - '{prefix}&e{map}&7 u svijetu &f{world}'
+      - '&7Od &f{from} &7do &f{to} &8(&f{blocks} &7blokova&8)'
+      - '&cSve što je ondje bit će zamijenjeno.'
+    plan-height:
+      - '{prefix}&c{map} ne stane u visinu svijeta &f{world}'
+      - '&7Od &f{from} &7do &f{to}'
+    paste-progress: '&7{map}: &f{percent} %'
+    paste-cancelled: '{prefix}&cPostavljanje mape &f{map}&c je prekinuto. Dio blokova ostaje.'
+    pasted: '{prefix}&aMapa &f{map}&a je postavljena ({blocks} blokova).'
+    cancelled: '{prefix}&7Postavljanje se prekida.'
+    nothing-running: '{prefix}&cNijedno postavljanje nije u tijeku.'
+    dry-run: '{prefix}&7Ovo je bila samo provjera, ništa nije promijenjeno.'
+  debug:
+    no-arena: '{prefix}&cNavedi arenu ili uđi u nju.'
+    done: '{prefix}&aGotovo. Arena &f{arena}&a: {state}&a. Meč se sada vodi kao probni.'
+    impossible: '{prefix}&cTo nije moguće u fazi: {state}'
+    status:
+      - '&6&l{arena} &8- {state} &8(&f{time}&8)'
+      - '&7Igrača: &f{players}  &7Živih: &f{alive}  &7Gledatelja: &f{spectators}'
+      - '&7Svijet: &f{world}  &7Mapa: &f{map}'
+      - '&7Postavljeni blokovi: &f{blocks}  &7Blokovi mostova: &f{bridge}  &7Probni: &f{test}'
+    no-resources: '{prefix}&cZa ovu mapu nema podataka o rudi.'
+    resources: '{prefix}&7Ruda na mapi &f{map}&7:'
+    resources-line: '&8- {team}&7: &f{ores}'
+    kit: '{prefix}&aDobio si kit &f{kit}&a.'
+    rewards:
+      - '{prefix}&7Nagrade za &f{mode}&7, ubojstva: &f{kills}&7, asistencije: &f{assists}'
+      - '&7Pobjeda: &a{win}  &7Poraz: &a{loss}  &7Iskustvo: &b{xp}'
+    performance:
+      - '&6&lPerformanse &8- &7TPS &f{tps}&7, MSPT &f{mspt}'
+      - '&7Memorija: &f{heap}&8/&f{max} MB  &7Entiteta: &f{entities}  &7Dijelova svijeta: &f{chunks}  &7Zadataka: &f{tasks}'
+      - '&7Izrada mape: &f{generation} ms  &7Obnova: &f{reset} ms  &7Svijet: &f{world} ms'
+      - '&7Baza: &f{db} ms &8(&7najgore &f{worst} ms&8)&7, operacija &f{operations}&7, čeka &f{queued}'
+      - '&7Mapa u memoriji: &f{maps}  &7Postavljanja u redu: &f{paste}'

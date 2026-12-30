@@ -97,7 +97,7 @@ public final class PlayerMenus {
         for (int i = 0; i < Math.min(slots.length, modes.size()); i++) {
             Ruleset mode = modes.get(i);
             List<ArenaInstance> arenas = s.arenas().all().stream().filter(a -> a.rules().id.equals(mode.id) && a.definition.enabled).toList();
-            menu.set(slots[i], gui.icon(player, mode.id, "gui.modes.entry", arenas.isEmpty() ? "gui.modes.closed" : "gui.modes.join", "mode", Text.of("mode." + mode.id + ".name"),
+            menu.set(slots[i], gui.iconWithStatus(player, mode.id, "gui.modes.entry", arenas.isEmpty() ? "gui.modes.closed" : "gui.modes.join", "mode", Text.of("mode." + mode.id + ".name"),
                     "text", Text.of("mode." + mode.id + ".text"), "teams", mode.teams, "size", mode.playersPerTeam, "time", Formats.clock(mode.preparation),
                     "players", arenas.stream().mapToInt(a -> a.participants().size()).sum()), arenas.isEmpty() ? null : c -> {
                         player.closeInventory();
@@ -119,7 +119,7 @@ public final class PlayerMenus {
             boolean joinable = arena.isJoinable();
             boolean watchable = arena.stage() != null && arena.state().isPlaying();
             String status = joinable ? "gui.arenas.join" : watchable ? "gui.arenas.watch" : "gui.arenas.closed";
-            ItemStack item = gui.icon(player, map == null ? "locked" : s.maps().icon(map), "gui.arenas.entry", status, "arena", arena.id(),
+            ItemStack item = gui.iconWithStatus(player, map == null ? "locked" : s.maps().icon(map), "gui.arenas.entry", status, "arena", arena.id(),
                     "mode", Text.of("mode." + arena.rules().id + ".name"), "map", map == null ? "-" : s.maps().displayName(map), "players", arena.participants().size(),
                     "max", arena.rules().maximumPlayers(), "state", Text.of("state." + lower(arena.state())));
             entries.add(new GUIManager.Entry(item, joinable || watchable ? () -> {
@@ -147,7 +147,7 @@ public final class PlayerMenus {
         int[] slots = arena.rules().teams <= 2 ? new int[] {11, 15} : new int[] {10, 12, 14, 16, 19, 21, 23, 25};
         for (GameTeam team : arena.teams()) {
             boolean chosen = participant.chosenTeam != null && participant.chosenTeam == team.index;
-            ItemStack item = gui.icon(player, team.color.dye() + "_WOOL", "gui.teams.entry", chosen ? "gui.teams.chosen" : "gui.teams.choose", "team", team.display(),
+            ItemStack item = gui.iconWithStatus(player, team.color.dye() + "_WOOL", "gui.teams.entry", chosen ? "gui.teams.chosen" : "gui.teams.choose", "team", team.display(),
                     "players", s.teams().chosen(arena, team.index), "max", arena.rules().playersPerTeam);
             menu.set(slots[team.index], gui.selected(item, chosen), c -> {
                 if (s.teams().choose(arena, participant, chosen ? null : team.index)) {
@@ -181,7 +181,7 @@ public final class PlayerMenus {
             String map = maps.get(i);
             boolean chosen = map.equals(arena.votes().get(player.getUniqueId()));
             long votes = arena.votes().values().stream().filter(map::equals).count();
-            menu.set(10 + i, gui.selected(gui.icon(player, s.maps().icon(map), "gui.vote.entry", chosen ? "gui.vote.chosen" : "gui.vote.choose", "map", s.maps().displayName(map),
+            menu.set(10 + i, gui.selected(gui.iconWithStatus(player, s.maps().icon(map), "gui.vote.entry", chosen ? "gui.vote.chosen" : "gui.vote.choose", "map", s.maps().displayName(map),
                     "votes", votes), chosen), c -> {
                         if (s.games().vote(player, arena, map)) {
                             messages.send(player, "game.voted", "map", s.maps().displayName(map));
@@ -407,7 +407,7 @@ public final class PlayerMenus {
             boolean owned = s.cosmetics().owns(player, cosmetic);
             boolean chosen = cosmetic.equals(s.cosmetics().selected(player, category));
             String status = chosen ? "gui.cosmetic.chosen" : owned ? "gui.cosmetic.owned" : "gui.cosmetic.locked";
-            menu.set((i < 7 ? 10 : 12) + i, gui.selected(gui.icon(player, cosmetic.icon(), "gui.cosmetic.entry", status, "cosmetic", name,
+            menu.set((i < 7 ? 10 : 12) + i, gui.selected(gui.iconWithStatus(player, cosmetic.icon(), "gui.cosmetic.entry", status, "cosmetic", name,
                     "category", Text.of("cosmetic-category." + lower(category)), "price", cosmetic.price()), chosen), c -> {
                         if (owned) {
                             boolean on = s.cosmetics().toggle(player, cosmetic);
@@ -495,7 +495,7 @@ public final class PlayerMenus {
             PlayerProfile.QuestProgress progress = s.progress().progress(profile, quest);
             boolean ready = !progress.claimed() && progress.progress() >= quest.target();
             String status = progress.claimed() ? "gui.quests.claimed" : ready ? "gui.quests.claim" : "gui.quests.open";
-            menu.set(10 + i, gui.selected(gui.icon(player, quest.icon(), "gui.quests.entry", status, "quest", Text.of("quest." + quest.id()),
+            menu.set(10 + i, gui.selected(gui.iconWithStatus(player, quest.icon(), "gui.quests.entry", status, "quest", Text.of("quest." + quest.id()),
                     "period", Text.of("gui.quests." + (daily ? "daily" : "weekly")), "progress", progress.progress(), "target", quest.target(), "reward", quest.reward()), ready),
                     ready ? c -> s.progress().claim(player, profile, quest, ok -> {
                         if (player.isOnline() && gui.isOpen(player, menu.id)) {
@@ -514,7 +514,7 @@ public final class PlayerMenus {
         List<GUIManager.Entry> entries = new ArrayList<>();
         for (ProgressDefinition achievement : s.config().get().achievements().values()) {
             boolean done = profile.achievements().contains(achievement.id());
-            entries.add(new GUIManager.Entry(gui.selected(gui.icon(player, achievement.icon(), "gui.achievements.entry", done ? "gui.achievements.done" : "gui.achievements.open",
+            entries.add(new GUIManager.Entry(gui.selected(gui.iconWithStatus(player, achievement.icon(), "gui.achievements.entry", done ? "gui.achievements.done" : "gui.achievements.open",
                     "achievement", Text.of("achievement." + achievement.id()), "progress", Math.min(achievement.target(), profile.stat(achievement.stat())),
                     "target", achievement.target(), "reward", achievement.reward()), done), null));
         }
@@ -531,7 +531,7 @@ public final class PlayerMenus {
         int slot = 11;
         for (String language : MessageService.LANGUAGES) {
             boolean chosen = language.equals(current);
-            menu.set(slot, gui.selected(gui.icon(player, "language", "gui.language." + language, chosen ? "gui.language.chosen" : "gui.language.choose"), chosen), c -> {
+            menu.set(slot, gui.selected(gui.iconWithStatus(player, "language", "gui.language." + language, chosen ? "gui.language.chosen" : "gui.language.choose"), chosen), c -> {
                 setLanguage(player, language);
                 language(player);
             });
@@ -554,7 +554,7 @@ public final class PlayerMenus {
         int slot = 10;
         for (String[] toggle : toggles) {
             boolean on = !profile.setting(toggle[0], "on").equals("off");
-            menu.set(slot++, gui.selected(gui.icon(player, toggle[1], "gui.settings." + toggle[0], on ? "gui.settings.on" : "gui.settings.off"), on), c -> {
+            menu.set(slot++, gui.selected(gui.iconWithStatus(player, toggle[1], "gui.settings." + toggle[0], on ? "gui.settings.on" : "gui.settings.off"), on), c -> {
                 profile.putSetting(toggle[0], on ? "off" : "on");
                 settings(player);
             });

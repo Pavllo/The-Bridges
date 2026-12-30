@@ -1,0 +1,61 @@
+name: MineplexBridges
+version: '1.0.0'
+main: com.mineplexbridges.BridgesPlugin
+api-version: '1.21.11'
+description: The Bridges - teams prepare on their islands until the bridges open.
+authors: [Pavllo]
+softdepend: [PlaceholderAPI, MiniPlaceholders, Vault, LuckPerms, Citizens, WorldEdit, FastAsyncWorldEdit]
+commands:
+  bridges:
+    description: Play The Bridges
+    usage: /bridges help
+    aliases: [br, most, mostovi]
+permissions:
+  bridges.play:
+    description: Join, watch and leave matches
+    default: true
+  bridges.kits:
+    description: Open the kit menu and the shop
+    default: true
+  bridges.cosmetics:
+    description: Open the cosmetics menu
+    default: true
+  bridges.stats:
+    description: Statistics, leaderboards, quests and achievements
+    default: true
+  bridges.admin:
+    description: Administrator menu and status
+    default: op
+  bridges.admin.reload:
+    description: Reload the configuration
+    default: op
+  bridges.admin.arena:
+    description: Create, edit and control arenas
+    default: op
+  bridges.admin.map:
+    description: Generate, export and paste maps and lobbies
+    default: op
+  bridges.admin.economy:
+    description: Change coin balances
+    default: op
+  bridges.admin.debug:
+    description: Test tools
+    default: op
+  bridges.bypass.commands:
+    description: Use every command during a match
+    default: op
+  bridges.bypass.build:
+    description: Build in the lobby in creative mode
+    default: op
+  bridges.admin.*:
+    description: Everything for administrators
+    default: false
+    children:
+      bridges.admin: true
+      bridges.admin.reload: true
+      bridges.admin.arena: true
+      bridges.admin.map: true
+      bridges.admin.economy: true
+      bridges.admin.debug: true
+      bridges.bypass.commands: true
+      bridges.bypass.build: true
