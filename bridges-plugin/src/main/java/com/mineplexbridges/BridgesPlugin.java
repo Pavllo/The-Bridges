@@ -112,7 +112,7 @@ public final class BridgesPlugin extends JavaPlugin {
     public void onEnable() {
         try {
             start();
-        } catch (IOException | SQLException | RuntimeException e) {
+        } catch (IOException | SQLException | RuntimeException | LinkageError e) {
             getLogger().log(Level.SEVERE, "MineplexBridges could not start: " + e.getMessage(), e);
             Bukkit.getPluginManager().disablePlugin(this);
         }
@@ -236,7 +236,7 @@ public final class BridgesPlugin extends JavaPlugin {
         logger.info("MineplexBridges " + version + " is running on Minecraft " + server.raw() + " with " + arenas.all().size() + " arenas");
     }
 
-    /** Every hook is a lambda, so its class is only touched when the other plugin is really there. */
+    /** Every hook is a lambda, not a method reference: a reference would load the class even when the other plugin is missing. */
     private void integrate(IntegrationManager integrations, SessionListener sessions, EconomyManager economy, String version) {
         PlaceholderSource source = new PlaceholderSource(profiles, arenas, config, messages);
         integrations.connect("PlaceholderAPI", () -> PlaceholderApiHook.connect(source, messages, version));
@@ -246,10 +246,10 @@ public final class BridgesPlugin extends JavaPlugin {
         }
         integrations.connect("LuckPerms", () -> LuckPermsHook.connect(sessions));
         integrations.connect("Citizens", () -> npcs.provider(new CitizensHook()));
-        integrations.connect("WorldEdit", WorldEditHook::connect);
+        integrations.connect("WorldEdit", () -> WorldEditHook.connect());
         // FastAsyncWorldEdit answers to both names; its own is only used when the first one is not known.
         if (!integrations.isConnected("WorldEdit")) {
-            integrations.connect("FastAsyncWorldEdit", "worldedit", WorldEditHook::connect);
+            integrations.connect("FastAsyncWorldEdit", "worldedit", () -> WorldEditHook.connect());
         }
     }
 
