@@ -5,7 +5,7 @@ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import java.nio.file.Path;
 import java.sql.DriverManager;
 
-/** Runs against a real server when BRIDGES_TEST_DB_PORT is set; see docs/TESTING.md. */
+/** Runs against a real server when BRIDGES_TEST_DB_PORT is set; see README.md. */
 @EnabledIfEnvironmentVariable(named = "BRIDGES_TEST_DB_PORT", matches = "\\d+")
 class MariaDbStorageTest extends StorageContract {
 
