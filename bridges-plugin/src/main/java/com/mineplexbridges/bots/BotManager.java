@@ -173,6 +173,12 @@ public final class BotManager implements Listener {
         tickets.clear();
     }
 
+    /** The mob a bot is playing with, or null while it has none. */
+    public LivingEntity body(Participant participant) {
+        Bot bot = bots.get(participant.id);
+        return bot == null ? null : bot.body;
+    }
+
     private void removeBody(Bot bot) {
         if (bot.body != null) {
             bodies.remove(bot.body.getUniqueId());

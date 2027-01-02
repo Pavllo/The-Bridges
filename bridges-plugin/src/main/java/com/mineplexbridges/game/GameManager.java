@@ -132,9 +132,22 @@ public final class GameManager {
         return true;
     }
 
-    public void spectate(Player player, ArenaInstance arena) {
-        if (arena.stage() == null || !arena.state().isPlaying() || s.arenas().fighter(player) != null) {
-            return;
+    /** Every match that is being played can be watched, whatever its mode and whoever plays in it. */
+    public List<ArenaInstance> watchable() {
+        return s.arenas().all().stream().filter(GameManager::isWatchable).toList();
+    }
+
+    public static boolean isWatchable(ArenaInstance arena) {
+        return arena.stage() != null && arena.state().isPlaying();
+    }
+
+    /** Returns false when the match is over or the player still fights in one. */
+    public boolean spectate(Player player, ArenaInstance arena) {
+        if (!isWatchable(arena) || s.arenas().fighter(player) != null) {
+            return false;
+        }
+        if (s.arenas().of(player) == arena && s.spectators().isSpectating(player)) {
+            return true;
         }
         detach(player);
         s.lobby().left(player);
@@ -142,6 +155,7 @@ public final class GameManager {
         s.arenas().bind(player.getUniqueId(), arena);
         s.spectators().start(player, arena, null);
         s.spectators().hideFrom(player, arena);
+        return true;
     }
 
     /** Leaves on purpose. During a match this is a defeat without rewards. */

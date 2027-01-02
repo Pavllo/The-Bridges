@@ -13,7 +13,6 @@ import org.bukkit.entity.Player;
 
 import java.io.IOException;
 import java.nio.file.Files;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -174,15 +173,6 @@ public final class ArenaManager {
             }
         }
         return null;
-    }
-
-    public List<Stage> stages() {
-        List<Stage> stages = new ArrayList<>();
-        for (ArenaInstance arena : arenas.values()) {
-            stages.add(arena.stage());
-            stages.add(arena.nextStage());
-        }
-        return stages;
     }
 
     /** Applies reloaded rules to arenas nobody is using; the others get them after their match. */

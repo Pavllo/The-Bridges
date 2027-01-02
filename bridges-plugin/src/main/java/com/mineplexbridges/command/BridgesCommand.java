@@ -113,13 +113,13 @@ public final class BridgesCommand implements TabExecutor {
         player("play", "bridges.play", 0, "[mode]", (player, args) -> s.matchmaking().play(player, args.length == 0 ? null : args[0].toLowerCase(Locale.ROOT)),
                 first(() -> s.config().get().modes().values().stream().filter(m -> m.enabled).map(m -> m.id).toList()));
         player("join", "bridges.play", 1, "(arena)", (player, args) -> withArena(player, args[0], arena -> s.matchmaking().join(player, arena)), arenaNames());
-        player("spectate", "bridges.play", 1, "(arena)", (player, args) -> withArena(player, args[0], arena -> {
-            if (!arena.state().isPlaying() || s.arenas().fighter(player) != null) {
-                messages.send(player, "error.not-now");
+        player("spectate", "bridges.play", 0, "[arena]", (player, args) -> {
+            if (args.length == 0) {
+                s.menus().spectate(player, 0);
             } else {
-                s.games().spectate(player, arena);
+                withArena(player, args[0], arena -> s.matchmaking().spectate(player, arena));
             }
-        }), arenaNames());
+        }, first(() -> s.games().watchable().stream().map(ArenaInstance::id).toList()));
         player("leave", "bridges.play", 0, "", (player, args) -> {
             if (s.matchmaking().cancel(player.getUniqueId())) {
                 messages.send(player, "queue.left");

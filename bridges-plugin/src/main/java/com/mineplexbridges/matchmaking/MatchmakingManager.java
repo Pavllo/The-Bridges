@@ -126,6 +126,15 @@ public final class MatchmakingManager {
         }
     }
 
+    /** Watching a match gives up a place in the queue. */
+    public void spectate(Player player, ArenaInstance arena) {
+        if (!games.spectate(player, arena)) {
+            messages.send(player, arenas.fighter(player) != null ? "error.not-now" : "spectator.over", "arena", arena.id());
+        } else if (cancel(player.getUniqueId())) {
+            messages.send(player, "queue.left");
+        }
+    }
+
     public boolean cancel(UUID player) {
         return queue.remove(player) != null;
     }

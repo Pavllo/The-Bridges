@@ -10,10 +10,13 @@ import com.mineplexbridges.player.SavedState;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 import java.util.List;
+import java.util.function.Function;
 
 /**
  * Puts players into a harmless flying state. Adventure mode with flight and invisibility is used instead of the vanilla
@@ -26,6 +29,8 @@ public final class SpectatorManager {
     private final MessageService messages;
     private final AttributeResolver attributes;
     private final HotbarService hotbar;
+
+    private Function<Participant, LivingEntity> botBodies = bot -> null;
 
     public SpectatorManager(Plugin plugin, ArenaManager arenas, MessageService messages, AttributeResolver attributes, HotbarService hotbar) {
         this.plugin = plugin;
@@ -87,17 +92,34 @@ public final class SpectatorManager {
         }
     }
 
-    public List<Player> targets(ArenaInstance arena) {
-        return arena.alive().stream().map(Participant::player).filter(java.util.Objects::nonNull).toList();
+    /** @param bodies finds the mob of a bot */
+    public void connect(Function<Participant, LivingEntity> bodies) {
+        botBodies = bodies;
     }
 
-    public boolean teleport(Player spectator, Player target) {
+    /** Where a fighter is right now: the player, or the mob of a bot. Null while disconnected. */
+    public LivingEntity body(Participant participant) {
+        return participant.bot ? botBodies.apply(participant) : participant.player();
+    }
+
+    public List<Participant> targets(ArenaInstance arena) {
+        return arena.alive().stream().filter(p -> body(p) != null).toList();
+    }
+
+    /** Jumps to the fighter a spectator clicked. */
+    public boolean teleport(Player spectator, Entity clicked) {
         ArenaInstance arena = arenas.of(spectator);
-        if (arena == null || !isSpectating(spectator) || arenas.of(target) != arena || arenas.fighter(target) == null) {
+        return arena != null && arena.alive().stream().filter(p -> clicked.equals(body(p))).findFirst().map(p -> teleport(spectator, p)).orElse(false);
+    }
+
+    public boolean teleport(Player spectator, Participant target) {
+        ArenaInstance arena = arenas.of(spectator);
+        LivingEntity body = body(target);
+        if (arena == null || body == null || !isSpectating(spectator) || arena.participant(target.id) != target || !target.isAlive()) {
             return false;
         }
-        spectator.teleport(target.getLocation().add(0, 2, 0));
-        messages.actionBar(spectator, "spectator.watching", "player", target.getName());
+        spectator.teleport(body.getLocation().add(0, 2, 0));
+        messages.actionBar(spectator, "spectator.watching", "player", target.name);
         return true;
     }
 

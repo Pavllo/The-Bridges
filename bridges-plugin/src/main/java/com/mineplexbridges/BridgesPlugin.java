@@ -128,7 +128,7 @@ public final class BridgesPlugin extends JavaPlugin {
             // The message of the driver may name the host, never the password.
             getLogger().severe("No database connection, the plugin stays disabled. Check storage.yml. " + e.getMessage());
             getServer().getPluginManager().disablePlugin(this);
-        } catch (IOException | RuntimeException e) {
+        } catch (IOException | RuntimeException | LinkageError e) {
             getLogger().log(Level.SEVERE, "Startup failed, the plugin stays disabled", e);
             getServer().getPluginManager().disablePlugin(this);
         }
@@ -193,6 +193,7 @@ public final class BridgesPlugin extends JavaPlugin {
                 hotbar, rewards, cosmetics, messages, effects, attributes, scheduler, getLogger()));
         bots = new BotManager(this, arenas, games, messages);
         games.connect(bots);
+        spectators.connect(bots::body);
         HazardManager hazards = new HazardManager(arenas, bridges, messages, effects, cosmetics);
 
         // interface
@@ -282,6 +283,8 @@ public final class BridgesPlugin extends JavaPlugin {
             case "play" -> matchmaking.play(player, parts.length > 1 ? parts[1].trim() : null);
             case "menu" -> menus.main(player);
             case "modes" -> menus.modes(player);
+            case "arenas" -> menus.arenas(player, 0);
+            case "spectate" -> menus.spectate(player, 0);
             case "kits" -> menus.kits(player, 0);
             case "profile" -> menus.profile(player, profiles.get(player));
             case "shop" -> menus.shop(player);
@@ -352,7 +355,7 @@ public final class BridgesPlugin extends JavaPlugin {
                 }
             }
         }, lobby);
-        run("arenas", () -> resets.shutdown(arenas.stages()), resets);
+        run("arenas", () -> resets.shutdown(), resets);
         run("profiles", () -> profiles.saveAll(), profiles);
         run("database", () -> {
             if (!database.close(10_000)) {

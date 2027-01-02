@@ -102,8 +102,11 @@ public final class GUIManager implements Listener {
         return icon(player, icon, messages.get(player, key + ".name", args), messages.list(player, key + ".lore", args));
     }
 
-    /** Like {@link #icon(Player, String, String, Object...)} with extra lines, usually the status and the action. */
-    public ItemStack icon(Player player, String icon, String key, String statusKey, Object... args) {
+    /**
+     * Like {@link #icon(Player, String, String, Object...)} with extra lines, usually the status and the action. It has
+     * its own name because an overload would also catch calls whose first argument name is a string.
+     */
+    public ItemStack iconWithStatus(Player player, String icon, String key, String statusKey, Object... args) {
         List<Component> lore = new ArrayList<>(messages.list(player, key + ".lore", args));
         lore.addAll(messages.list(player, statusKey, args));
         return icon(player, icon, messages.get(player, key + ".name", args), lore);

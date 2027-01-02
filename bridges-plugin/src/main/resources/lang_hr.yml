@@ -367,11 +367,12 @@ chat:
   spectator: "&7Gledatelj | {player} &8» &7{message}"
   party: "&7Grupa | &6{player} &8» &f{message}"
 spectator:
+  over: "{prefix}Igra u areni &6{arena} &fnije u tijeku."
   start:
     - ""
     - "&6&lNačin gledanja"
     - "&7| &fKompas vodi do igrača"
-    - "&7| &fKrevet vodi natrag u lobi"
+    - "&7| &fVrata vode natrag u lobi"
     - ""
   watching: "&fGledaš: &6{player}"
 settings:
@@ -426,6 +427,7 @@ hotbar:
   leave: {name: "&6&lIzlaz", lore: ["&7Povratak u lobi", "", "&aKlikni za izlaz"]}
   teleporter: {name: "&6&lIgrači", lore: ["&7Skok do igrača", "", "&aKlikni za otvaranje"]}
   match: {name: "&6&lStanje igre", lore: ["&7Timovi i vrijeme", "", "&aKlikni za otvaranje"]}
+  spectate: {name: "&6&lGledaj igre", lore: ["&7Sve igre u tijeku", "", "&aKlikni za otvaranje"]}
   play_again: {name: "&6&lNova igra", lore: ["&7Sljedeća slobodna arena", "", "&aKlikni za igru"]}
 npc:
   quick_play: "Brza igra"
@@ -465,6 +467,7 @@ gui:
     title: "&8Bridges"
     quick-play: {name: "&6&lBrza igra", lore: ["&7Najbolja slobodna arena", "", "&aKlikni za igru"]}
     modes: {name: "&6&lModovi", lore: ["&7Sve vrste igre", "", "&aKlikni za otvaranje"]}
+    spectate: {name: "&6&lGledaj igre", lore: ["&7Sve igre u tijeku", "", "&f&lInformacije", "&7| &fBroj igara: &6{count}", "", "&aKlikni za otvaranje"]}
     arenas: {name: "&6&lArene", lore: ["&7Popis svih arena", "", "&aKlikni za otvaranje"]}
     kits: {name: "&6&lKitovi", lore: ["&7Odabir opreme", "", "&aKlikni za otvaranje"]}
     shop: {name: "&6&lTrgovina", lore: ["&7Kitovi i kozmetika", "", "&f&lInformacije", "&7| &fMostići: &6{coins}", "", "&aKlikni za otvaranje"]}
@@ -489,6 +492,14 @@ gui:
     join: ["", "&aKlikni za ulaz"]
     watch: ["", "&aKlikni za gledanje"]
     closed: ["", "&cTrenutačno zatvoreno"]
+  spectate:
+    title: "&8Igre u tijeku"
+    entry:
+      name: "&6&l{arena}"
+      lore: ["&7{mode}", "", "&f&lInformacije", "&7| &fMapa: &6{map}", "&7| &fŽivi: &6{alive}/{total}", "&7| &fStanje: &6{state}", "&7| &fVrijeme: &6{time}", "&7| &fGledatelji: &6{spectators}"]
+    watch: ["", "&aKlikni za gledanje"]
+    here: ["", "&aOvu igru gledaš"]
+    none: {name: "&7&lNema igara", lore: ["&7Trenutačno nitko ne igra"]}
   teams:
     title: "&8Odabir tima"
     entry: {name: "&l{team}", lore: ["&7Tim u ovoj igri", "", "&f&lInformacije", "&7| &fIgrači: &6{players}/{max}"]}
@@ -626,7 +637,7 @@ help:
   line: "&7| &6/bridges {command} &7{text}"
   play: "brza igra ili odabrani mod"
   join: "ulaz u arenu"
-  spectate: "gledanje arene"
+  spectate: "gledanje igre u tijeku"
   leave: "izlaz iz arene ili čekanja"
   rejoin: "povratak u prekinutu igru"
   menu: "glavni izbornik"

@@ -5,6 +5,7 @@ import org.bukkit.Difficulty;
 import org.bukkit.GameRules;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
+import org.bukkit.WorldType;
 import org.bukkit.generator.ChunkGenerator;
 
 import java.io.File;
@@ -25,6 +26,7 @@ public final class WorldAdapter {
 
     public static final String INSTANCE_PREFIX = "bridges_inst_";
     private static final String MARKER = "mineplexbridges-instance";
+    private static final String EMPTY = "{\"layers\":[],\"biome\":\"minecraft:plains\"}";
     private static final Pattern INSTANCE = Pattern.compile("bridges_inst_[a-z0-9_-]{1,80}");
 
     private final Logger logger;
@@ -53,7 +55,9 @@ public final class WorldAdapter {
     }
 
     public World create(String name, ChunkGenerator generator) {
-        World world = new WorldCreator(name).generator(generator).generateStructures(false).createWorld();
+        // An empty flat world underneath: the server would otherwise calculate its normal terrain noise for every chunk
+        // and throw it away, which makes a new arena take ten times as long.
+        World world = new WorldCreator(name).type(WorldType.FLAT).generatorSettings(EMPTY).generator(generator).generateStructures(false).createWorld();
         if (world == null) {
             throw new IllegalStateException("The server refused to create world " + name);
         }

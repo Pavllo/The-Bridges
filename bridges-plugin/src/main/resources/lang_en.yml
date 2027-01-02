@@ -367,11 +367,12 @@ chat:
   spectator: "&7Spectator | {player} &8» &7{message}"
   party: "&7Party | &6{player} &8» &f{message}"
 spectator:
+  over: "{prefix}No game is running in arena &6{arena}&f."
   start:
     - ""
     - "&6&lSpectating"
     - "&7| &fThe compass takes you to players"
-    - "&7| &fThe bed takes you to the lobby"
+    - "&7| &fThe door takes you to the lobby"
     - ""
   watching: "&fWatching: &6{player}"
 settings:
@@ -426,6 +427,7 @@ hotbar:
   leave: {name: "&6&lLeave", lore: ["&7Back to the lobby", "", "&aClick to leave"]}
   teleporter: {name: "&6&lPlayers", lore: ["&7Jump to a player", "", "&aClick to open"]}
   match: {name: "&6&lGame Status", lore: ["&7Teams and time", "", "&aClick to open"]}
+  spectate: {name: "&6&lWatch games", lore: ["&7Every running game", "", "&aClick to open"]}
   play_again: {name: "&6&lPlay Again", lore: ["&7The next free arena", "", "&aClick to play"]}
 npc:
   quick_play: "Quick Play"
@@ -465,6 +467,7 @@ gui:
     title: "&8Bridges"
     quick-play: {name: "&6&lQuick Play", lore: ["&7The best free arena", "", "&aClick to play"]}
     modes: {name: "&6&lModes", lore: ["&7All kinds of games", "", "&aClick to open"]}
+    spectate: {name: "&6&lWatch games", lore: ["&7Every running game", "", "&f&lInformation", "&7| &fGames: &6{count}", "", "&aClick to open"]}
     arenas: {name: "&6&lArenas", lore: ["&7List of all arenas", "", "&aClick to open"]}
     kits: {name: "&6&lKits", lore: ["&7Choose your gear", "", "&aClick to open"]}
     shop: {name: "&6&lShop", lore: ["&7Kits and cosmetics", "", "&f&lDetails", "&7| &fBridge Coins: &6{coins}", "", "&aClick to open"]}
@@ -489,6 +492,14 @@ gui:
     join: ["", "&aClick to join"]
     watch: ["", "&aClick to watch"]
     closed: ["", "&cClosed right now"]
+  spectate:
+    title: "&8Running games"
+    entry:
+      name: "&6&l{arena}"
+      lore: ["&7{mode}", "", "&f&lInformation", "&7| &fMap: &6{map}", "&7| &fAlive: &6{alive}/{total}", "&7| &fState: &6{state}", "&7| &fTime: &6{time}", "&7| &fSpectators: &6{spectators}"]
+    watch: ["", "&aClick to watch"]
+    here: ["", "&aYou are watching this game"]
+    none: {name: "&7&lNo games", lore: ["&7Nobody is playing right now"]}
   teams:
     title: "&8Team Selector"
     entry: {name: "&l{team}", lore: ["&7Team in this game", "", "&f&lDetails", "&7| &fPlayers: &6{players}/{max}"]}
@@ -626,7 +637,7 @@ help:
   line: "&7| &6/bridges {command} &7{text}"
   play: "quick play or a chosen mode"
   join: "join an arena"
-  spectate: "watch an arena"
+  spectate: "watch a running game"
   leave: "leave the arena or queue"
   rejoin: "return to an interrupted game"
   menu: "main menu"

@@ -631,8 +631,8 @@ public final class GameListener implements Listener {
         Participant participant = arenas.fighter(event.getPlayer());
         if (participant == null) {
             event.setCancelled(true);
-            if (event.getRightClicked() instanceof Player target && event.getHand() == EquipmentSlot.HAND) {
-                spectators.teleport(event.getPlayer(), target);
+            if (event.getHand() == EquipmentSlot.HAND) {
+                spectators.teleport(event.getPlayer(), event.getRightClicked());
             }
         } else if (!arena.mayStand(participant.team, event.getRightClicked().getLocation())) {
             event.setCancelled(true);
