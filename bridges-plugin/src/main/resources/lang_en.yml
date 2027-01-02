@@ -1,708 +1,816 @@
-# English texts. Colours: &a, &#RRGGBB or MiniMessage (<gold>). After a change: /bridges reload.
-# {name} is replaced by a value. {seconds|second|seconds} picks the word form for the number.
-# A text may also be a list of lines. Deleted texts are taken from the original.
-prefix: '&6&lBridges &8» &7'
-currency: 'coins'
+# English. Colours: & codes or MiniMessage. {name} is a value, {seconds|second|seconds} chooses the word form.
+# Several lines are written as a list. Style: &6 titles and values, &f text, &7 secondary, &a available, &c locked.
+prefix: "&6&lBRIDGES &8» &f"
+currency: "Bridge Coins"
 word:
-  'yes': 'yes'
-  'no': 'no'
-
-error:
-  not-now: '{prefix}&cYou cannot do that right now.'
-  not-playing: '{prefix}&cYou are not in an arena.'
-  no-rejoin: '{prefix}&cThere is no match to return to.'
-  nothing-to-confirm: '{prefix}&cThere is nothing to confirm.'
-  unknown-command: '{prefix}&cUnknown command. See &f/bridges help'
-  no-permission: '{prefix}&cYou do not have permission to do that.'
-  players-only: '{prefix}&cOnly players can use this command.'
-  profile: '&cYour profile could not be loaded. Please try again in a few minutes.'
-  usage: '{prefix}&cUsage: &f{usage}'
-  unknown-arena: '{prefix}&cThere is no arena called &f{arena}&c.'
-  unknown-player: '{prefix}&cPlayer &f{player}&c was not found.'
-  unknown-mode: '{prefix}&cThere is no mode called &f{mode}&c.'
-  unknown-map: '{prefix}&cThere is no map called &f{map}&c.'
-  storage: '{prefix}&cThe database is not responding right now.'
-  save-failed: '{prefix}&cThe match result was not saved. Please tell an administrator.'
-  already-playing: '{prefix}&cYou are already in a match.'
-  arena-full: '{prefix}&cThe arena is full.'
-  arena-closed: '{prefix}&cThe arena is not accepting players right now.'
-  team-full: '{prefix}&cThat team cannot take more players.'
-  no-result: '{prefix}&cYou have no last match result yet.'
-  kit-unavailable: '{prefix}&cThe kit &f{kit}&c is not available here.'
-  purchase-failed: '{prefix}&cThe purchase failed. No coins were taken.'
-  command-blocked: '{prefix}&cThat command is not allowed during a match.'
-
-help:
-  title: '&6&lBridges &8- &7commands'
-  line: '&e/bridges {command} &8- &7{text}'
-  play: 'join a match quickly'
-  join: 'join a certain arena'
-  spectate: 'watch a match'
-  leave: 'leave the arena or the queue'
-  rejoin: 'return to an interrupted match'
-  menu: 'main menu'
-  kit: 'choose a kit'
-  shop: 'shop'
-  cosmetics: 'cosmetics'
-  stats: 'player statistics'
-  top: 'leaderboards'
-  balance: 'your coins'
-  quests: 'daily and weekly quests'
-  achievements: 'achievements'
-  lang: 'change the language'
-  settings: 'personal settings'
-  hub: 'return to the lobby'
-  party: 'play with friends'
-  admin: 'administrator menu'
-  reload: 'reload the configuration'
-  status: 'state of the plugin'
-  coins: 'manage coins'
-  debug: 'test tools'
-  lobby: 'edit the lobby'
-  arena: 'edit arenas'
-  map: 'generate and export maps'
-
-tutorial:
-  - '&6&lHow to play The Bridges'
-  - '&e1. &7Every team starts on its own island. Mine ore and craft gear.'
-  - '&e2. &7When the time is up, bridges build themselves towards the centre.'
-  - '&e3. &7Then the fight begins. If you die, you are out.'
-  - '&e4. &7Beware of the water and the void. The last team standing wins.'
-
-lobby:
-  welcome: '{prefix}Welcome back to the lobby, &f{player}&7! The compass opens the modes.'
-  resource-pack: '&7The resource pack adds special icons. You can also play without it.'
-
-queue:
-  joined: '{prefix}&aYou are waiting for a free slot: &f{mode}&a. Cancel with &f/bridges leave'
-  left: '{prefix}&7You left the queue.'
-  waiting: '&eLooking for an arena... &7{seconds} s'
-
-chat:
-  lobby: '{rank}{tag}{title}&7{player}&8: &f{message}'
-  arena: '{rank}{tag}{title}&7{player}&8: &f{message}'
-  spectator: '&8[Spectator] &7{player}&8: &7{message}'
-  team: '&8[{team}&8] {tag}&f{player}&8: &f{message}'
-  global: '&6[All] {team} {rank}{tag}{title}&f{player}&8: &f{message}'
-  party: '&d[Party] &f{player}&8: &f{message}'
-
-party:
-  help:
-    - '&d&lParty'
-    - '&d/bridges party invite (player) &8- &7invite a player'
-    - '&d/bridges party accept (player) &8- &7accept an invitation'
-    - '&d/bridges party leave &8- &7leave the party'
-    - '&d/bridges party chat (message) &8- &7write to the party'
-  list: '{prefix}&dParty ({count}): &f{members}'
-  none: '{prefix}&cYou are not in a party.'
-  not-leader: '{prefix}&cOnly the party leader can do that, and only with members.'
-  leader-decides: '{prefix}&cThe party leader chooses the match.'
-  self: '{prefix}&cYou cannot invite yourself.'
-  already-in-party: '{prefix}&c&f{player}&c is already in a party.'
-  full: '{prefix}&cThe party is full.'
-  already-invited: '{prefix}&c&f{player}&c already has your invitation.'
-  invited: '{prefix}&dYou invited &f{player}&d.'
-  invitation:
-    - '{prefix}&f{player}&d invites you to a party.'
-    - '&7Accept with &f/bridges party accept {player} &7({seconds} {seconds|second|seconds})'
-  no-invite: '{prefix}&cYou have no invitation from &f{player}&c.'
-  joined: '{prefix}&f{player}&d joined the party.'
-  left: '{prefix}&f{player}&d left the party.'
-  disbanded: '{prefix}&dThe party was disbanded.'
-  leader: '{prefix}&f{player}&d now leads the party.'
-
-state:
-  waiting: '&aWaiting for players'
-  starting: '&eStarting soon'
-  pre_game: '&6Preparation'
-  bridges_activating: '&6Bridges are building'
-  bridges_active: '&cCombat'
-  deathmatch: '&4Deathmatch'
-  ending: '&7Ending'
-  resetting: '&7Resetting'
-  disabled: '&8Disabled'
-  loading: '&7Loading'
+  "yes": "yes"
+  "no": "no"
 
 team:
-  red: '&cRed'
-  blue: '&9Blue'
-  green: '&aGreen'
-  yellow: '&eYellow'
-  aqua: '&bAqua'
-  pink: '&dPink'
-  white: '&fWhite'
-  gray: '&7Gray'
+  red: "&cRed"
+  blue: "&9Blue"
+  green: "&aGreen"
+  yellow: "&eYellow"
+  aqua: "&bAqua"
+  pink: "&dPink"
+  white: "&fWhite"
+  gray: "&7Gray"
+
+state:
+  waiting: "waiting"
+  starting: "starting"
+  pre_game: "preparation"
+  bridges_activating: "bridges building"
+  bridges_active: "fighting"
+  deathmatch: "deathmatch"
+  ending: "ending"
+  resetting: "resetting"
+  loading: "loading"
+  disabled: "disabled"
 
 mode:
-  classic: {name: 'Classic', text: 'The original game: ten minutes to prepare, one life.'}
-  duels: {name: 'Duels', text: 'One on one with a short preparation.'}
-  doubles: {name: 'Doubles', text: 'Four teams of two.'}
-  squads: {name: 'Squads', text: 'Four teams of four.'}
-  mega: {name: 'Mega', text: 'A huge battle on large maps.'}
-  modern: {name: 'Modern', text: 'Kits with active abilities and new maps.'}
-  void: {name: 'Void', text: 'Nothing but emptiness below the islands.'}
-
-game:
-  join: '{prefix}&f{player}&7 joined the arena &8(&f{players}&8/&f{max}&8)'
-  leave: '{prefix}&f{player}&7 left the arena &8(&f{players}&8/&f{max}&8)'
-  countdown: '{prefix}&eThe match starts in &f{seconds} {seconds|second|seconds}&e.'
-  countdown-cancelled: '{prefix}&cThe countdown was cancelled, there are not enough players.'
-  loading-map: '{prefix}&7The map is still being prepared, just a moment.'
-  map-chosen: '{prefix}&7Chosen map: &f{map}'
-  voted: '{prefix}&aYou voted for &f{map}&a.'
-  team-chosen: '{prefix}&aYour team: {team}&a.'
-  start:
-    - '{prefix}&7Your team: {team}&7. Map: &f{map}'
-    - '{prefix}&eThe bridges build in &f{time}&e. Gather your gear!'
-  bridges-in: '{prefix}&eThe bridges build in &f{time}&e.'
-  bridges-actionbar: '&6The bridges connect in &f{seconds} {seconds|second|seconds}'
-  bridge-warning: '{prefix}&6The bridges are building! The way opens in &f{seconds} {seconds|second|seconds}&6.'
-  bridge-open: '{prefix}&c&lThe bridges are connected. &cFrom now on death is final!'
-  loot-refill: '{prefix}&6The chests in the centre have been refilled.'
-  deathmatch: '{prefix}&4&lDeathmatch! &cThe border closes in on the centre.'
-  objective: '{prefix}&6Team {team}&6 holds the centre.'
-  pressure: '&cExhaustion! Finish the match.'
-  track-enemy: '&cNearest enemy: &f{player} &7({distance} m)'
-  track-teammate: '&aNearest teammate: &f{player} &7({distance} m)'
-  preparation-death: '{prefix}&7During preparation you return to your island. Once the bridges connect, there is no way back.'
-  life-lost: '{prefix}&cLives left: &f{lives}'
-  death: '&8☠ &f{player} &8({team}&8) &7died.'
-  first-blood: '{prefix}&c&lFirst blood! &f{player}'
-  kill:
-    melee: '&8☠ &f{killer}&7 defeated &f{player}&7.'
-    projectile: '&8☠ &f{killer}&7 shot &f{player}&7.'
-    ability: '&8☠ &f{killer}&7 defeated &f{player}&7 with an ability.'
-    explosion: '&8☠ &f{killer}&7 blew up &f{player}&7.'
-    knockback: '&8☠ &f{killer}&7 pushed &f{player}&7 to their death.'
-  assist: '&aAssist: &f{player}'
-  team-eliminated: '{prefix}&cTeam eliminated: {team}'
-  combat-log: '{prefix}&f{player}&7 left during a fight and is out.'
-  disconnected: '{prefix}&f{player}&7 lost the connection. Their slot is kept for &f{seconds} {seconds|second|seconds}&7.'
-  reconnected: '{prefix}&f{player}&7 is back in the match.'
-  draw: '&7Draw'
-  summary:
-    - '&6&lMatch over &8- &7winner: {winner}'
-    - '&7Kills: &f{kills}  &7Assists: &f{assists}'
-    - '&7Reward: &a+{coins} {coins|coin|coins}  &b+{xp} experience'
-  summary-test:
-    - '&6&lTest match over &8- &7winner: {winner}'
-    - '&7Kills: &f{kills}  &7Assists: &f{assists}'
-    - '&8Test matches give no rewards and no statistics.'
-  cannot-build: '&cYou cannot build here.'
-  too-high: '&cToo high to build.'
-  bridge-path: '&cA bridge will stand here.'
-  bridge-protected: '&cThe bridge cannot be destroyed.'
-  not-allowed: '&cThat is not allowed in this mode.'
-  border: '&cYou reached the edge of the arena.'
-  region-closed: '&cYou cannot go further until the bridges connect.'
-  water: '&cThe water is dangerous! Get out.'
-  outside-border: '&cYou are outside the border! Return to the centre.'
-
-title:
-  countdown: {title: '&e{seconds}', subtitle: '&7Get ready'}
-  start: {title: '{team}', subtitle: '&7Gather, craft, survive'}
-  bridges: {title: '&6Bridges!', subtitle: '&7The way opens soon'}
-  fight: {title: '&cFight!', subtitle: '&7Death is final now'}
-  deathmatch: {title: '&4Deathmatch', subtitle: '&7The border is closing in'}
-  eliminated: {title: '&cYou are out', subtitle: '&7You can watch the rest of the match'}
-  victory: {title: '&6&lVictory!', subtitle: '&7Winner: {team}'}
-  defeat: {title: '&cDefeat', subtitle: '&7Winner: {team}'}
-  draw: {title: '&7Draw', subtitle: '&8There is no winner'}
-
-spectator:
-  start: '{prefix}&7You are now watching the match. The compass takes you to players.'
-  watching: '&7Watching: &f{player}'
-
-economy:
-  balance: '{prefix}&7You have &a{amount} {amount|coin|coins}&7.'
-  received: '{prefix}&aYou received &f{amount} {amount|coin|coins}&a.'
-  purchase: '{prefix}&aBought: &f{item}&a for &f{price} {price|coin|coins}&a.'
-  insufficient: '{prefix}&cYou need &f{amount}&c more {amount|coin|coins}.'
-  already-owned: '{prefix}&7You already own: &f{item}'
-  first-win: '{prefix}&6The first win of the day pays a bonus!'
-  level-up: '{prefix}&b&lNew level: &f{level}'
-
-kit:
-  selected: '{prefix}&aSelected kit: &f{kit}'
-  miner: {name: 'Miner', text: 'Digs faster and listens for ore.'}
-  apple: {name: 'Apple', text: 'Always has apples, to eat and to throw.'}
-  berserker: {name: 'Berserker', text: 'Leaps with an axe and hits harder.'}
-  archer: {name: 'Archer', text: 'A bow from the start and a steady supply of arrows.'}
-  brawler: {name: 'Brawler', text: 'Hard to push off a bridge.'}
-  bomber: {name: 'Bomber', text: 'Receives TNT and throws it at enemies.'}
-  knight: {name: 'Knight', text: 'Solid defence and a shield bash.'}
-  builder: {name: 'Builder', text: 'Receives blocks and bridges quickly.'}
-  modern_archer: {name: 'Hunter', text: 'A rain of arrows and shots that slow.'}
-  engineer: {name: 'Engineer', text: 'Places mines and turrets.'}
-  void_hopper: {name: 'Void Hopper', text: 'Teleports and survives falls more easily.'}
-  frost_mage: {name: 'Frost Mage', text: 'Slows everyone nearby.'}
-  blacksmith: {name: 'Blacksmith', text: 'Repairs gear in the middle of a match.'}
-  scout: {name: 'Scout', text: 'Is faster and finds enemies.'}
-kit-category:
-  classic: 'Classic kit'
-  modern: 'Modern kit'
-ability-item:
-  name: '&b{ability}'
-  lore:
-    - '&f{ability}'
-    - '&7{trigger} &8- &7cooldown {seconds} s'
-trigger:
-  right_click: 'Right click'
-  sneak_right_click: 'Sneak + right click'
-  left_click: 'Left click'
-  projectile_hit: 'Ranged hit'
-  kill: 'Kill'
-  block_break: 'Mining'
-  damage_received: 'Damage taken'
-  passive: 'Always active'
-  start: 'At the start'
-
-ability:
-  nothing-found: '&7There is no ore nearby.'
-  no-blocks: '&cYou have no blocks for that.'
-  no-target: '&cThere is no target in range.'
-  nothing-to-repair: '&7There is nothing to repair.'
-  recon-entry: '&c{arrow} &f{distance} m  '
-  wrong-phase: '&f{ability}&c does not work right now.'
-  cooldown: '&f{ability}&c: {seconds} s left'
-  no-resources: '&cNot enough materials: &f{ability}'
-  ready: '&aReady: &f{ability}'
-  haste: {name: 'Quick Hands', text: 'You always dig faster.'}
-  ore_radar: {name: 'Ore Radar', text: 'Briefly marks nearby ore.'}
-  axe_leap: {name: 'Axe Leap', text: 'Leap forward.'}
-  axe_fury: {name: 'Fury', text: 'Axes deal more damage.'}
-  arrow_supply: {name: 'Arrow Supply', text: 'You regularly receive arrows.'}
-  apple_supply: {name: 'Apple Supply', text: 'You regularly receive apples.'}
-  apple_throw: {name: 'Apple Throw', text: 'Throw an apple and hurt an enemy.'}
-  charge_supply: {name: 'TNT Supply', text: 'You regularly receive TNT.'}
-  tnt_throw: {name: 'TNT Throw', text: 'Throw lit TNT.'}
-  brawler_stance: {name: 'Firm Stance', text: 'You take less knockback and deal more.'}
-  brawler_grit: {name: 'Grit', text: 'A kill heals you for a moment.'}
-  bulwark: {name: 'Bulwark', text: 'Extra armour and knockback resistance.'}
-  shield_bash: {name: 'Shield Bash', text: 'Charge and push enemies away.'}
-  rapid_bridge: {name: 'Rapid Bridge', text: 'Place a row of blocks in front of you.'}
-  block_supply: {name: 'Block Supply', text: 'You regularly receive cobblestone.'}
-  arrow_rain: {name: 'Arrow Rain', text: 'Fire several arrows at once.'}
-  marked_shot: {name: 'Marked Shot', text: 'A hit slows the enemy.'}
-  mine: {name: 'Mine', text: 'Place a mine that pushes enemies away.'}
-  turret: {name: 'Turret', text: 'Shoots at enemies for a short time.'}
-  ender_leap: {name: 'Ender Leap', text: 'Teleport forward.'}
-  frost_wave: {name: 'Frost Wave', text: 'Slow the enemies around you.'}
-  repair_mastery: {name: 'Repair Mastery', text: 'Your gear slowly repairs itself.'}
-  forge: {name: 'Forge', text: 'Repair your gear at once.'}
-  swift: {name: 'Light Feet', text: 'You are always a little faster.'}
-  recon: {name: 'Recon', text: 'Shows the direction of the nearest enemies.'}
-  void_step: {name: 'Void Step', text: 'You fall slowly for a moment after being hit.'}
-  auto_smelt: {name: 'Hot Hands', text: 'Ore is smelted at once.'}
-
-cosmetics:
-  selected: '{prefix}&aEnabled: &f{cosmetic}'
-  removed: '{prefix}&7Disabled: &f{cosmetic}'
-cosmetic-category:
-  kill_effect: 'Kill effect'
-  victory_effect: 'Victory effect'
-  bridge_particle: 'Bridge trail'
-  lobby_trail: 'Lobby trail'
-  title: 'Title'
-  chat_tag: 'Chat tag'
-  team_select: 'Team selection effect'
-cosmetic:
-  kill_lightning: 'Lightning'
-  kill_hearts: 'Hearts'
-  kill_flames: 'Flames'
-  victory_fireworks: 'Fireworks'
-  victory_totem: 'Totem'
-  bridge_cherry: 'Cherry Blossom'
-  bridge_soul: 'Soul Flame'
-  trail_notes: 'Notes'
-  trail_end: 'End Sparks'
-  title_architect: 'Architect'
-  title_veteran: 'Veteran'
-  tag_star: 'Star'
-  tag_crown: 'Crown'
-  team_burst: 'Colour Burst'
-# How titles and tags look in front of a name. The space at the end matters.
-cosmetic-chat:
-  title_architect: '&b[Architect] '
-  title_veteran: '&6[Veteran] '
-  tag_star: '&e★ '
-  tag_crown: '&6♛ '
-
-quest:
-  ready: '{prefix}&aQuest complete: &f{quest}&a. Your reward is waiting in &f/bridges quests'
-  claimed: '{prefix}&aClaimed: &f{quest} &8(&a+{amount}&8)'
-  daily_play: 'Play 3 matches'
-  daily_ores: 'Mine 60 ores'
-  daily_kills: 'Get 5 kills'
-  weekly_wins: 'Win 5 times'
-  weekly_assists: 'Get 20 assists'
-  weekly_ores: 'Mine 500 ores'
-achievement:
-  unlocked: '{prefix}&6&lAchievement! &f{achievement} &8(&a+{amount}&8)'
-  first_match: 'First Steps'
-  first_win: 'First Win'
-  wins_10: 'Ten Wins'
-  wins_100: 'Legend of the Bridges'
-  first_kill: 'First Kill'
-  kills_100: 'A Hundred Kills'
-  assists_50: 'True Teammate'
-  ores_1000: 'A Thousand Ores'
-  bridges_50: 'Keeper of the Bridges'
-  playtime_10h: 'Ten Hours Played'
-season:
-  level: '{prefix}&d&lSeason level {level}! &a+{amount} {amount|coin|coins}'
+  classic: {name: "Classic", text: "The original with four teams"}
+  duels: {name: "Duels", text: "A quick one against one"}
+  doubles: {name: "Doubles", text: "Pairs on small islands"}
+  squads: {name: "Squads", text: "Small teams, longer game"}
+  mega: {name: "Mega", text: "Huge teams and more bridges"}
+  modern: {name: "Modern", text: "New kits and abilities"}
+  void: {name: "Void", text: "Islands above nothing"}
 
 category:
-  wins: 'Wins'
-  kills: 'Kills'
-  level: 'Level'
-  coins: 'Coins'
-  assists: 'Assists'
-  ores_mined: 'Ores mined'
-  bridges_crossed: 'Bridges crossed'
-  playtime: 'Hours played'
-leaderboard:
-  title: '&6&lLeaderboard &8- &7{category}'
-  line: '&e{rank}. &f{player} &8- &7{value}'
-  empty: '&7There are no results yet.'
-stats:
-  text:
-    - '&6&l{player} &8- &7level &f{level}&7, coins: &f{coins}'
-    - '&7Wins: &f{wins}  &7Losses: &f{losses}'
-    - '&7Kills: &f{kills}  &7Deaths: &f{deaths}  &7Ratio: &f{kd}'
-settings:
-  language: '{prefix}&aThe language was changed to English.'
+  wins: "Wins"
+  kills: "Kills"
+  level: "Level"
+  coins: "Bridge Coins"
+  assists: "Assists"
+  ores_mined: "Ores mined"
+  bridges_crossed: "Bridges crossed"
+  playtime: "Hours played"
+
+# ---------------------------------------------------------------- game
+game:
+  join: "{prefix}&6{player} &fjoined the arena &7({players}/{max})"
+  leave: "{prefix}&6{player} &fleft the arena &7({players}/{max})"
+  countdown: "{prefix}The game starts in &6{seconds} &f{seconds|second|seconds}."
+  countdown-cancelled: "{prefix}Not enough players, the countdown stopped."
+  loading-map: "{prefix}The map is still loading, one moment."
+  map-chosen: "{prefix}Chosen map: &6{map}"
+  team-chosen: "{prefix}Chosen team: {team}"
+  voted: "{prefix}Vote for &6{map}"
+  start:
+    - ""
+    - "&6&lThe game begins"
+    - "&7| &fTeam: {team}"
+    - "&7| &fMap: &6{map}"
+    - "&7| &fBridges in: &6{time}"
+    - ""
+  bridges-in: "{prefix}The bridges open in &6{time}&f."
+  bridge-warning: "{prefix}Bridges are being built, fighting starts in &6{seconds} &f{seconds|second|seconds}."
+  bridges-actionbar: "&fBridges in &6{seconds} s"
+  bridge-open:
+    - ""
+    - "&6&lThe bridges are open"
+    - "&7| &fThe fight begins"
+    - "&7| &fChests wait on the central island"
+    - ""
+  loot-refill: "{prefix}The central chests are full again."
+  deathmatch:
+    - ""
+    - "&6&lDeathmatch"
+    - "&7| &fYour compass shows the nearest enemy"
+    - "&7| &fStay close to the centre"
+    - ""
+  objective: "{prefix}Team {team} &fholds the central island."
+  pressure: "&cTime is running out, the arena hurts you"
+  track-enemy: "&fEnemy: &6{player} &7({distance} m)"
+  track-teammate: "&fTeammate: &6{player} &7({distance} m)"
+  death: "{prefix}&6{player} &fis out."
+  kill:
+    melee: "{prefix}&6{player} &fwas defeated by &6{killer}&f."
+    projectile: "{prefix}&6{player} &fwas shot by &6{killer}&f."
+    ability: "{prefix}&6{player} &ffell to an ability of &6{killer}&f."
+    explosion: "{prefix}&6{player} &fwas blown up by &6{killer}&f."
+    knockback: "{prefix}&6{player} &fwas knocked down by &6{killer}&f."
+  first-blood: "{prefix}First blood: &6{player}"
+  assist: "&fAssist: &6{player}"
+  team-eliminated: "{prefix}Team {team} &fhas been eliminated."
+  preparation-death: "{prefix}Still preparing, so you play on."
+  life-lost: "{prefix}Remaining: &6{lives} &f{lives|life|lives}."
+  region-closed: "&cThe bridges are not open yet"
+  border: "&cThis is the edge of the arena"
+  outside-border: "&cOutside the zone! Go back to the centre"
+  water: "&cThe water is dangerous, get out"
+  cannot-build: "&cYou cannot build here"
+  too-high: "&cYou reached the build limit"
+  bridge-path: "&cA bridge will stand here"
+  bridge-protected: "&cThe bridge is protected"
+  not-allowed: "&cNot allowed in this mode"
+  combat-log: "{prefix}&6{player} &fleft during a fight and is out."
+  disconnected: "{prefix}&6{player} &flost connection. The slot is kept for &6{seconds} &f{seconds|second|seconds}."
+  reconnected: "{prefix}&6{player} &fis back in the game."
+  draw: "Draw"
+  summary:
+    - ""
+    - "&6&lGame over"
+    - "&7| &fWinner: {winner}"
+    - "&7| &fKills: &6{kills}"
+    - "&7| &fAssists: &6{assists}"
+    - "&7| &fReward: &6+{coins} {coins|Bridge Coin|Bridge Coins}"
+    - "&7| &fExperience: &6+{xp}"
+    - ""
+  summary-test:
+    - ""
+    - "&6&lTest game over"
+    - "&7| &fWinner: {winner}"
+    - "&7| &fKills: &6{kills}"
+    - "&7| &fAssists: &6{assists}"
+    - "&7| &fTest games pay no rewards"
+    - ""
+
+title:
+  countdown: {title: "&6&l{seconds}", subtitle: "&fGet ready"}
+  start: {title: "&6&lPrepare", subtitle: "&fYour team: {team}"}
+  bridges: {title: "&6&lBridges", subtitle: "&fConstruction has begun"}
+  fight: {title: "&6&lFight", subtitle: "&fThe bridges are open"}
+  deathmatch: {title: "&6&lDeathmatch", subtitle: "&fThe arena is closing"}
+  eliminated: {title: "&c&lEliminated", subtitle: "&fYou can keep watching"}
+  draw: {title: "&6&lDraw", subtitle: "&fNobody wins"}
+  victory: {title: "&6&lVictory", subtitle: "&fWinner: {team}"}
+  defeat: {title: "&c&lDefeat", subtitle: "&fWinner: {team}"}
+
+bossbar:
+  preparation: "&fBridges in &6{time}"
+  bridges: "&fBuilding bridges &6{percent}%"
+  deathmatch: "&fDeathmatch in &6{time}"
+  objective: "&fHolding the centre: {team}"
 
 scoreboard:
-  title: '&6&lTHE BRIDGES'
-  level: '&7Level: &b{value}'
-  coins: '&7Coins: &a{value}'
-  wins: '&7Wins: &f{value}'
-  kills: '&7Kills: &f{value}'
-  assists: '&7Assists: &f{value}'
-  kd: '&7Ratio: &f{value}'
-  online: '&7Online: &f{value}'
-  address: '&e{value}'
-  map: '&7Map: &f{value}'
-  players: '&7Players: &f{value}&8/&f{max}'
-  kit: '&7Kit: &f{value}'
-  status-starting: '&eStarting in &f{seconds} s'
-  status-waiting: '&7Needed: &f{missing} {missing|player|players}'
-  bridges_in: '&6Bridges in: &f{value}'
-  time: '&7Time: &f{value}'
-  team: '{team}&8: &f{alive}&8/&7{total}'
-  team-out: '&8✘ {team}'
-  spectating: '&7Alive: &f{value}'
-bossbar:
-  preparation: '&eThe bridges build in &f{time}'
-  bridges: '&6The bridges are building: &f{percent}%'
-  objective: '&6The centre is held by {team}'
-  deathmatch: '&cDeathmatch in &f{time}'
+  title: "&6&lBRIDGES"
+  player: "&fPlayer: &6{value}"
+  level: "&fLevel: &6{value}"
+  coins: "&fCoins: &6{value}"
+  wins: "&fWins: &6{value}"
+  kills: "&fKills: &6{value}"
+  assists: "&fAssists: &6{value}"
+  kd: "&fK/D: &6{value}"
+  online: "&fOnline: &6{value}"
+  address: "&7{value}"
+  map: "&fMap: &6{value}"
+  players: "&fPlayers: &6{value}/{max}"
+  kit: "&fKit: &6{value}"
+  status-waiting: "&7Players needed: {missing}"
+  status-starting: "&aStarting in {seconds} s"
+  bridges_in: "&fBridges in: &6{value}"
+  time: "&fTime: &6{value}"
+  spectating: "&fPlayers alive: &6{value}"
+  team: "{team}: &f{alive}/{total}"
+  team-out: "&7{team}: &7out"
 
-hologram:
-  mode: ['&6&l{title}', '&7Players: &f{players} &8| &7Arenas: &f{arenas}', '&eClick to play']
-  service: ['&b&l{title}', '&7{text}']
-  board-title: '&6&l{category}'
-  board-line: '&e{rank}. &f{player} &8- &a{value}'
-  board-empty: '&7No results yet'
-npc:
-  quick_play: 'Quick Play'
-  classic: 'Classic'
-  duels: 'Duels'
-  doubles: 'Doubles'
-  squads: 'Squads'
-  mega: 'Mega'
-  modern: 'Modern'
-  kit_shop: 'Kits'
-  cosmetics: 'Cosmetics'
-  leaderboards: 'Leaderboards'
-  quests: 'Quests'
-  tutorial: 'How to Play'
-npc-text:
-  kit_shop: 'Choose or buy a kit'
-  cosmetics: 'Effects, titles and tags'
-  leaderboards: 'The best players'
-  quests: 'Daily and weekly rewards'
-  tutorial: 'The rules in four steps'
+ability:
+  cooldown: "&6{ability} &7| &c{seconds} s"
+  ready: "&6{ability} &7| &aready"
+  wrong-phase: "&6{ability} &7| &cnot possible now"
+  no-resources: "&6{ability} &7| &cmissing items"
+  no-target: "&cNo enemy in range"
+  no-blocks: "&cNo room for blocks here"
+  nothing-found: "&7No ores nearby"
+  nothing-to-repair: "&7Nothing needs repair"
+  recon-entry: "&6{arrow} &f{distance} m  "
+  haste: {name: "Quick Hands", text: "Permanent mining speed"}
+  ore_radar: {name: "Ore Radar", text: "Shows ores close to you"}
+  axe_leap: {name: "Axe Leap", text: "Leap where you look"}
+  axe_fury: {name: "Axe Fury", text: "Axes deal more damage"}
+  arrow_supply: {name: "Arrow Supply", text: "A new arrow every 20 s"}
+  apple_supply: {name: "Apple Supply", text: "A new apple every 20 s"}
+  apple_throw: {name: "Apple Throw", text: "Apples become projectiles"}
+  charge_supply: {name: "Explosive Supply", text: "New TNT every 45 s"}
+  tnt_throw: {name: "TNT Throw", text: "Throws lit TNT forward"}
+  brawler_stance: {name: "Firm Stance", text: "More knockback, less damage"}
+  brawler_grit: {name: "Grit", text: "Recover after a kill"}
+  bulwark: {name: "Bulwark", text: "Armour and steadiness"}
+  shield_bash: {name: "Shield Bash", text: "A dash that pushes others"}
+  rapid_bridge: {name: "Rapid Bridge", text: "Five blocks ahead of you"}
+  block_supply: {name: "Block Supply", text: "Four blocks every 15 s"}
+  arrow_rain: {name: "Arrow Rain", text: "Seven arrows at once"}
+  marked_shot: {name: "Marked Shot", text: "Slows the enemy you hit"}
+  mine: {name: "Mine", text: "A hidden trap on the floor"}
+  turret: {name: "Turret", text: "Shoots enemies by itself"}
+  ender_leap: {name: "Ender Leap", text: "A short jump through space"}
+  frost_wave: {name: "Frost Wave", text: "Slows everyone around you"}
+  repair_mastery: {name: "Repair Mastery", text: "Tools slowly mend"}
+  forge: {name: "Forge", text: "Quickly repairs three items"}
+  swift: {name: "Light Step", text: "Eight percent faster"}
+  recon: {name: "Recon", text: "Direction to close enemies"}
+  void_step: {name: "Void Step", text: "Slow fall after a hit"}
+  auto_smelt: {name: "Smelting", text: "Ores smelt at once"}
+trigger:
+  right_click: "right click"
+  sneak_right_click: "sneak + right click"
+  left_click: "left click"
+  projectile_hit: "arrow hit"
+  kill: "kill"
+  block_break: "mining"
+  damage_received: "taking a hit"
+  passive: "always active"
+  start: "at the start"
+ability-item:
+  name: "&6&l{ability}"
+  lore:
+    - "&7Kit ability"
+    - ""
+    - "&f&lDetails"
+    - "&7| &fUse: &6{trigger}"
+    - "&7| &fCooldown: &6{seconds} s"
 
+kit:
+  selected: "{prefix}Chosen kit: &6{kit}"
+  miner: {name: "Miner", text: "Specialist for mining"}
+  apple: {name: "Apple", text: "Food that becomes a weapon"}
+  berserker: {name: "Berserker", text: "An axe and a leap"}
+  archer: {name: "Archer", text: "A bow and steady arrows"}
+  brawler: {name: "Brawler", text: "Hard to push around"}
+  bomber: {name: "Bomber", text: "Explosions from a distance"}
+  knight: {name: "Knight", text: "Shield, armour and dash"}
+  builder: {name: "Builder", text: "Blocks and quick bridges"}
+  modern_archer: {name: "Hunter", text: "Arrow rain and slowness"}
+  engineer: {name: "Engineer", text: "Mines and turrets"}
+  void_hopper: {name: "Void Hopper", text: "Short jumps through space"}
+  frost_mage: {name: "Frost Mage", text: "Slows whole groups"}
+  blacksmith: {name: "Blacksmith", text: "Repairs tools and armour"}
+  scout: {name: "Scout", text: "Speed and enemy sight"}
+kit-category:
+  classic: "Classic"
+  modern: "Modern"
+
+# ---------------------------------------------------------------- progress
+economy:
+  balance: "{prefix}Balance: &6{amount} {amount|Bridge Coin|Bridge Coins}"
+  received: "{prefix}Received: &6+{amount} {amount|Bridge Coin|Bridge Coins}"
+  purchase: "{prefix}Bought &6{item} &ffor &6{price} {price|Bridge Coin|Bridge Coins}"
+  insufficient: "{prefix}You need &c{amount} more {amount|Bridge Coin|Bridge Coins}&f."
+  already-owned: "{prefix}You already own &6{item}&f."
+  first-win: "{prefix}First win of the day, the reward is higher."
+  level-up: "{prefix}New level: &6{level}"
+quest:
+  ready: "{prefix}Quest &6{quest} &fis done. The reward waits in the menu."
+  claimed: "{prefix}&6{quest}: +{amount} {amount|Bridge Coin|Bridge Coins}"
+  daily_play: "Play three games"
+  daily_ores: "Mine 60 ores"
+  daily_kills: "Five kills"
+  weekly_wins: "Five wins"
+  weekly_assists: "Twenty assists"
+  weekly_ores: "Mine 500 ores"
+achievement:
+  unlocked: "{prefix}Achievement &6{achievement}: +{amount} {amount|Bridge Coin|Bridge Coins}"
+  first_match: "First Step"
+  first_win: "First Win"
+  wins_10: "Ten Wins"
+  wins_100: "A Hundred Wins"
+  first_kill: "First Kill"
+  kills_100: "A Hundred Kills"
+  assists_50: "Team Player"
+  ores_1000: "A Thousand Ores"
+  bridges_50: "Across the Bridge"
+  playtime_10h: "Ten Hours Played"
+season:
+  level: "{prefix}Season level &6{level}: +{amount} {amount|Bridge Coin|Bridge Coins}"
+cosmetic:
+  kill_lightning: "Lightning"
+  kill_hearts: "Hearts"
+  kill_flames: "Flames"
+  victory_fireworks: "Fireworks"
+  victory_totem: "Totem"
+  bridge_cherry: "Cherry Petals"
+  bridge_soul: "Soul Fire"
+  trail_notes: "Music Trail"
+  trail_end: "Light Trail"
+  title_architect: "Architect"
+  title_veteran: "Veteran"
+  tag_star: "Star"
+  tag_crown: "Crown"
+  team_burst: "Colour Burst"
+# In front of the name in chat.
+cosmetic-chat:
+  title_architect: "&7Architect "
+  title_veteran: "&7Veteran "
+  tag_star: "&6★ "
+  tag_crown: "&6♛ "
+cosmetic-category:
+  kill_effect: "Kill effect"
+  victory_effect: "Victory effect"
+  bridge_particle: "Bridge trail"
+  lobby_trail: "Lobby trail"
+  title: "Title"
+  chat_tag: "Chat tag"
+  team_select: "Team choice"
+cosmetics:
+  selected: "{prefix}Switched on: &6{cosmetic}"
+  removed: "{prefix}Switched off: &6{cosmetic}"
+leaderboard:
+  title: ["", "&6&lRanking: {category}"]
+  line: "&7| &f{rank}. {player}: &6{value}"
+  empty: "&7| &fNo results yet"
+stats:
+  text:
+    - ""
+    - "&6&l{player}"
+    - "&7| &fLevel: &6{level}"
+    - "&7| &fBridge Coins: &6{coins}"
+    - "&7| &fWins: &6{wins}"
+    - "&7| &fLosses: &6{losses}"
+    - "&7| &fKills: &6{kills}"
+    - "&7| &fDeaths: &6{deaths}"
+    - "&7| &fK/D: &6{kd}"
+    - ""
+
+# ---------------------------------------------------------------- lobby and friends
+lobby:
+  welcome:
+    - ""
+    - "&6&lBridges"
+    - "&7| &fPlayer: &6{player}"
+    - "&7| &fThe compass opens the game selector"
+    - ""
+  resource-pack: "&fOptional textures. The game works without them."
+queue:
+  joined: "{prefix}Waiting for a free arena: &6{mode}"
+  waiting: "&fLooking for an arena &7({seconds} s)"
+  left: "{prefix}You left the queue."
+party:
+  help: "{prefix}Invite a friend: &6/bridges party invite name"
+  list: "{prefix}Party &7({count})&f: &6{members}"
+  self: "{prefix}You cannot invite yourself."
+  none: "{prefix}You have no party."
+  full: "{prefix}The party is full."
+  not-leader: "{prefix}Only the party leader can do that."
+  leader-decides: "{prefix}The leader chooses the game for the party."
+  already-in-party: "{prefix}&6{player} &falready has a party."
+  already-invited: "{prefix}&6{player} &falready has an invitation."
+  invited: "{prefix}Invitation sent: &6{player}"
+  invitation:
+    - ""
+    - "&6&lParty invitation"
+    - "&7| &fFrom: &6{player}"
+    - "&7| &fValid for: &6{seconds} s"
+    - "&aClick to accept"
+    - ""
+  no-invite: "{prefix}No invitation from &6{player}&f."
+  joined: "{prefix}&6{player} &fjoined the party."
+  left: "{prefix}&6{player} &fleft the party."
+  leader: "{prefix}New party leader: &6{player}"
+  disbanded: "{prefix}The party was closed."
+chat:
+  lobby: "{rank}&f{player} &8» &f{message}"
+  arena: "{rank}&f{player} &8» &f{message}"
+  team: "&7Team | {team} &f{player} &8» &f{message}"
+  global: "&7All | {team} &f{player} &8» &f{message}"
+  spectator: "&7Spectator | {player} &8» &7{message}"
+  party: "&7Party | &6{player} &8» &f{message}"
+spectator:
+  over: "{prefix}No game is running in arena &6{arena}&f."
+  start:
+    - ""
+    - "&6&lSpectating"
+    - "&7| &fThe compass takes you to players"
+    - "&7| &fThe door takes you to the lobby"
+    - ""
+  watching: "&fWatching: &6{player}"
+settings:
+  language: "{prefix}Language: &6English"
+tutorial:
+  - ""
+  - "&6&lHow to play"
+  - "&7| &fGather ores, food and wood on your island"
+  - "&7| &fCraft weapons and armour before the bridges"
+  - "&7| &fWhen the bridges open, the fight begins"
+  - "&7| &fThe best chests are on the central island"
+  - "&7| &fThe last team with living players wins"
+  - ""
+
+error:
+  no-permission: "{prefix}You do not have permission."
+  players-only: "{prefix}Only players can use this command."
+  unknown-command: "{prefix}Unknown command. List: &6/bridges help"
+  usage: "{prefix}Usage: &6{usage}"
+  unknown-arena: "{prefix}Arena &6{arena} &fdoes not exist."
+  unknown-mode: "{prefix}Mode &6{mode} &fdoes not exist."
+  unknown-map: "{prefix}Map &6{map} &fdoes not exist."
+  unknown-player: "{prefix}Player &6{player} &fwas not found."
+  already-playing: "{prefix}You are already in a game."
+  arena-closed: "{prefix}This arena is not open right now."
+  arena-full: "{prefix}The arena is full."
+  team-full: "{prefix}This team takes nobody right now."
+  not-playing: "{prefix}You are not in an arena."
+  not-now: "{prefix}That is not possible right now."
+  no-rejoin: "{prefix}There is no game to return to."
+  no-result: "{prefix}There is no result to show yet."
+  no-hub: "{prefix}No main server is configured."
+  kit-unavailable: "{prefix}Kit &6{kit} &fis not available here."
+  purchase-failed: "{prefix}The purchase failed, nothing was charged."
+  save-failed: "{prefix}The result was not saved. Tell an administrator."
+  storage: "{prefix}The database does not answer right now."
+  profile: "&fYour profile did not load. &7Try again in a minute."
+  command-blocked: "{prefix}This command is not available during a game."
+  nothing-to-confirm: "{prefix}Nothing is waiting for confirmation."
+
+# ---------------------------------------------------------------- lobby: items, figures, holograms
 hotbar:
-  selector: {name: '&aGame Selector', lore: ['&7All modes in one place']}
-  kits: {name: '&eKits', lore: ['&7Choose a kit']}
-  statistics: {name: '&bProfile', lore: ['&7Your statistics']}
-  shop: {name: '&aShop', lore: ['&7Spend your coins']}
-  cosmetics: {name: '&dCosmetics', lore: ['&7Effects and titles']}
-  settings: {name: '&7Settings', lore: ['&7Language, sounds and particles']}
-  hub: {name: '&cLeave', lore: ['&7Return to the lobby']}
-  teams: {name: '&fChoose a Team', lore: ['&7Pick your team']}
-  vote: {name: '&eMap Vote', lore: ['&7Vote for the next map']}
-  leave: {name: '&cLeave', lore: ['&7Return to the lobby']}
-  teleporter: {name: '&aPlayers', lore: ['&7Teleport to a player']}
-  match: {name: '&eMatch', lore: ['&7State of the teams']}
-  play_again: {name: '&6Play Again', lore: ['&7Find a new match']}
+  selector: {name: "&6&lGame Selector", lore: ["&7All game modes", "", "&aClick to open"]}
+  kits: {name: "&6&lKits", lore: ["&7Choose your gear", "", "&aClick to open"]}
+  statistics: {name: "&6&lStatistics", lore: ["&7Your profile", "", "&aClick to open"]}
+  shop: {name: "&6&lShop", lore: ["&7Kits and cosmetics", "", "&aClick to open"]}
+  cosmetics: {name: "&6&lCosmetics", lore: ["&7Effects and trails", "", "&aClick to open"]}
+  settings: {name: "&6&lSettings", lore: ["&7Language and display", "", "&aClick to open"]}
+  hub: {name: "&6&lMain Server", lore: ["&7Back to the network", "", "&aClick to return"]}
+  teams: {name: "&6&lTeams", lore: ["&7Choose your team", "", "&aClick to open"]}
+  vote: {name: "&6&lMap Vote", lore: ["&7Choose the map", "", "&aClick to open"]}
+  leave: {name: "&6&lLeave", lore: ["&7Back to the lobby", "", "&aClick to leave"]}
+  teleporter: {name: "&6&lPlayers", lore: ["&7Jump to a player", "", "&aClick to open"]}
+  match: {name: "&6&lGame Status", lore: ["&7Teams and time", "", "&aClick to open"]}
+  spectate: {name: "&6&lWatch games", lore: ["&7Every running game", "", "&aClick to open"]}
+  play_again: {name: "&6&lPlay Again", lore: ["&7The next free arena", "", "&aClick to play"]}
+npc:
+  quick_play: "Quick Play"
+  classic: "Classic"
+  duels: "Duels"
+  doubles: "Doubles"
+  squads: "Squads"
+  mega: "Mega"
+  modern: "Modern"
+  kit_shop: "Kits"
+  cosmetics: "Cosmetics"
+  leaderboards: "Rankings"
+  quests: "Quests"
+  tutorial: "How to Play"
+npc-text:
+  kit_shop: "Choose your gear"
+  cosmetics: "Effects and trails"
+  leaderboards: "The best players"
+  quests: "Daily and weekly"
+  tutorial: "The rules in short"
+hologram:
+  mode: ["&6&l{title}", "", "&fPlayers: &6{players}", "&fArenas: &6{arenas}", "", "&aClick to play"]
+  service: ["&6&l{title}", "", "&f{text}", "", "&aClick to open"]
+  board-title: ["&6&l{category}", ""]
+  board-line: "&f{rank}. {player}: &6{value}"
+  board-empty: "&7No results yet"
 
+# ---------------------------------------------------------------- menus
 gui:
-  none: '&8none'
-  close: {name: '&cClose', lore: []}
-  back: {name: '&7Back', lore: []}
-  empty: {name: '&7There is nothing here', lore: []}
-  previous: {name: '&7Previous page', lore: ['&8{page}/{pages}']}
-  next: {name: '&7Next page', lore: ['&8{page}/{pages}']}
+  close: {name: "&c&lClose", lore: []}
+  back: {name: "&6&lBack", lore: []}
+  previous: {name: "&6&lPrevious page", lore: ["&7Page {page} of {pages}"]}
+  next: {name: "&6&lNext page", lore: ["&7Page {page} of {pages}"]}
+  empty: {name: "&7&lNothing here", lore: []}
+  none: "nothing"
   main:
-    title: '&8The Bridges'
-    quick-play: {name: '&6&lQuick Play', lore: ['&7The first free match', '', '&eClick to play']}
-    modes: {name: '&aModes', lore: ['&7Choose how to play']}
-    arenas: {name: '&aArenas', lore: ['&7Join or watch']}
-    kits: {name: '&eKits', lore: ['&7Choose a kit']}
-    shop: {name: '&aShop', lore: ['&7Coins: &a{coins}']}
-    cosmetics: {name: '&dCosmetics', lore: ['&7Effects, titles and tags']}
-    profile: {name: '&bProfile', lore: ['&7Level: &f{level}']}
-    leaderboards: {name: '&6Leaderboards', lore: ['&7The best players']}
-    quests: {name: '&eQuests', lore: ['&7Daily and weekly quests']}
-    achievements: {name: '&bAchievements', lore: ['&7One-time rewards']}
-    settings: {name: '&7Settings', lore: ['&7Language and display']}
+    title: "&8Bridges"
+    quick-play: {name: "&6&lQuick Play", lore: ["&7The best free arena", "", "&aClick to play"]}
+    modes: {name: "&6&lModes", lore: ["&7All kinds of games", "", "&aClick to open"]}
+    spectate: {name: "&6&lWatch games", lore: ["&7Every running game", "", "&f&lInformation", "&7| &fGames: &6{count}", "", "&aClick to open"]}
+    arenas: {name: "&6&lArenas", lore: ["&7List of all arenas", "", "&aClick to open"]}
+    kits: {name: "&6&lKits", lore: ["&7Choose your gear", "", "&aClick to open"]}
+    shop: {name: "&6&lShop", lore: ["&7Kits and cosmetics", "", "&f&lDetails", "&7| &fBridge Coins: &6{coins}", "", "&aClick to open"]}
+    cosmetics: {name: "&6&lCosmetics", lore: ["&7Effects and trails", "", "&aClick to open"]}
+    profile: {name: "&6&lProfile", lore: ["&7Your progress", "", "&f&lStatistics", "&7| &fLevel: &6{level}", "", "&aClick to open"]}
+    leaderboards: {name: "&6&lRankings", lore: ["&7The best players", "", "&aClick to open"]}
+    quests: {name: "&6&lQuests", lore: ["&7Daily and weekly", "", "&aClick to open"]}
+    achievements: {name: "&6&lAchievements", lore: ["&7Lasting goals", "", "&aClick to open"]}
+    settings: {name: "&6&lSettings", lore: ["&7Language and display", "", "&aClick to open"]}
   modes:
-    title: '&8Modes'
-    entry: {name: '&a{mode}', lore: ['&7{text}', '', '&7Teams: &f{teams} &7of &f{size}', '&7Preparation: &f{time}', '&7Players: &f{players}', '']}
-    join: '&eClick to play'
-    closed: '&cNo arena is open'
+    title: "&8Game Selector"
+    entry:
+      name: "&6&l{mode}"
+      lore: ["&7{text}", "", "&f&lDetails", "&7| &fTeams: &6{teams} x {size}", "&7| &fPreparation: &6{time}", "&7| &fPlayers: &6{players}"]
+    join: ["", "&aClick to play"]
+    closed: ["", "&cClosed right now"]
   arenas:
-    title: '&8Arenas'
-    entry: {name: '&a{arena}', lore: ['&7Mode: &f{mode}', '&7Map: &f{map}', '&7Players: &f{players}&8/&f{max}', '&7State: {state}', '']}
-    join: '&eClick to join'
-    watch: '&eClick to watch'
-    closed: '&cClosed right now'
+    title: "&8Arenas"
+    entry:
+      name: "&6&l{arena}"
+      lore: ["&7{mode}", "", "&f&lDetails", "&7| &fMap: &6{map}", "&7| &fPlayers: &6{players}/{max}", "&7| &fState: &6{state}"]
+    join: ["", "&aClick to join"]
+    watch: ["", "&aClick to watch"]
+    closed: ["", "&cClosed right now"]
+  spectate:
+    title: "&8Running games"
+    entry:
+      name: "&6&l{arena}"
+      lore: ["&7{mode}", "", "&f&lInformation", "&7| &fMap: &6{map}", "&7| &fAlive: &6{alive}/{total}", "&7| &fState: &6{state}", "&7| &fTime: &6{time}", "&7| &fSpectators: &6{spectators}"]
+    watch: ["", "&aClick to watch"]
+    here: ["", "&aYou are watching this game"]
+    none: {name: "&7&lNo games", lore: ["&7Nobody is playing right now"]}
   teams:
-    title: '&8Choose a Team'
-    entry: {name: '{team}', lore: ['&7Chosen by: &f{players}&8/&f{max}', '']}
-    choose: '&eClick to choose'
-    chosen: '&aChosen, click to undo'
-    random: {name: '&dRandom Team', lore: ['&7Let the game decide']}
+    title: "&8Team Selector"
+    entry: {name: "&l{team}", lore: ["&7Team in this game", "", "&f&lDetails", "&7| &fPlayers: &6{players}/{max}"]}
+    choose: ["", "&aClick to choose"]
+    chosen: ["", "&aChosen"]
+    random: {name: "&6&lRandom Team", lore: ["&7Let the game decide", "", "&aClick to choose"]}
   vote:
-    title: '&8Map Vote'
-    entry: {name: '&a{map}', lore: ['&7Votes: &f{votes}', '']}
-    choose: '&eClick to vote'
-    chosen: '&aYour vote'
+    title: "&8Map Vote"
+    entry: {name: "&6&l{map}", lore: ["&7Map for this game", "", "&f&lDetails", "&7| &fVotes: &6{votes}"]}
+    choose: ["", "&aClick to vote"]
+    chosen: ["", "&aYour vote"]
   teleporter:
-    title: '&8Players in the Match'
-    entry: {name: '&f{player}', lore: ['&7Team: {team}', '&7Health: &c{health}', '&7Kills: &f{kills}', '', '&eClick to teleport']}
+    title: "&8Players"
+    entry: {name: "&6&l{player}", lore: ["{team}", "", "&f&lDetails", "&7| &fHealth: &6{health}", "&7| &fKills: &6{kills}", "", "&fClick to jump"]}
   match:
-    title: '&8Match'
-    team: {name: '{team}', lore: ['&7Alive: &f{alive}&8/&f{total}', '&7Kills: &f{kills}']}
-    info: {name: '&e{map}', lore: ['&7Phase: {state}', '&7Time left: &f{time}']}
+    title: "&8Game Status"
+    team: {name: "&l{team}", lore: ["&7Team in this game", "", "&f&lDetails", "&7| &fAlive: &6{alive}/{total}", "&7| &fKills: &6{kills}"]}
+    info: {name: "&6&lGame", lore: ["&7{state}", "", "&f&lDetails", "&7| &fMap: &6{map}", "&7| &fTime: &6{time}"]}
   results:
-    title: '&8Last Match'
-    match: {name: '&6Winner: {winner}', lore: ['&7Map: &f{map}', '&7Mode: &f{mode}', '&7Duration: &f{time}']}
-    stats: {name: '&eYour Performance', lore: ['&7Kills: &f{kills}', '&7Assists: &f{assists}', '&7Deaths: &f{deaths}', '&7Damage: &f{damage}', '&7Ores: &f{ores}']}
-    reward: {name: '&aReward', lore: ['&7Coins: &a+{coins}', '&7Experience: &b+{xp}']}
-    ranking: {name: '&6Best of the Match', lore: []}
-    ranking-line: '&e{rank}. &f{player} &8- &7{kills}'
+    title: "&8Result"
+    match: {name: "&6&lGame", lore: ["&7{mode}", "", "&f&lDetails", "&7| &fWinner: {winner}", "&7| &fMap: &6{map}", "&7| &fDuration: &6{time}"]}
+    stats: {name: "&6&lYour Game", lore: ["&7Last game", "", "&f&lStatistics", "&7| &fKills: &6{kills}", "&7| &fAssists: &6{assists}", "&7| &fDeaths: &6{deaths}", "&7| &fDamage: &6{damage}", "&7| &fOres: &6{ores}"]}
+    reward: {name: "&6&lReward", lore: ["&7Last game", "", "&f&lDetails", "&7| &fBridge Coins: &6+{coins}", "&7| &fExperience: &6+{xp}"]}
+    ranking: {name: "&6&lGame Ranking", lore: ["&7By kills", ""]}
+    ranking-line: "&7| &f{rank}. {player}: &6{kills}"
   shop:
-    title: '&8Shop'
-    kits: {name: '&eKits', lore: ['&7Buy new kits']}
-    balance: {name: '&aCoins: &f{coins}', lore: ['&7Earn them in matches and quests']}
-    cosmetics: {name: '&dCosmetics', lore: ['&7Looks only, no advantage']}
+    title: "&8Shop"
+    kits: {name: "&6&lKits", lore: ["&7Gear for the game", "", "&aClick to open"]}
+    cosmetics: {name: "&6&lCosmetics", lore: ["&7Effects and trails", "", "&aClick to open"]}
+    balance: {name: "&6&lBalance", lore: ["&7Your account", "", "&f&lDetails", "&7| &fBridge Coins: &6{coins}"]}
   kits:
-    title: '&8Kits'
-    entry: {name: '&e{kit}', lore: ['&8{category}', '&7{text}', '']}
-    ability: '&b{ability} &8({seconds} s)'
-    price: '&7Price: &a{price}'
-    rent: '&7Rent for {hours} h: &a{price}'
-    chosen: ['', '&aSelected']
-    owned: ['', '&eClick for details']
-    locked: ['', '&cNot owned, click for details']
-    permission: ['', '&cOnly with a special rank']
+    title: "&8Kits"
+    entry: {name: "&6&l{kit}", lore: ["&7{text}", "", "&f&lDetails", "&7| &fType: &6{category}"]}
+    ability: "&7| &f{ability}: &6{seconds} s"
+    price: ["", "&f&lPrice", "&7| &6{price} {price|Bridge Coin|Bridge Coins}"]
+    rent: ["", "&f&lPrice", "&7| &6{price} {price|Bridge Coin|Bridge Coins}", "&7| &fDuration: &6{hours} h"]
+    chosen: ["", "&aChosen"]
+    owned: ["", "&aClick to view"]
+    locked: ["", "&aClick to buy"]
+    permission: ["", "&cLocked"]
   kit:
-    title: '&8Kit: {kit}'
-    active: {name: '&b{ability}', lore: ['&7{text}', '', '&7{trigger} &8- &7cooldown {seconds} s']}
-    passive: {name: '&b{ability}', lore: ['&7{text}', '', '&7{trigger}']}
-    select: {name: '&aSelect', lore: ['&7Use this kit']}
-    buy: {name: '&aBuy for {price}', lore: ['&7You will be asked to confirm']}
-    no-permission: {name: '&cNot Available', lore: ['&7A special rank is needed']}
+    title: "&8{kit}"
+    active: {name: "&6&l{ability}", lore: ["&7{text}", "", "&f&lDetails", "&7| &fUse: &6{trigger}", "&7| &fCooldown: &6{seconds} s"]}
+    passive: {name: "&6&l{ability}", lore: ["&7{text}", "", "&f&lDetails", "&7| &fUse: &6{trigger}"]}
+    select: {name: "&a&lChoose", lore: ["&7Kit for the next game", "", "&aClick to choose"]}
+    buy: {name: "&6&lBuy", lore: ["&7Added to your account", "", "&f&lPrice", "&7| &6{price} {price|Bridge Coin|Bridge Coins}", "", "&aClick to buy"]}
+    no-permission: {name: "&c&lLocked", lore: ["&7Not for sale"]}
   confirm:
-    title: '&8Confirm Purchase'
-    item: {name: '&f{item}', lore: ['&7Price: &a{price}', '&7You have: &a{coins}']}
-    'yes': {name: '&aBuy', lore: ['&7Price: &a{price}']}
-    'no': {name: '&cCancel', lore: []}
+    title: "&8Confirm Purchase"
+    item: {name: "&6&l{item}", lore: ["&7Check before you buy", "", "&f&lPrice", "&7| &6{price} {price|Bridge Coin|Bridge Coins}", "&7| &fBalance: &6{coins}"]}
+    "yes": {name: "&a&lConfirm", lore: ["&7Price: {price}", "", "&aClick to buy"]}
+    "no": {name: "&c&lCancel", lore: ["&7Nothing is charged"]}
   cosmetics:
-    title: '&8Cosmetics'
-    category: {name: '&d{category}', lore: ['&7Selected: &f{selected}', '&7Total: &f{count}', '', '&eClick to browse']}
+    title: "&8Cosmetics"
+    category: {name: "&6&l{category}", lore: ["&7Looks only", "", "&f&lDetails", "&7| &fChosen: &6{selected}", "&7| &fOffer: &6{count}", "", "&aClick to open"]}
   cosmetic:
-    title: '&8{category}'
-    entry: {name: '&d{cosmetic}', lore: ['&8{category}', '']}
-    chosen: '&aEnabled, click to disable'
-    owned: '&eClick to enable'
-    locked: ['&7Price: &a{price}', '&eClick to buy']
+    title: "&8{category}"
+    entry: {name: "&6&l{cosmetic}", lore: ["&7{category}"]}
+    chosen: ["", "&aSwitched on"]
+    owned: ["", "&aClick to choose"]
+    locked: ["", "&f&lPrice", "&7| &6{price} {price|Bridge Coin|Bridge Coins}", "", "&aClick to buy"]
   profile:
-    title: '&8Profile'
-    player: {name: '&b{player}', lore: ['&7Level: &f{level} &8({progress}%)', '&7Coins: &a{coins}']}
-    statistics: {name: '&eStatistics', lore: ['&7Wins: &f{wins}', '&7Kills: &f{kills}', '&7Ratio: &f{kd}', '', '&eClick for all']}
-    season: {name: '&dSeason', lore: ['&7Level: &f{level}', '&7Experience: &f{xp}']}
+    title: "&8Profile"
+    player: {name: "&6&l{player}", lore: ["&7Player progress", "", "&f&lDetails", "&7| &fLevel: &6{level}", "&7| &fTo the next: &6{progress}%", "&7| &fBridge Coins: &6{coins}"]}
+    statistics: {name: "&6&lStatistics", lore: ["&7All games played", "", "&f&lStatistics", "&7| &fWins: &6{wins}", "&7| &fKills: &6{kills}", "&7| &fK/D: &6{kd}", "", "&aClick to open"]}
+    season: {name: "&6&lSeason", lore: ["&7Progress this season", "", "&f&lDetails", "&7| &fLevel: &6{level}", "&7| &fExperience: &6{xp}"]}
   statistics:
-    title: '&8Statistics'
-    combat: {name: '&cCombat', lore: ['&7Kills: &f{kills}', '&7Deaths: &f{deaths}', '&7Assists: &f{assists}', '&7Ratio: &f{kd}']}
-    matches: {name: '&6Matches', lore: ['&7Played: &f{matches}', '&7Wins: &f{wins}', '&7Losses: &f{losses}', '&7Win rate: &f{rate}%']}
-    mining: {name: '&bMining and Building', lore: ['&7Mined: &f{mined}', '&7Ores: &f{ores}', '&7Placed: &f{placed}']}
-    damage: {name: '&eDamage', lore: ['&7Dealt: &f{dealt}', '&7Received: &f{received}']}
-    other: {name: '&7Other', lore: ['&7Bridges crossed: &f{bridges}', '&7Time played: &f{hours} h {minutes} min']}
+    title: "&8Statistics"
+    combat: {name: "&6&lCombat", lore: ["&7All games together", "", "&f&lStatistics", "&7| &fKills: &6{kills}", "&7| &fDeaths: &6{deaths}", "&7| &fAssists: &6{assists}", "&7| &fK/D: &6{kd}"]}
+    matches: {name: "&6&lGames", lore: ["&7All games together", "", "&f&lStatistics", "&7| &fPlayed: &6{matches}", "&7| &fWins: &6{wins}", "&7| &fLosses: &6{losses}", "&7| &fWin rate: &6{rate}%"]}
+    mining: {name: "&6&lMining", lore: ["&7All games together", "", "&f&lStatistics", "&7| &fMined: &6{mined}", "&7| &fOres: &6{ores}", "&7| &fPlaced: &6{placed}"]}
+    damage: {name: "&6&lDamage", lore: ["&7All games together", "", "&f&lStatistics", "&7| &fDealt: &6{dealt}", "&7| &fReceived: &6{received}"]}
+    other: {name: "&6&lOther", lore: ["&7All games together", "", "&f&lStatistics", "&7| &fBridges: &6{bridges}", "&7| &fPlayed: &6{hours} h {minutes} min"]}
   leaderboards:
-    title: '&8Leaderboards'
-    entry: {name: '&6{category}', lore: ['&8Top ten', '']}
-  quests-daily: {title: '&8Daily Quests'}
-  quests-weekly: {title: '&8Weekly Quests'}
+    title: "&8Rankings"
+    entry: {name: "&6&l{category}", lore: ["&7The best players", ""]}
+  quests-daily: {title: "&8Daily Quests"}
+  quests-weekly: {title: "&8Weekly Quests"}
   quests:
-    daily: 'Daily quest'
-    weekly: 'Weekly quest'
-    entry: {name: '&e{quest}', lore: ['&8{period}', '&7Progress: &f{progress}&8/&f{target}', '&7Reward: &a{reward}', '']}
-    open: '&7Not finished yet'
-    claim: '&aClick to claim'
-    claimed: '&8Reward claimed'
-    to-weekly: {name: '&eWeekly Quests', lore: []}
-    to-daily: {name: '&eDaily Quests', lore: []}
+    daily: "Daily quest"
+    weekly: "Weekly quest"
+    entry: {name: "&6&l{quest}", lore: ["&7{period}", "", "&f&lDetails", "&7| &fProgress: &6{progress}/{target}", "&7| &fReward: &6{reward}"]}
+    open: ["", "&7Not done yet"]
+    claim: ["", "&aClick for your reward"]
+    claimed: ["", "&aReward claimed"]
+    to-weekly: {name: "&6&lWeekly Quests", lore: ["&7Bigger rewards", "", "&aClick to open"]}
+    to-daily: {name: "&6&lDaily Quests", lore: ["&7New every day", "", "&aClick to open"]}
   achievements:
-    title: '&8Achievements'
-    entry: {name: '&b{achievement}', lore: ['&7Progress: &f{progress}&8/&f{target}', '&7Reward: &a{reward}', '']}
-    done: '&aUnlocked'
-    open: '&7Not unlocked yet'
+    title: "&8Achievements"
+    entry: {name: "&6&l{achievement}", lore: ["&7Lasting goal", "", "&f&lDetails", "&7| &fProgress: &6{progress}/{target}", "&7| &fReward: &6{reward}"]}
+    open: ["", "&7Not done yet"]
+    done: ["", "&aUnlocked"]
   language:
-    title: '&8Language'
-    hr: {name: '&fHrvatski', lore: []}
-    en: {name: '&fEnglish', lore: []}
-    choose: '&eClick to choose'
-    chosen: '&aSelected'
+    title: "&8Language"
+    hr: {name: "&6&lHrvatski", lore: ["&7Jezik sučelja"]}
+    en: {name: "&6&lEnglish", lore: ["&7Interface language"]}
+    choose: ["", "&aClick to choose"]
+    chosen: ["", "&aChosen"]
   settings:
-    title: '&8Settings'
-    scoreboard: {name: '&fScoreboard', lore: []}
-    particles: {name: '&fParticles', lore: []}
-    sounds: {name: '&fSounds', lore: []}
-    chat: {name: '&fLobby Chat', lore: []}
-    'on': '&aOn'
-    'off': '&cOff'
-    language: {name: '&fLanguage', lore: ['&7Croatian or English']}
+    title: "&8Settings"
+    scoreboard: {name: "&6&lScoreboard", lore: ["&7Shown on the right"]}
+    particles: {name: "&6&lParticles", lore: ["&7Effects in the game"]}
+    sounds: {name: "&6&lSounds", lore: ["&7Sounds of the plugin"]}
+    chat: {name: "&6&lLobby Chat", lore: ["&7Messages of others"]}
+    language: {name: "&6&lLanguage", lore: ["&7Croatian or English", "", "&aClick to open"]}
+    "on": ["", "&aSwitched on"]
+    "off": ["", "&cSwitched off"]
   admin:
-    title: '&8Administration'
-    arenas: {name: '&aArenas', lore: ['&7Total: &f{count}']}
-    maps: {name: '&aMaps', lore: ['&7Total: &f{count}']}
-    arena: {name: '&f{arena}', lore: ['&7Mode: &f{mode}', '&7State: {state}', '&7Players: &f{players}']}
-    arena-info: {name: '&eAbout the Arena', lore: ['&7Mode: &f{mode}', '&7State: {state}', '&7Players: &f{players}', '&7Map: &f{map}', '&7Number of maps: &f{maps}']}
-    enable: {name: '&aEnable', lore: []}
-    disable: {name: '&cDisable', lore: []}
-    start: {name: '&eStart', lore: ['&7Does not wait for enough players']}
-    stop: {name: '&cStop', lore: ['&7The match ends in a draw']}
-    reset: {name: '&bReset', lore: ['&7Restores the arena']}
-    teleport: {name: '&dTeleport', lore: []}
-    map: {name: '&f{map}', lore: ['&eClick for tools']}
-    generate: {name: '&aGenerate Again', lore: []}
-    validate: {name: '&eValidate', lore: []}
-    preview: {name: '&bPreview', lore: ['&7Picture and map item']}
-    export: {name: '&6Export', lore: ['&7To the exports folder']}
-  admin-arenas: {title: '&8Arenas'}
-  admin-arena: {title: '&8Arena {arena}'}
-  admin-maps: {title: '&8Maps'}
-  admin-map: {title: '&8{map}'}
+    title: "&8Administration"
+    arenas: {name: "&6&lArenas", lore: ["&7Manage the arenas", "", "&f&lDetails", "&7| &fCount: &6{count}", "", "&aClick to open"]}
+    maps: {name: "&6&lMap Generator", lore: ["&7Create and export maps", "", "&f&lDetails", "&7| &fCount: &6{count}", "", "&aClick to open"]}
+    arena: {name: "&6&l{arena}", lore: ["&7{mode}", "", "&f&lDetails", "&7| &fState: &6{state}", "&7| &fPlayers: &6{players}", "", "&aClick to manage"]}
+    arena-info: {name: "&6&lDetails", lore: ["&7{mode}", "", "&f&lDetails", "&7| &fState: &6{state}", "&7| &fPlayers: &6{players}", "&7| &fMap: &6{map}", "&7| &fMaps to choose: &6{maps}"]}
+    enable: {name: "&a&lEnable", lore: ["&7Opens the arena", "", "&aClick to enable"]}
+    disable: {name: "&c&lDisable", lore: ["&7Sends players away", "", "&cClick to disable"]}
+    start: {name: "&6&lStart", lore: ["&7Even with few players", "", "&aClick to start"]}
+    bots: {name: "&6&lBots", lore: ["&7Fill the empty slots", "", "&aClick to add bots"]}
+    dropbridges: {name: "&6&lDrop Bridges", lore: ["&7Right now, no waiting", "", "&aClick to drop them"]}
+    stop: {name: "&c&lStop", lore: ["&7Ends the game", "", "&cClick to stop"]}
+    reset: {name: "&6&lReset", lore: ["&7A new copy of the map", "", "&aClick to reset"]}
+    teleport: {name: "&6&lLook", lore: ["&7Jump to the arena", "", "&aClick to jump"]}
+    map: {name: "&6&l{map}", lore: ["&7Built-in map", "", "&aClick to open"]}
+    generate: {name: "&6&lGenerate", lore: ["&7Build it again", "", "&aClick to generate"]}
+    validate: {name: "&6&lValidate", lore: ["&7Paths and resources", "", "&aClick to check"]}
+    preview: {name: "&6&lPreview", lore: ["&7Picture from above", "", "&aClick for a picture"]}
+    export: {name: "&6&lExport", lore: ["&7Schem and other formats", "", "&aClick to export"]}
+  admin-arenas: {title: "&8Arenas"}
+  admin-arena: {title: "&8{arena}"}
+  admin-maps: {title: "&8Map Generator"}
+  admin-map: {title: "&8{map}"}
+
+# ---------------------------------------------------------------- commands
+help:
+  title: ["", "&6&lCommands"]
+  line: "&7| &6/bridges {command} &7{text}"
+  play: "quick play or a chosen mode"
+  join: "join an arena"
+  spectate: "watch a running game"
+  leave: "leave the arena or queue"
+  rejoin: "return to an interrupted game"
+  menu: "main menu"
+  kit: "choose a kit"
+  shop: "shop"
+  cosmetics: "cosmetics"
+  stats: "player statistics"
+  top: "rankings"
+  balance: "your Bridge Coins"
+  quests: "quests"
+  achievements: "achievements"
+  lang: "change the language"
+  settings: "settings"
+  hub: "main server"
+  party: "party with friends"
+  admin: "administrator menu"
+  reload: "reload the settings"
+  status: "plugin status"
+  coins: "manage Bridge Coins"
+  start: "start without waiting"
+  dropbridges: "bridges right now"
+  bot: "add bots"
+  debug: "test tools"
+  lobby: "set up the lobby"
+  arena: "set up arenas"
+  map: "map generator"
 
 admin:
-  line: '&8- &7{text}'
-  failed: '{prefix}&cThat failed: &f{reason}'
-  confirm: '{prefix}&eConfirm with &f/bridges confirm &7(valid for {seconds} {seconds|second|seconds})'
-  reloaded: '{prefix}&aConfiguration loaded. Running matches keep their old rules.'
-  reloaded-problems: '{prefix}&eConfiguration loaded with {count} {count|problem|problems}:'
-  reload-failed: '{prefix}&cThe configuration was not loaded, the old one stays: &f{reason}'
+  line: "&7| &f{text}"
+  failed: "{prefix}That failed: &c{reason}"
+  confirm: "{prefix}Confirm within &6{seconds} s&f: <click:run_command:'/bridges confirm'>&6/bridges confirm</click>"
+  reloaded: "{prefix}Settings reloaded. Running games keep their old rules."
+  reloaded-problems: "{prefix}Settings reloaded with problems: &c{count}&f. See the console."
+  coins: "{prefix}New balance of &6{player}&f: &6{amount}"
+  coins-refused: "{prefix}&6{player} &fdoes not have that many Bridge Coins."
   status:
-    - '&6&lMineplexBridges &f{version} &8- &7{server}'
-    - '&7Arenas: &f{arenas} &8(&7playing &f{playing}&8)  &7Queue: &f{queue}  &7Online: &f{online}'
-    - '&7Storage: &f{storage}  &7Plugins: &f{plugins}'
-  coins: '{prefix}&aNew balance of &f{player}&a: &f{amount}'
-  coins-refused: '{prefix}&c&f{player}&c does not have enough coins.'
-  lobby:
-    spawn: '{prefix}&aThe lobby spawn was set.'
-    point: '{prefix}&aThe point &f{point}&a was set.'
-    used: '{prefix}&aThe lobby is now &f{lobby}&a.'
+    - ""
+    - "&6&lMineplexBridges {version}"
+    - "&7| &fServer: &6{server}"
+    - "&7| &fArenas: &6{arenas}"
+    - "&7| &fRunning games: &6{playing}"
+    - "&7| &fPlayers: &6{online}"
+    - "&7| &fIn the queue: &6{queue}"
+    - "&7| &fStorage: &6{storage}"
+    - "&7| &fConnected: &6{plugins}"
+    - ""
   arena:
-    busy: '{prefix}&cArena &f{arena}&c is in use.'
-    reset: '{prefix}&aArena &f{arena}&a is being reset.'
-    started: '{prefix}&aArena &f{arena}&a is starting.'
-    not-startable: '{prefix}&cArena &f{arena}&c cannot start. It must be open and have players.'
-    not-running: '{prefix}&cThere is no match in arena &f{arena}&c.'
-    stopped: '{prefix}&aThe match in arena &f{arena}&a was stopped.'
-    enabled: '{prefix}&aArena &f{arena}&a is enabled.'
-    disabled: '{prefix}&7Arena &f{arena}&7 is disabled.'
-    deleted: '{prefix}&7Arena &f{arena}&7 was deleted.'
-    created: '{prefix}&aArena &f{arena}&a was created and is being prepared.'
-    exists: '{prefix}&cArena &f{arena}&c already exists.'
-    editing: '{prefix}&eYou are editing arena &f{arena}&e.'
-    none-selected: '{prefix}&cChoose an arena first: &f/bridges arena edit (arena)'
-    disable-first: '{prefix}&cDisable arena &f{arena}&c first.'
-    no-map: '{prefix}&cArena &f{arena}&c has no usable map.'
-    recording: '{prefix}&7Recording arena &f{arena}&7, this may take a while.'
-    valid: '{prefix}&aArena &f{arena}&a is valid.'
-    invalid: '{prefix}&cArena &f{arena}&c is not valid:'
-    list-title: '&6&lArenas &8(&f{count}&8)'
-    list-line: '&f{arena} &8- &7{mode}&8, {state} &8(&f{players}&8/&f{max}&8)'
+    list-title: ["", "&6&lArenas ({count})"]
+    list-line: "&7| &f{arena}: &6{state} &7{mode} {players}/{max}"
+    created: "{prefix}Arena &6{arena} &fwas created and is being prepared."
+    exists: "{prefix}Arena &6{arena} &falready exists."
+    deleted: "{prefix}Arena &6{arena} &fwas deleted."
+    enabled: "{prefix}Arena &6{arena} &fis enabled."
+    disabled: "{prefix}Arena &6{arena} &fis disabled."
+    reset: "{prefix}Arena &6{arena} &fis being reset."
+    started: "{prefix}Arena &6{arena} &fstarts in a few seconds."
+    stopped: "{prefix}The game in &6{arena} &fwas stopped."
+    busy: "{prefix}Arena &6{arena} &fis not ready yet."
+    bridges-dropped: "{prefix}The bridges are coming down in arena &6{arena}&f. This game is now a test."
+    bridges-impossible: "{prefix}Bridges can only be dropped during the preparation."
+    none-free: "{prefix}No arena is free right now."
+    not-startable: "{prefix}Arena &6{arena} &fhas no players or is already playing."
+    not-running: "{prefix}There is no game in &6{arena}&f."
+    no-map: "{prefix}Arena &6{arena} &fhas no usable map."
+    editing: "{prefix}You are editing &6{arena}&f."
+    none-selected: "{prefix}Choose an arena first: &6/bridges arena edit name"
+    disable-first: "{prefix}Disable arena &6{arena} &ffirst."
+    recording: "{prefix}Recording and checking &6{arena}&f..."
+    valid: "{prefix}Arena &6{arena} &fis valid."
+    invalid: "{prefix}Arena &6{arena} &fhas problems:"
     setup:
-      - '{prefix}&aArena &f{arena}&a is ready for editing. Teams: &f{teams}'
-      - '&7Corners: &fpos1&7, &fpos2 &7or &fsetbounds &7(WorldEdit)'
-      - '&7Points: &fsetlobby&7, &fsetspectator&7, &fsetspawn (team)&7, &fsetbridge (team) (start|end)'
-      - '&7When done: &f/bridges arena enable {arena}'
+      - ""
+      - "&6&lNew arena: {arena}"
+      - "&7| &fTeams: &6{teams}"
+      - "&7| &fCorners: &6/bridges arena pos1 &fand &6pos2"
+      - "&7| &fTeam islands: &6setspawn (team)"
+      - "&7| &fBridges: &6setbridge (team) (start|end)"
+      - "&7| &fAlso: &6setlobby&f, &6setspectator"
+      - "&7| &fFinish: &6/bridges arena enable {arena}"
+      - ""
   setup:
-    not-region: '{prefix}&cArena &f{arena}&c uses a finished map and is not edited by hand.'
-    wrong-world: '{prefix}&cGo to the world &f{world}&c.'
-    missing: '{prefix}&cStill missing: &f{missing}'
-    too-large: '{prefix}&cThe arena is too large. The longest side may have {size} blocks.'
-    no-selection: '{prefix}&cNothing is selected. Mark the area with WorldEdit or use pos1 and pos2.'
-    saved: '{prefix}&aSaved. &7Still missing: &f{missing}'
-    complete: '{prefix}&aEverything is set. Enable it with &f/bridges arena enable {arena}'
+    saved: "{prefix}Saved. Still missing: &6{missing}"
+    complete: "{prefix}Everything is set. Enable it: &6/bridges arena enable {arena}"
+    missing: "{prefix}Missing: &c{missing}"
+    no-selection: "{prefix}No WorldEdit selection. Use &6pos1 &fand &6pos2&f."
+    not-region: "{prefix}Arena &6{arena} &fuses a finished map and is not edited by hand."
+    wrong-world: "{prefix}The arena belongs to world &6{world}&f."
+    too-large: "{prefix}The area is too large. The longest side is &6{size} &fblocks."
+  lobby:
+    spawn: "{prefix}Lobby spawn saved."
+    point: "{prefix}Point &6{point} &fsaved."
+    used: "{prefix}Active lobby: &6{lobby}"
   map:
-    list-title: '&6&lMaps &8(&f{count}&8)'
-    list-line: '&f{map} &8- &7{name} &8(&7arenas: &f{arenas}&8)'
-    loading: '{prefix}&7Loading &f{map}&7...'
-    generating: '{prefix}&7Generating &f{map}&7...'
-    generated: '{prefix}&aMap &f{map}&a is ready ({millis} ms).'
-    generated-invalid: '{prefix}&cMap &f{map}&c is ready ({millis} ms) but has errors: {problems}'
-    all-started: '{prefix}&7Generating all maps in the background.'
-    all-done: '{prefix}&aAll maps are ready ({count}).'
-    progress: '{prefix}&7Done: &f{map} &8({done}/{total})'
-    busy: '{prefix}&cMaps are already being generated.'
-    valid: '{prefix}&aMap &f{map}&a is valid.'
-    invalid: '{prefix}&cMap &f{map}&c is not valid:'
+    list-title: ["", "&6&lMaps ({count})"]
+    list-line: "&7| &f{map}: &6{name} &7arenas: {arenas}"
+    loading: "{prefix}Loading &6{map}"
     info:
-      - '&6&l{map} &8- &7{size}, teams: &f{teams}'
-      - '&7Seed: &f{seed}  &7Hazard: &f{hazard}  &7Valid: &f{valid}'
-      - '&7Blocks: &f{blocks}  &7Bridges: &f{bridges}  &7Chests: &f{chests}'
-      - '&7Ore per island: &f{ores}'
-    exported: '{prefix}&aMap &f{map}&a was exported to &f{folder}'
-    previewed: '{prefix}&aThe preview of &f{map}&a is in &f{folder}'
+      - ""
+      - "&6&l{map}"
+      - "&7| &fSeed: &6{seed}"
+      - "&7| &fSize: &6{size}, {teams} {teams|team|teams}"
+      - "&7| &fHazard: &6{hazard}"
+      - "&7| &fBlocks: &6{blocks}"
+      - "&7| &fBridges: &6{bridges}"
+      - "&7| &fChests: &6{chests}"
+      - "&7| &fPer team: &6{ores}"
+      - "&7| &fValidated: &6{valid}"
+      - ""
+    generating: "{prefix}Generating &6{map}&f..."
+    generated: "{prefix}Map &6{map} &fis ready after &6{millis} ms&f. Arenas use it from their next reset."
+    generated-invalid: "{prefix}Map &6{map} &ffailed validation, problems: &c{problems}"
+    all-started: "{prefix}Generating all maps."
+    all-done: "{prefix}All maps are ready: &6{count}"
+    progress: "{prefix}&6{map} &7({done}/{total})"
+    busy: "{prefix}Maps are already being generated."
+    cancelled: "{prefix}Cancelled."
+    nothing-running: "{prefix}Nothing to cancel."
+    valid: "{prefix}Map &6{map} &fis valid."
+    invalid: "{prefix}Map &6{map} &fhas problems:"
+    exported: "{prefix}Map &6{map} &fwas exported to &6{folder}"
+    previewed: "{prefix}Pictures of &6{map} &fare in &6{folder}"
     plan:
-      - '{prefix}&e{map}&7 in world &f{world}'
-      - '&7From &f{from} &7to &f{to} &8(&f{blocks} &7blocks&8)'
-      - '&cEverything there will be replaced.'
-    plan-height:
-      - '{prefix}&c{map} does not fit into the height of world &f{world}'
-      - '&7From &f{from} &7to &f{to}'
-    paste-progress: '&7{map}: &f{percent}%'
-    paste-cancelled: '{prefix}&cPasting &f{map}&c was cancelled. Some blocks remain.'
-    pasted: '{prefix}&aMap &f{map}&a was pasted ({blocks} blocks).'
-    cancelled: '{prefix}&7The paste is being cancelled.'
-    nothing-running: '{prefix}&cNothing is being pasted.'
-    dry-run: '{prefix}&7This was only a check, nothing was changed.'
+      - ""
+      - "&6&lPaste: {map}"
+      - "&7| &fWorld: &6{world}"
+      - "&7| &fFrom: &6{from}"
+      - "&7| &fTo: &6{to}"
+      - "&7| &fBlocks: &6{blocks}"
+      - "&7| &cEverything in this area will be replaced"
+      - ""
+    plan-height: "{prefix}Map &6{map} &fdoes not fit into the height of &6{world}&f."
+    dry-run: "{prefix}Only checked, nothing was changed."
+    paste-progress: "&f{map}: &6{percent}%"
+    paste-cancelled: "{prefix}Pasting &6{map} &fwas cancelled. The finished part stays."
+    pasted: "{prefix}Map &6{map} &fwas pasted, blocks changed: &6{blocks}"
+  bots:
+    added: "{prefix}Bots added: &6{count}&f. Players: &6{players}/{max}&f. This game is a test without rewards."
+    removed: "{prefix}Bots removed: &6{count}&f. Players: &6{players}/{max}"
+    none: "{prefix}Arena &6{arena} &fhas no bots that can be removed."
+    impossible: "{prefix}Bots can only be added before the start while there is room."
   debug:
-    no-arena: '{prefix}&cName an arena or join one.'
-    done: '{prefix}&aDone. Arena &f{arena}&a: {state}&a. The match now counts as a test.'
-    impossible: '{prefix}&cThat is not possible in this phase: {state}'
+    no-arena: "{prefix}Enter an arena or add its name."
+    done: "{prefix}Arena &6{arena}&f, state: &6{state}&f. This game is now a test."
+    impossible: "{prefix}Not possible in this state: &6{state}"
+    no-resources: "{prefix}This map has no resource data."
+    kit: "{prefix}Gear to try out: &6{kit}"
+    resources: ["", "&6&lResources: {map}"]
+    resources-line: "&7| {team}&f: {ores}"
+    rewards: "&7| &f{mode}: &6{win} &ffor a win, &6{loss} &ffor a loss, &6{xp} &fexperience"
     status:
-      - '&6&l{arena} &8- {state} &8(&f{time}&8)'
-      - '&7Players: &f{players}  &7Alive: &f{alive}  &7Spectators: &f{spectators}'
-      - '&7World: &f{world}  &7Map: &f{map}'
-      - '&7Placed blocks: &f{blocks}  &7Bridge blocks: &f{bridge}  &7Test: &f{test}'
-    no-resources: '{prefix}&cThere is no ore data for this map.'
-    resources: '{prefix}&7Ore on map &f{map}&7:'
-    resources-line: '&8- {team}&7: &f{ores}'
-    kit: '{prefix}&aYou received the kit &f{kit}&a.'
-    rewards:
-      - '{prefix}&7Rewards for &f{mode}&7, kills: &f{kills}&7, assists: &f{assists}'
-      - '&7Win: &a{win}  &7Loss: &a{loss}  &7Experience: &b{xp}'
+      - ""
+      - "&6&lArena {arena}"
+      - "&7| &fState: &6{state} ({time})"
+      - "&7| &fPlayers: &6{players}&f, alive: &6{alive}"
+      - "&7| &fSpectators: &6{spectators}"
+      - "&7| &fMap: &6{map}"
+      - "&7| &fWorld: &6{world}"
+      - "&7| &fPlaced blocks: &6{blocks}"
+      - "&7| &fBridge blocks: &6{bridge}"
+      - "&7| &fTest game: &6{test}"
+      - ""
     performance:
-      - '&6&lPerformance &8- &7TPS &f{tps}&7, MSPT &f{mspt}'
-      - '&7Memory: &f{heap}&8/&f{max} MB  &7Entities: &f{entities}  &7Chunks: &f{chunks}  &7Tasks: &f{tasks}'
-      - '&7Generation: &f{generation} ms  &7Reset: &f{reset} ms  &7World: &f{world} ms'
-      - '&7Database: &f{db} ms &8(&7worst &f{worst} ms&8)&7, operations &f{operations}&7, queued &f{queued}'
-      - '&7Maps in memory: &f{maps}  &7Pastes queued: &f{paste}'
+      - ""
+      - "&6&lPerformance"
+      - "&7| &fTPS: &6{tps}&f, MSPT: &6{mspt}"
+      - "&7| &fMemory: &6{heap}/{max} MB"
+      - "&7| &fEntities: &6{entities}&f, chunks: &6{chunks}"
+      - "&7| &fTasks: &6{tasks}"
+      - "&7| &fMap generation: &6{generation} ms"
+      - "&7| &fArena reset: &6{reset} ms"
+      - "&7| &fNew world: &6{world} ms"
+      - "&7| &fDatabase: &6{db} ms&f, worst &6{worst} ms"
+      - "&7| &fQueries: &6{operations}&f, waiting: &6{queued}"
+      - "&7| &fMaps in memory: &6{maps}"
+      - "&7| &fPastes queued: &6{paste}"
+      - ""

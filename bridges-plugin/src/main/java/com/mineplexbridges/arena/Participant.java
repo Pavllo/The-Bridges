@@ -20,6 +20,8 @@ public final class Participant {
 
     public final UUID id;
     public final String name;
+    /** Controlled by the plugin; {@link #player()} is always null. */
+    public final boolean bot;
     public final long joinedAt = System.currentTimeMillis();
     private final Map<Stat, Long> stats = new EnumMap<>(Stat.class);
     /** Bridges this player already crossed, so walking back and forth counts once. */
@@ -42,8 +44,13 @@ public final class Participant {
     public long lastTeleport;
 
     public Participant(UUID id, String name) {
+        this(id, name, false);
+    }
+
+    public Participant(UUID id, String name, boolean bot) {
         this.id = id;
         this.name = name;
+        this.bot = bot;
     }
 
     /** The player if online and still part of this arena, otherwise null. */

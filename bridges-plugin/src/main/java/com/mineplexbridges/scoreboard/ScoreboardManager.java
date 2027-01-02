@@ -172,6 +172,7 @@ public final class ScoreboardManager {
         String key = "scoreboard." + name;
         String language = profile.language();
         return switch (name) {
+            case "player" -> messages.get(player, key, "value", player.getName());
             case "level" -> messages.get(player, key, "value", config.get().levels().level(profile.experience()));
             case "coins" -> messages.get(player, key, "value", profile.coins());
             case "wins" -> messages.get(player, key, "value", profile.stat(Stat.WINS));

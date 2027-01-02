@@ -13,7 +13,6 @@ import com.mineplexbridges.game.GameState;
 import com.mineplexbridges.lobby.LobbyManager;
 import com.mineplexbridges.lobby.NpcManager;
 import com.mineplexbridges.localization.MessageService;
-import com.mineplexbridges.localization.Text;
 import com.mineplexbridges.matchmaking.MatchmakingManager;
 import com.mineplexbridges.matchmaking.PartyManager;
 import com.mineplexbridges.player.PlayerProfile;
@@ -63,8 +62,7 @@ public final class SessionListener implements Listener {
     private Function<Player, Component> chatPrefix = player -> Component.empty();
 
     public SessionListener(ConfigManager config, MessageService messages, ArenaManager arenas, GameManager games, LobbyManager lobby, NpcManager npcs, PlayerProfileManager profiles,
-                           PartyManager parties, MatchmakingManager matchmaking, ScoreboardManager scoreboards, RewardManager rewards,
-                           CosmeticManager cosmetics, Logger logger) {
+                           PartyManager parties, MatchmakingManager matchmaking, ScoreboardManager scoreboards, RewardManager rewards, CosmeticManager cosmetics, Logger logger) {
         this.config = config;
         this.messages = messages;
         this.arenas = arenas;
@@ -155,7 +153,7 @@ public final class SessionListener implements Listener {
             }
             // People in a match only see the chat of their arena.
             event.viewers().removeIf(viewer -> viewer instanceof Player other && (arenas.of(other) != null || !other.equals(player) && !wantsChat(other)));
-            render(event, "chat.lobby", chatPrefix.apply(player), null, Component.text(text));
+            render(event, "chat.lobby", rank(player), null, Component.text(text));
             return;
         }
         Participant participant = arena.participant(player.getUniqueId());
@@ -183,20 +181,24 @@ public final class SessionListener implements Listener {
             }
         }
         event.viewers().removeIf(viewer -> viewer instanceof Player other && !readers.contains(other.getUniqueId()));
-        render(event, key, chatPrefix.apply(player), team, Component.text(text));
+        render(event, key, rank(player), team, Component.text(text));
     }
 
-    /** The bought tag or title of a player, already with the space behind it. */
-    private Object badge(Player player, CosmeticDefinition.Category category) {
-        CosmeticDefinition cosmetic = cosmetics.selected(player, category);
-        return cosmetic == null ? Component.empty() : Text.of("cosmetic-chat." + cosmetic.id());
+    /** Rank, bought tag and bought title in front of a name. */
+    private Component rank(Player player) {
+        Component result = chatPrefix.apply(player);
+        for (CosmeticDefinition.Category category : List.of(CosmeticDefinition.Category.CHAT_TAG, CosmeticDefinition.Category.TITLE)) {
+            CosmeticDefinition cosmetic = cosmetics.selected(player, category);
+            if (cosmetic != null) {
+                result = result.append(messages.shared("cosmetic-chat." + cosmetic.id()));
+            }
+        }
+        return result;
     }
 
     private void render(AsyncChatEvent event, String key, Component prefix, GameTeam team, Component text) {
-        Object tag = badge(event.getPlayer(), CosmeticDefinition.Category.CHAT_TAG);
-        Object title = badge(event.getPlayer(), CosmeticDefinition.Category.TITLE);
         event.renderer((source, name, original, viewer) -> messages.get(viewer instanceof Player reader ? reader : Bukkit.getConsoleSender(), key, "rank", prefix,
-                "tag", tag, "title", title, "player", source.getName(), "team", team == null ? Component.empty() : team.display(), "message", text));
+                "player", source.getName(), "team", team == null ? Component.empty() : team.display(), "message", text));
     }
 
     // ---------------------------------------------------------------- commands

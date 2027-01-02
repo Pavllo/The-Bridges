@@ -80,6 +80,7 @@ public final class PlayerMenus {
         menu.set(31, gui.icon(player, "quests", "gui.main.quests"), c -> quests(player, "DAILY"));
         menu.set(32, gui.icon(player, "achievements", "gui.main.achievements"), c -> achievements(player, 0));
         menu.set(33, gui.icon(player, "settings", "gui.main.settings"), c -> settings(player));
+        menu.set(40, gui.icon(player, "SPYGLASS", "gui.main.spectate", "count", s.games().watchable().size()), c -> spectate(player, 0));
         gui.back(player, menu, null);
         gui.open(player, menu);
     }
@@ -117,7 +118,7 @@ public final class PlayerMenus {
             }
             String map = arena.stage() == null ? null : arena.meta().id;
             boolean joinable = arena.isJoinable();
-            boolean watchable = arena.stage() != null && arena.state().isPlaying();
+            boolean watchable = GameManager.isWatchable(arena);
             String status = joinable ? "gui.arenas.join" : watchable ? "gui.arenas.watch" : "gui.arenas.closed";
             ItemStack item = gui.iconWithStatus(player, map == null ? "locked" : s.maps().icon(map), "gui.arenas.entry", status, "arena", arena.id(),
                     "mode", Text.of("mode." + arena.rules().id + ".name"), "map", map == null ? "-" : s.maps().displayName(map), "players", arena.participants().size(),
@@ -127,12 +128,38 @@ public final class PlayerMenus {
                 if (arena.isJoinable()) {
                     s.matchmaking().join(player, arena);
                 } else {
-                    s.games().spectate(player, arena);
+                    s.matchmaking().spectate(player, arena);
                 }
             } : null));
         }
         gui.page(player, menu, entries, page, next -> arenas(player, next));
         gui.back(player, menu, () -> main(player));
+        gui.open(player, menu);
+    }
+
+    /** Every match that is being played right now, also those with bots or started by an administrator. */
+    public void spectate(Player player, int page) {
+        if (s.arenas().fighter(player) != null) {
+            messages.send(player, "error.not-now");
+            return;
+        }
+        Menu menu = gui.create(player, "spectate", 6);
+        List<GUIManager.Entry> entries = new ArrayList<>();
+        for (ArenaInstance arena : s.games().watchable()) {
+            boolean here = s.arenas().of(player) == arena;
+            ItemStack item = gui.iconWithStatus(player, s.maps().icon(arena.meta().id), "gui.spectate.entry", here ? "gui.spectate.here" : "gui.spectate.watch", "arena", arena.id(),
+                    "mode", Text.of("mode." + arena.rules().id + ".name"), "map", arena.meta().displayName, "alive", arena.alive().size(), "total", arena.participants().size(),
+                    "state", Text.of("state." + lower(arena.state())), "time", Formats.clock(GameManager.remaining(arena)), "spectators", arena.spectators().size());
+            entries.add(new GUIManager.Entry(gui.selected(item, here), here ? null : () -> {
+                player.closeInventory();
+                s.matchmaking().spectate(player, arena);
+            }));
+        }
+        gui.page(player, menu, entries, page, next -> spectate(player, next));
+        if (entries.isEmpty()) {
+            menu.set(22, gui.icon(player, "locked", "gui.spectate.none"), null);
+        }
+        gui.back(player, menu, s.arenas().of(player) == null ? () -> main(player) : null);
         gui.open(player, menu);
     }
 
@@ -202,12 +229,13 @@ public final class PlayerMenus {
         }
         Menu menu = gui.create(player, "teleporter", 6);
         List<GUIManager.Entry> entries = new ArrayList<>();
-        List<Player> targets = new ArrayList<>(s.spectators().targets(arena));
-        targets.sort(java.util.Comparator.comparingInt(p -> arena.participant(p.getUniqueId()).team));
-        for (Player target : targets) {
-            Participant participant = arena.participant(target.getUniqueId());
-            entries.add(new GUIManager.Entry(gui.head(player, target.getUniqueId(), "gui.teleporter.entry", "player", target.getName(), "team", arena.team(participant).display(),
-                    "health", (int) Math.ceil(target.getHealth()), "kills", participant.stat(Stat.KILLS)), () -> {
+        List<Participant> targets = new ArrayList<>(s.spectators().targets(arena));
+        targets.sort(java.util.Comparator.comparingInt(p -> p.team));
+        for (Participant target : targets) {
+            Object[] values = {"player", target.name, "team", arena.team(target).display(), "health", (int) Math.ceil(s.spectators().body(target).getHealth()),
+                "kills", target.stat(Stat.KILLS)};
+            entries.add(new GUIManager.Entry(target.bot ? gui.icon(player, "ZOMBIE_HEAD", "gui.teleporter.entry", values)
+                    : gui.head(player, target.id, "gui.teleporter.entry", values), () -> {
                         player.closeInventory();
                         s.spectators().teleport(player, target);
                     }));

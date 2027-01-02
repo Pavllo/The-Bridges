@@ -45,6 +45,7 @@ public final class ArenaResetService {
     private final Logger logger;
     private final Consumer<Player> evacuate;
     private final Deque<Runnable> queue = new ArrayDeque<>();
+    private CompletableFuture<Void> loading = CompletableFuture.completedFuture(null);
     private boolean working;
     private int sequence;
     private volatile long lastResetMillis;
@@ -163,7 +164,22 @@ public final class ArenaResetService {
         }
     }
 
+    /** One arena after the other, so the first ones open early instead of all of them opening late. */
     private void preload(Stage stage, long started, CompletableFuture<Stage> result) {
+        CompletableFuture<Void> before = loading;
+        CompletableFuture<Void> own = new CompletableFuture<>();
+        loading = own;
+        result.whenComplete((ignored, error) -> own.complete(null));
+        before.thenRun(() -> scheduler.main(() -> {
+            try {
+                load(stage, started, result);
+            } catch (RuntimeException e) {
+                result.completeExceptionally(e);
+            }
+        }));
+    }
+
+    private void load(Stage stage, long started, CompletableFuture<Stage> result) {
         int radius = config.get().performance("preload-radius-chunks", 3, 0, 8);
         Set<Long> wanted = new HashSet<>();
         List<MapMetadata.Point> points = new ArrayList<>(List.of(stage.meta().waiting));

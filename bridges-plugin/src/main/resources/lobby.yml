@@ -17,6 +17,7 @@ hotbar:
   selector: {slot: 1, material: COMPASS, action: modes}
   kits: {slot: 2, material: CHEST, action: kits}
   statistics: {slot: 3, material: BOOK, action: profile}
+  spectate: {slot: 4, material: SPYGLASS, action: spectate}
   shop: {slot: 5, material: EMERALD, action: shop}
   cosmetics: {slot: 7, material: NETHER_STAR, action: cosmetics}
   settings: {slot: 8, material: COMPARATOR, action: settings}

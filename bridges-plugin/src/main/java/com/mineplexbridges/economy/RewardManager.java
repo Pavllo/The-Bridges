@@ -68,7 +68,7 @@ public final class RewardManager {
         List<Line> ranking = arena.participants().stream().sorted(java.util.Comparator.comparingLong((Participant p) -> -p.stat(Stat.KILLS)).thenComparingLong(p -> -p.stat(Stat.ASSISTS)))
                 .limit(10).map(p -> new Line(p.name, p.stat(Stat.KILLS), p.stat(Stat.ASSISTS), teamName(arena, p))).toList();
         for (Participant p : arena.participants()) {
-            if (p.team < 0) {
+            if (p.team < 0 || p.bot) {
                 continue;
             }
             boolean won = p.team == arena.winner && !p.quit;

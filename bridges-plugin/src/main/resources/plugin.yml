@@ -1,61 +1,56 @@
 name: MineplexBridges
-version: '1.0.0'
+version: 1.0.0
 main: com.mineplexbridges.BridgesPlugin
 api-version: '1.21.11'
-description: The Bridges - teams prepare on their islands until the bridges open.
-authors: [Pavllo]
-softdepend: [PlaceholderAPI, MiniPlaceholders, Vault, LuckPerms, Citizens, WorldEdit, FastAsyncWorldEdit]
+description: Bridges minigame. Prepare on your island, then fight when the bridges open.
+load: POSTWORLD
+softdepend: [WorldEdit, FastAsyncWorldEdit, Citizens, PlaceholderAPI, MiniPlaceholders, Vault, LuckPerms]
 commands:
   bridges:
-    description: Play The Bridges
-    usage: /bridges help
+    description: Play Bridges and manage arenas
+    usage: /bridges
     aliases: [br, most, mostovi]
 permissions:
   bridges.play:
-    description: Join, watch and leave matches
-    default: true
-  bridges.kits:
-    description: Open the kit menu and the shop
-    default: true
-  bridges.cosmetics:
-    description: Open the cosmetics menu
+    description: Join arenas and use the menus
     default: true
   bridges.stats:
     description: Statistics, leaderboards, quests and achievements
     default: true
+  bridges.kits:
+    description: Kit menu and shop
+    default: true
+  bridges.cosmetics:
+    description: Cosmetics menu
+    default: true
   bridges.admin:
     description: Administrator menu and status
     default: op
-  bridges.admin.reload:
-    description: Reload the configuration
-    default: op
   bridges.admin.arena:
-    description: Create, edit and control arenas
     default: op
   bridges.admin.map:
-    description: Generate, export and paste maps and lobbies
     default: op
   bridges.admin.economy:
-    description: Change coin balances
+    default: op
+  bridges.admin.reload:
     default: op
   bridges.admin.debug:
-    description: Test tools
+    default: op
+  bridges.admin.match:
+    description: Start a match without waiting and drop the bridges early
+    default: op
+  bridges.admin.bots:
+    description: Add and remove bots
+    default: op
+  bridges.bypass.build:
+    description: Build in the lobby while in creative mode
     default: op
   bridges.bypass.commands:
     description: Use every command during a match
     default: op
-  bridges.bypass.build:
-    description: Build in the lobby in creative mode
-    default: op
-  bridges.admin.*:
-    description: Everything for administrators
+  bridges.kit.*:
+    description: Every kit without buying it
     default: false
-    children:
-      bridges.admin: true
-      bridges.admin.reload: true
-      bridges.admin.arena: true
-      bridges.admin.map: true
-      bridges.admin.economy: true
-      bridges.admin.debug: true
-      bridges.bypass.commands: true
-      bridges.bypass.build: true
+  bridges.cosmetic.*:
+    description: Every cosmetic without buying it
+    default: false

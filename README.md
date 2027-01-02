@@ -42,7 +42,7 @@ Glavna naredba je `/bridges`. Kratice su `/br`, `/most` i `/mostovi`.
 | --- | --- |
 | `play [mod]` | brzi ulazak u meč |
 | `join (arena)` | ulazak u određenu arenu |
-| `spectate (arena)` | gledanje meča |
+| `spectate [arena]` | popis svih igara u tijeku ili gledanje jedne od njih |
 | `leave` | izlazak iz arene ili reda |
 | `rejoin` | povratak u prekinuti meč |
 | `menu`, `kit`, `shop`, `cosmetics` | izbornici |
@@ -62,6 +62,8 @@ U meču chat ide timu. Poruka koja počinje s `!` ide svima u areni.
 | `arena (enable\|disable\|reset\|start\|stop\|teleport\|validate\|delete) (arena)` | `bridges.admin.arena` |
 | `map (list\|info\|validate\|preview\|generate\|generateall\|export\|paste\|cancel) ...` | `bridges.admin.map` |
 | `lobby (setspawn\|setnpc\|generate\|paste) [ime]` | `bridges.admin.map` |
+| `start [arena\|mod]`, `dropbridges [arena]` | `bridges.admin.match` |
+| `bot (add\|fill\|remove) [broj] [easy\|normal] [arena]` | `bridges.admin.bots` |
 | `coins (give\|take\|set) (igrač) (iznos)` | `bridges.admin.economy` |
 | `debug ...` | `bridges.admin.debug` |
 

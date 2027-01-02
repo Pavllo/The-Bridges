@@ -106,7 +106,8 @@ public final class PartyManager {
         }
         open.put(from.getUniqueId(), new Invite(party, System.currentTimeMillis() + seconds * 1000L));
         messages.send(from, "party.invited", "player", to.getName());
-        messages.send(to, "party.invitation", "player", from.getName(), "seconds", seconds);
+        var accept = net.kyori.adventure.text.event.ClickEvent.runCommand("/bridges party accept " + from.getName());
+        messages.list(to, "party.invitation", "player", from.getName(), "seconds", seconds).forEach(line -> to.sendMessage(line.clickEvent(accept)));
     }
 
     public void accept(Player player, Player from) {

@@ -75,6 +75,7 @@ public final class HotbarService {
         player.getInventory().clear();
         put(player, 1, "COMPASS", "teleporter", "teleporter");
         put(player, 2, "PAPER", "match", "match");
+        put(player, 3, "SPYGLASS", "spectate", "spectate");
         put(player, 5, "NETHER_STAR", "play_again", "play");
         put(player, 9, "OAK_DOOR", "leave", "leave");
     }
